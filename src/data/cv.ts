@@ -13,12 +13,13 @@ export const person = {
   github: '', // e.g. 'https://github.com/olegarside' – shown once portfolio repos are public
   availability: 'Open to in-house roles in Canada · remote or hybrid in Greater Vancouver',
   workStatus: 'Authorized to work in Canada\u00a0· looking for a new challenge from 2027',
-  tools: ['GA4', 'Google Tag Manager', 'Server-Side Tagging', 'Consent Mode v2', 'BigQuery', 'Technical SEO'],
+  tools: ['GA4', 'Google Tag Manager', 'Server-Side Tagging', 'Consent Mode v2', 'BigQuery', 'Technical SEO', 'Site Migrations'],
 };
 
 export const summary = [
-  'I build and debug the measurement layer of websites: GA4 and Google Tag Manager setups, data layers, server-side tagging and privacy-first consent that holds up when a site is relaunched.',
-  '12+ years in digital, including in-house roles at Expedia Group (CarRentals.com), IG and Dreamlines, a former team lead of 5–7 SEO specialists, and ~20 website relaunches guided on the technical side. I like to own systems, find out why numbers move, and fix the cause myself.',
+  'I work where tracking and technical SEO meet. I build and debug the measurement layer of websites, from GA4 and Google Tag Manager to data layers, server-side tagging and privacy-first consent, and I make sure search engines can crawl, index and rank what gets built.',
+  '12+ years in digital, about ten of them in SEO: in-house at Expedia Group (CarRentals.com), IG and Dreamlines, and as team lead of 5–7 SEO specialists. I have guided ~20 website relaunches through migrations and redirects, grew a pharma brand’s organic traffic 5× to ~1 million sessions a year, and validate SEO changes with split tests rather than opinions.',
+  'I like to own systems, find out why numbers move, and fix the cause myself.',
 ];
 
 // {age} is replaced with the current age (computed at build time and refreshed in the browser).
