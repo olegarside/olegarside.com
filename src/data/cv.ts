@@ -12,7 +12,7 @@ export const person = {
   linkedin: 'https://www.linkedin.com/in/ole-garside-87650976',
   github: 'https://github.com/olegarside',
   availability: 'Open to in-house roles in Canada · remote or hybrid in Greater Vancouver',
-  workStatus: 'Authorized to work in Canada · looking for a new challenge from 2027',
+  workStatus: 'Authorized to work in Canada\u00a0· looking for a new challenge from 2027',
   tools: ['GA4', 'Google Tag Manager', 'Server-Side Tagging', 'Consent Mode v2', 'BigQuery', 'Technical SEO'],
 };
 

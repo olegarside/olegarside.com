@@ -76,7 +76,17 @@ h1, h2, h3 { text-wrap: balance; }
 .hero .btn.ghost { color: #fff; }
 .hero .btn.ghost:hover { background: rgba(255,255,255,.08); color: #fff; }
 .strip { height: 6px; background: var(--strip); }
-@media (max-width: 640px) { .hero .wrap { grid-template-columns: 1fr; } .portrait { grid-row: 1; width: 10rem; } }
+@media (max-width: 640px) {
+  .hero { padding: 2.25rem 0 2.75rem; }
+  /* Photo sits next to the name; everything else spans the full width below. */
+  .hero .wrap { grid-template-columns: auto 1fr; gap: 0 1.1rem; align-items: center; }
+  .hero .wrap > div { display: contents; }
+  .portrait { grid-column: 1; grid-row: 1; width: clamp(5.5rem, 26vw, 7rem); padding: 3px; border-radius: .9rem; }
+  .portrait img { border-radius: calc(.9rem - 3px); }
+  .hero h1 { grid-column: 2; grid-row: 1; font-size: clamp(2.1rem, 10.5vw, 2.75rem); }
+  .hero .title, .hero .meta, .hero .tools, .hero .cta { grid-column: 1 / -1; }
+  .hero .title { margin-top: 1.25rem; }
+}
 
 /* Sections */
 main section { padding: clamp(3.5rem, 7vw, 5.5rem) 0 0; }
@@ -233,8 +243,8 @@ footer button { background: none; border: 0; padding: 0; font: inherit; color: v
 .portrait.tilting::after { opacity: 1; }
 
 /* ---------- Work status ---------- */
-.hero .meta .status { display: inline-flex; align-items: center; gap: .5rem; margin-top: .35rem; color: #fff; font-weight: 600; }
-.dot { width: .55rem; height: .55rem; border-radius: 50%; background: #3ddc97; box-shadow: 0 0 0 0 rgba(61,220,151,.6); }
+.hero .meta .status { display: flex; align-items: flex-start; gap: .6rem; margin-top: .35rem; color: #fff; font-weight: 600; }
+.dot { flex: none; width: .6rem; height: .6rem; margin-top: calc((1lh - .6rem) / 2); border-radius: 50%; background: #3ddc97; box-shadow: 0 0 0 0 rgba(61,220,151,.6); }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(61,220,151,.55); } 70% { box-shadow: 0 0 0 .5rem rgba(61,220,151,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,151,0); } }
   .dot { animation: pulse 2.4s ease-out infinite; }
@@ -281,7 +291,7 @@ footer button { color: var(--primary); }
 
 /* ---------- Large text settings ---------- */
 .btn { max-width: 100%; overflow-wrap: anywhere; text-align: center; }
-@media (max-width: 24.5em) { .topnav .brand span { display: none; } }
+@media (max-width: 22em) { .topnav .brand span { display: none; } }
 
 /* ---------- Footer links & legal pages ---------- */
 .footer-links { display: flex; gap: 1.25rem; align-items: center; }
