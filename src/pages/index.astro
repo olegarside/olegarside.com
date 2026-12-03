@@ -76,9 +76,9 @@ const schema = {
     <div class="wrap">
       <a class="brand" href="#top" aria-label="Ole Garside, back to top"><img src="/favicon.svg" alt="" width="28" height="28" /><span>Ole Garside</span></a>
       <ul>
+        <li><a href="#about">About</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#about">About</a></li>
         <li><a href="#credentials">Certifications</a></li>
         <li><a class="nav-cta" href="#contact">Contact</a></li>
       </ul>
@@ -121,6 +121,20 @@ const schema = {
       <h2 id="h-focus">What I work on</h2>
       <div class="cards">
         {focus.map((f) => <article class="card"><h3>{f.title}</h3><p>{f.text}</p></article>)}
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="h-about">
+      <div class="about">
+        <div>
+          <h2 id="h-about">A bit about me</h2>
+          {about.map((p) => <p>{p}</p>)}
+        </div>
+        <picture class="about-photo">
+          <source type="image/avif" srcset="/img/about-360.avif 360w, /img/about-720.avif 720w" sizes="(max-width: 700px) 100vw, 20rem" />
+          <source type="image/webp" srcset="/img/about-360.webp 360w, /img/about-720.webp 720w" sizes="(max-width: 700px) 100vw, 20rem" />
+          <img src="/img/about-360.jpg" srcset="/img/about-360.jpg 360w, /img/about-720.jpg 720w" sizes="(max-width: 700px) 100vw, 20rem" alt="Ole Garside at home in front of a wall of paintings and a record shelf" width="360" height="450" loading="lazy" decoding="async" />
+        </picture>
       </div>
     </section>
 
@@ -190,20 +204,6 @@ const schema = {
             <li>Languages<small>{languages.map((l) => `${l.name} (${l.level})`).join(' · ')}</small></li>
           </ul>
         </div>
-      </div>
-    </section>
-
-    <section id="about" aria-labelledby="h-about">
-      <div class="about">
-        <div>
-          <h2 id="h-about">A bit about me</h2>
-          {about.map((p) => <p>{p}</p>)}
-        </div>
-        <picture class="about-photo">
-          <source type="image/avif" srcset="/img/about-360.avif 360w, /img/about-720.avif 720w" sizes="(max-width: 700px) 100vw, 20rem" />
-          <source type="image/webp" srcset="/img/about-360.webp 360w, /img/about-720.webp 720w" sizes="(max-width: 700px) 100vw, 20rem" />
-          <img src="/img/about-360.jpg" srcset="/img/about-360.jpg 360w, /img/about-720.jpg 720w" sizes="(max-width: 700px) 100vw, 20rem" alt="Ole Garside at home in front of a wall of paintings and a record shelf" width="360" height="450" loading="lazy" decoding="async" />
-        </picture>
       </div>
     </section>
 
