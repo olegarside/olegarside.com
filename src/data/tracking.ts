@@ -12,4 +12,10 @@ export const gtmId = (env.PUBLIC_GTM_ID ?? 'GTM-WLGBFVL6').trim();
  */
 export const sgtmUrl = (env.PUBLIC_SGTM_URL ?? 'https://data.olegarside.com').trim().replace(/\/+$/, '');
 
+/**
+ * Tag serving path of the "Google Tag Manager: Web Container" client in the server container (Google tag gateway).
+ * With a path, gtm.js is loaded from `${sgtmUrl}${sgtmPath}/` (no id parameter), as in Google's snippet.
+ */
+export const sgtmPath = (env.PUBLIC_SGTM_PATH ?? '/gwygl3cW2VfGQ').trim().replace(/\/+$/, '');
+
 export const trackingOn = /^GTM-[A-Z0-9]+$/.test(gtmId);
