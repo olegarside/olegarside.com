@@ -10,6 +10,6 @@ export const gtmId = (env.PUBLIC_GTM_ID ?? 'GTM-WLGBFVL6').trim();
  * When set, gtm.js is loaded from there (needs the "Google Tag Manager: Web Container" client in the server container).
  * The GA4 tag in the web container sends hits to this URL via its server_container_url setting.
  */
-export const sgtmUrl = (env.PUBLIC_SGTM_URL ?? '').trim().replace(/\/+$/, '');
+export const sgtmUrl = (env.PUBLIC_SGTM_URL ?? 'https://data.olegarside.com').trim().replace(/\/+$/, '');
 
 export const trackingOn = /^GTM-[A-Z0-9]+$/.test(gtmId);
