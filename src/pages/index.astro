@@ -1,0 +1,180 @@
+---
+import Base from '../layouts/Base.astro';
+import { person, summary, highlights, focus, skills, experience, certifications, education, languages } from '../data/cv';
+
+const site = Astro.site!.href.replace(/\/$/, '');
+const title = `${person.name} – ${person.shortTitle} | Vancouver, BC`;
+const description = 'Measurement & analytics specialist in Greater Vancouver: GA4, Google Tag Manager, server-side tagging, Consent Mode v2, BigQuery and 12+ years of technical SEO.';
+const sameAs = [person.linkedin, person.github].filter(Boolean);
+const gtmOn = Boolean(import.meta.env.PUBLIC_GTM_ID?.trim());
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      '@id': `${site}/#profilepage`,
+      url: `${site}/`,
+      name: title,
+      description,
+      inLanguage: 'en-CA',
+      dateModified: new Date().toISOString().slice(0, 10),
+      mainEntity: { '@id': `${site}/#person` },
+      isPartOf: { '@id': `${site}/#website` },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site}/#website`,
+      url: `${site}/`,
+      name: person.name,
+      inLanguage: 'en-CA',
+      publisher: { '@id': `${site}/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${site}/#person`,
+      name: person.name,
+      givenName: person.givenName,
+      familyName: person.familyName,
+      url: `${site}/`,
+      image: `${site}/favicon.svg`,
+      jobTitle: person.headline,
+      description: summary[0],
+      email: `mailto:${person.email}`,
+      address: { '@type': 'PostalAddress', addressLocality: person.location.city, addressRegion: person.location.region, addressCountry: person.location.country },
+      homeLocation: { '@type': 'Place', name: 'Greater Vancouver, British Columbia, Canada' },
+      sameAs,
+      knowsLanguage: languages.map((l) => ({ '@type': 'Language', name: l.name, alternateName: l.code })),
+      knowsAbout: [
+        'Google Analytics 4', 'Google Tag Manager', 'Server-side tagging', 'Consent Mode', 'Data layer',
+        'Web analytics', 'Google BigQuery', 'SQL', 'Technical SEO', 'Structured data', 'Core Web Vitals',
+        'Site migrations', 'SEO split testing', 'A/B testing',
+      ],
+      hasOccupation: {
+        '@type': 'Occupation',
+        name: 'Web Analytics & Measurement Specialist',
+        occupationLocation: { '@type': 'AdministrativeArea', name: 'British Columbia, Canada' },
+        skills: skills.flatMap((s) => s.items).join(', '),
+      },
+      worksFor: { '@type': 'Organization', name: 'Ole Garside (freelance)' },
+      alumniOf: [
+        ...experience.filter((e) => e.org !== 'Ole Garside').map((e) => ({ '@type': 'Organization', name: e.org })),
+        { '@type': 'CollegeOrUniversity', name: 'Europäische Medien- und Business-Akademie', address: 'Hamburg, Germany' },
+      ],
+      hasCredential: [
+        ...certifications.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.name, credentialCategory: 'certificate', recognizedBy: { '@type': 'Organization', name: c.issuer }, dateCreated: c.year })),
+        { '@type': 'EducationalOccupationalCredential', name: education[0].name, credentialCategory: 'degree', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Europäische Medien- und Business-Akademie' }, dateCreated: education[0].year },
+      ],
+    },
+  ],
+};
+---
+<Base title={title} description={description} schema={schema}>
+  <header class="hero">
+    <div class="wrap">
+      <div>
+        <h1>{person.name}</h1>
+        <p class="title">{person.headline}</p>
+        <p class="meta"><span>{person.location.label}</span><span>{person.availability}</span></p>
+        <ul class="tools" aria-label="Core tools">
+          {person.tools.map((t) => <li>{t}</li>)}
+        </ul>
+        <div class="cta">
+          <a class="btn" href={`mailto:${person.email}`} data-track="contact_click">Email me</a>
+          <a class="btn ghost" href={person.linkedin} rel="me noopener" data-track="profile_click">LinkedIn</a>
+          {person.github && <a class="btn ghost" href={person.github} rel="me noopener" data-track="profile_click">GitHub</a>}
+        </div>
+      </div>
+      <img class="logo" src="/favicon.svg" alt="" width="120" height="120" />
+    </div>
+  </header>
+  <div class="strip" aria-hidden="true"></div>
+
+  <main id="main" class="wrap">
+    <section id="summary" aria-labelledby="h-summary">
+      <h2 id="h-summary">Summary</h2>
+      <div class="summary">{summary.map((p) => <p>{p}</p>)}</div>
+      <ul class="stats">
+        {highlights.map((h) => <li><strong>{h.value}</strong><span>{h.label}</span></li>)}
+      </ul>
+    </section>
+
+    <section id="focus" aria-labelledby="h-focus">
+      <h2 id="h-focus">What I work on</h2>
+      <div class="cards">
+        {focus.map((f) => <article class="card"><h3>{f.title}</h3><p>{f.text}</p></article>)}
+      </div>
+    </section>
+
+    <section id="experience" aria-labelledby="h-exp">
+      <h2 id="h-exp">Experience</h2>
+      {experience.map((job) => (
+        <article class="job">
+          <div class="job-head">
+            <h3>{job.title}</h3>
+            <span class="dates">{job.dates}</span>
+          </div>
+          <p class="org">{job.org}{job.orgNote && <small> · {job.orgNote}</small>} <small>· {job.place}</small></p>
+          {job.note && <p class="note">{job.note}</p>}
+          <ul>{job.bullets.map((b) => <li>{b}</li>)}</ul>
+        </article>
+      ))}
+      <p class="earlier">Earlier: online marketing internships at Goodgame Studios and Solegro, Hamburg (2011 – 2014).</p>
+    </section>
+
+    <section id="skills" aria-labelledby="h-skills">
+      <h2 id="h-skills">Skills</h2>
+      <div class="skills">
+        {skills.map((s) => (
+          <div>
+            <h3>{s.group}</h3>
+            <ul class="chips">{s.items.map((i) => <li>{i}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section id="credentials" aria-labelledby="h-cred">
+      <div class="two">
+        <div>
+          <h2 id="h-cred">Certifications</h2>
+          <ul class="list">
+            {certifications.map((c) => <li>{c.name}<small>{c.issuer} · {c.year}</small></li>)}
+          </ul>
+        </div>
+        <div>
+          <h2>Education &amp; languages</h2>
+          <ul class="list">
+            {education.map((e) => <li>{e.name}<small>{e.school} · {e.year}</small></li>)}
+            <li>Languages<small>{languages.map((l) => `${l.name} (${l.level})`).join(' · ')}</small></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="this-site" aria-labelledby="h-site">
+      <h2 id="h-site">How this site is built</h2>
+      <div class="summary">
+        <p>A static page with no framework JavaScript, built with Astro and deployed from Git. It carries Schema.org <code>ProfilePage</code> and <code>Person</code> markup, a sitemap and self-hosted fonts{gtmOn ? ', and runs Google Tag Manager with Consent Mode v2: nothing is measured until you opt in, and contact clicks reach GA4 as data layer events.' : '.'}</p>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="h-contact">
+      <div class="contact">
+        <h2 id="h-contact">Let’s talk</h2>
+        <p>I’m looking for an in-house role in Measurement & Analytics, Analytics Implementation or Technical SEO in Canada, remote or hybrid in Greater Vancouver.</p>
+        <div class="cta">
+          <a class="btn" href={`mailto:${person.email}`} data-track="contact_click">{person.email}</a>
+          <a class="btn ghost" href={person.linkedin} rel="me noopener" data-track="profile_click">Connect on LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© {new Date().getFullYear()} {person.name} · {person.location.city}, {person.location.region}</span>
+      {gtmOn && <button type="button" data-open-consent hidden>Privacy settings</button>}
+    </div>
+  </footer>
+</Base>

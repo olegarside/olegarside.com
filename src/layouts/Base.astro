@@ -1,0 +1,90 @@
+---
+import '@fontsource-variable/manrope/wght.css';
+import '@fontsource-variable/jost/wght.css';
+import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import '../styles/global.css';
+import ConsentBanner from '../components/ConsentBanner.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: object;
+  noindex?: boolean;
+}
+const { title, description, schema, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site).href;
+const gtmId = import.meta.env.PUBLIC_GTM_ID?.trim();
+const tracking = Boolean(gtmId && /^GTM-[A-Z0-9]+$/.test(gtmId));
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#190f4d" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content="Ole Garside" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="profile:first_name" content="Ole" />
+    <meta property="profile:last_name" content="Garside" />
+    <meta name="twitter:card" content="summary" />
+
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+
+    {tracking && (
+      <script is:inline define:vars={{ gtmId }}>
+        // Consent Mode v2: everything denied until the visitor opts in. No ads on this site, so ad signals stay denied.
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        window.gtag = gtag;
+        gtag('consent', 'default', {
+          ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+          analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted',
+          wait_for_update: 500
+        });
+        try {
+          if (localStorage.getItem('og_consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' });
+        } catch (e) {}
+        (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+        var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
+        j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer',gtmId);
+      </script>
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+    {tracking && <ConsentBanner />}
+    {tracking && (
+      <script is:inline>
+        // Data layer events for GTM: contact and profile clicks, CV section views.
+        document.addEventListener('click', function (e) {
+          var a = e.target.closest && e.target.closest('a[data-track]');
+          if (!a) return;
+          dataLayer.push({ event: a.dataset.track, link_url: a.href, link_text: a.textContent.trim() });
+        });
+        if ('IntersectionObserver' in window) {
+          var seen = {};
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              var id = en.target.id;
+              if (en.isIntersecting && !seen[id]) { seen[id] = 1; dataLayer.push({ event: 'section_view', section_id: id }); io.unobserve(en.target); }
+            });
+          }, { threshold: 0.4 });
+          document.querySelectorAll('section[id]').forEach(function (s) { io.observe(s); });
+        }
+      </script>
+    )}
+  </body>
+</html>

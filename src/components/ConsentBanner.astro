@@ -1,0 +1,27 @@
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Analytics consent" hidden>
+  <p>May I measure visits to this page with Google Analytics? No ads, no data sold, and nothing is stored before you agree.</p>
+  <div class="consent-actions">
+    <button type="button" data-consent="denied" class="btn ghost">No thanks</button>
+    <button type="button" data-consent="granted" class="btn">Allow analytics</button>
+  </div>
+</div>
+<script is:inline>
+  (function () {
+    var box = document.getElementById('consent');
+    var stored = null;
+    try { stored = localStorage.getItem('og_consent'); } catch (e) {}
+    if (!stored) box.hidden = false;
+    box.addEventListener('click', function (e) {
+      var choice = e.target.getAttribute && e.target.getAttribute('data-consent');
+      if (!choice) return;
+      try { localStorage.setItem('og_consent', choice); } catch (err) {}
+      gtag('consent', 'update', { analytics_storage: choice });
+      dataLayer.push({ event: 'consent_choice', consent_analytics: choice });
+      box.hidden = true;
+    });
+    document.querySelectorAll('[data-open-consent]').forEach(function (b) {
+      b.hidden = false;
+      b.addEventListener('click', function () { box.hidden = false; });
+    });
+  })();
+</script>

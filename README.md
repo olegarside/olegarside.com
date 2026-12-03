@@ -1,0 +1,55 @@
+# olegarside.com
+
+Online CV of Ole Garside – Measurement & Analytics / Technical SEO, Greater Vancouver.
+
+Static site built with [Astro](https://astro.build), no client-side framework. Lighthouse (mobile): 100 / 100 / 100 / 100.
+
+## Content
+
+All CV text lives in [`src/data/cv.ts`](src/data/cv.ts). The page, meta tags and the Schema.org
+`ProfilePage` + `Person` JSON-LD are generated from it, so content and structured data never drift apart.
+
+## Local development
+
+```bash
+npm install
+npm run dev       # http://localhost:4321
+npm run build     # output in dist/
+```
+
+## Tracking (GTM + Consent Mode v2)
+
+Tracking is off unless `PUBLIC_GTM_ID` is set at build time (see `.env.example`).
+
+When it is set:
+
+- Consent Mode v2 defaults: all storage `denied`; a small banner asks for analytics consent only.
+  `ad_storage`, `ad_user_data` and `ad_personalization` always stay denied (no ads on this site).
+- The choice is stored in `localStorage` (`og_consent`) and can be changed via "Privacy settings" in the footer.
+- Data layer events for GTM:
+
+| event | parameters | fired when |
+|---|---|---|
+| `consent_choice` | `consent_analytics` | visitor answers the banner |
+| `contact_click` | `link_url`, `link_text` | mailto link clicked |
+| `profile_click` | `link_url`, `link_text` | LinkedIn / GitHub clicked |
+| `section_view` | `section_id` | a CV section is 40% visible (once per page view) |
+
+In GTM: Google tag (GA4) on Initialization – All Pages, plus GA4 event tags on Custom Event triggers for the events above.
+Mark `contact_click` as a key event in GA4.
+
+## Deployment (Cloudflare Pages)
+
+1. Push this repo to GitHub.
+2. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick the repo.
+3. Framework preset **Astro**, build command `npm run build`, output directory `dist`.
+4. Environment variables: `PUBLIC_GTM_ID=GTM-…` (optional), `NODE_VERSION=22`.
+5. Custom domains → add `olegarside.com` and `www.olegarside.com` (redirect www → apex with a Redirect Rule).
+
+`public/_headers` sets security headers and long-term caching for hashed assets.
+
+## SEO checklist after go-live
+
+- Google Search Console: add a Domain property, submit `https://olegarside.com/sitemap-index.xml`.
+- Rich Results Test / Schema Markup Validator on the home page.
+- Add the URL to LinkedIn (Contact info → Website) and the resume header so `sameAs` links both ways.
