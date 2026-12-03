@@ -10,9 +10,28 @@
   (function () {
     var box = document.getElementById('consent');
     var KEY = 'og_consent';
+    var YEAR = 365 * 864e5;
     var stored = null;
-    try { stored = localStorage.getItem(KEY); } catch (e) {}
-    if (stored !== 'granted' && stored !== 'denied') box.hidden = false;
+    try {
+      var c = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (c && (c.a === 'granted' || c.a === 'denied') && Date.now() - c.t < YEAR) stored = c.a;
+    } catch (e) {}
+    // Ask again after 12 months. Visitors sending Global Privacy Control are treated as "No thanks"
+    // and not asked; they can still opt in via "Privacy settings" in the footer.
+    if (!stored && navigator.globalPrivacyControl !== true) box.hidden = false;
+
+    // On withdrawal, remove the GA cookies that were set while consent was granted.
+    function clearGaCookies() {
+      var host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (part) {
+        var name = part.split('=')[0].trim();
+        if (name === '_ga' || name.indexOf('_ga_') === 0) {
+          ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
+            document.cookie = name + '=; Max-Age=0; path=/' + d;
+          });
+        }
+      });
+    }
 
     // Full Consent Mode v2 state. Ads are never used on this site, so ad signals always stay denied.
     function state(analytics) {
@@ -26,7 +45,8 @@
     box.addEventListener('click', function (e) {
       var choice = e.target.getAttribute && e.target.getAttribute('data-consent');
       if (!choice) return;
-      try { localStorage.setItem(KEY, choice); } catch (err) {}
+      try { localStorage.setItem(KEY, JSON.stringify({ a: choice, t: Date.now() })); } catch (err) {}
+      if (choice === 'denied') clearGaCookies();
       var s = state(choice);
       gtag('consent', 'update', s);
       // Plain data layer event as well, so GTM triggers and variables can read the choice directly.

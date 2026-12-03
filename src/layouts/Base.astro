@@ -75,10 +75,16 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN?.trim();
           wait_for_update: 500
         });
         // Returning visitors: restore their earlier choice before GTM loads, and expose it in the data layer.
+        // Stored as {a: 'granted'|'denied', t: timestamp}; choices older than 12 months are asked again.
+        // A Global Privacy Control signal counts as "denied" until the visitor explicitly opts in.
         var stored = null;
-        try { stored = localStorage.getItem('og_consent'); } catch (e) {}
+        try {
+          var c = JSON.parse(localStorage.getItem('og_consent') || 'null');
+          if (c && (c.a === 'granted' || c.a === 'denied') && Date.now() - c.t < 365 * 864e5) stored = c.a;
+        } catch (e) {}
+        var gpc = navigator.globalPrivacyControl === true;
         if (stored === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' });
-        dataLayer.push({ event: 'consent_default', consent_source: stored ? 'storage' : 'default', consent_analytics: stored === 'granted' ? 'granted' : 'denied' });
+        dataLayer.push({ event: 'consent_default', consent_source: stored ? 'storage' : (gpc ? 'gpc' : 'default'), consent_analytics: stored === 'granted' ? 'granted' : 'denied' });
         (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
         var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
         j.async=true;j.src=gtmSrc+(dl?(gtmSrc.indexOf('?')<0?'?'+dl.slice(1):dl):'');
