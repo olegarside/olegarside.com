@@ -104,7 +104,7 @@ export const experience = [
       'Built GDPR-compliant tracking from scratch for several subsidiaries of a leading German technology group, plus actionable Data Studio dashboards for stakeholders.',
       'Built 20-page Data Studio dashboards for 12 portals of a B2B media group in the automotive and mobility industry; integrated Meta, LinkedIn and Brevo data via Supermetrics and added a BigQuery-backed benchmark dashboard.',
       'Led content strategy, technical SEO and link building for two patient awareness portals on rare autoimmune diseases; as of 2026, one portal ranks in the top 10 for 35 of 41 tracked keywords, 12 of them at #1.',
-      'Added GEO (generative engine optimization) to client work: analyzed visibility in Google AI Overviews and AI Mode, and tracked AI assistant referral traffic (ChatGPT, Perplexity, Gemini, Copilot) in GA4.',
+      'Analyzed client visibility in AI search (Google AI Overviews, AI Mode, ChatGPT, Perplexity) and turned the findings into actionable technical SEO and content measures to improve generative engine optimization (GEO); tracked the resulting AI referral traffic in GA4.',
       'Ran 10 client workshops on GA4, Google Tag Manager, Data Studio and SEO; taught ~15 SEO courses (~300 participants) as a lecturer for ecomex (2021–2023).',
     ],
   },
