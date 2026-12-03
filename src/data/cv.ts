@@ -18,7 +18,7 @@ export const person = {
 
 export const summary = [
   'I work where tracking and technical SEO meet. I build and debug the measurement layer of websites, from GA4 and Google Tag Manager to data layers, server-side tagging and privacy-first consent, and I make sure search engines can crawl, index and rank what gets built.',
-  '12+ years in digital, about ten of them in SEO: in-house at Expedia Group (CarRentals.com), IG and Dreamlines, and as team lead of 5–7 SEO specialists. I have guided ~20 website relaunches through migrations and redirects, grew a pharma brand’s organic traffic 5× to ~1 million sessions a year, and validate SEO changes with split tests rather than opinions.',
+  '12+ years in digital, about ten of them in SEO: in-house at Expedia Group (CarRentals.com), IG and Dreamlines, and agency-side as team lead of 5–7 SEO specialists at the digital marketing agency Second Elements. I have guided ~20 website relaunches through migrations and redirects, grew a pharma brand’s organic traffic 5× to ~1 million sessions a year, and validate SEO changes with split tests rather than opinions.',
   'I like to own systems, find out why numbers move, and fix the cause myself.',
 ];
 
