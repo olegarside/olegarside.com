@@ -144,10 +144,10 @@ export const experience = [
 ];
 
 export const certifications = [
-  { name: 'Google Analytics Certification', issuer: 'Google', year: '2026', logo: '/logos/google.svg', url: 'https://skillshop.credential.net/8b62561a-dced-4505-97c1-1eaa2f4342b3#acc.UksZQw3c' },
-  { name: 'Google Ads Measurement Certification', issuer: 'Google', year: '2026', logo: '/logos/google.svg', url: 'https://skillshop.credential.net/b087847f-f36c-4934-a40e-ed189de622e0#acc.mMf9gqJo' },
+  { name: 'Google Analytics Certification', issuer: 'Google', year: '2026', logo: '/logos/google.webp', url: 'https://skillshop.credential.net/8b62561a-dced-4505-97c1-1eaa2f4342b3#acc.UksZQw3c' },
+  { name: 'Google Ads Measurement Certification', issuer: 'Google', year: '2026', logo: '/logos/google.webp', url: 'https://skillshop.credential.net/b087847f-f36c-4934-a40e-ed189de622e0#acc.mMf9gqJo' },
   { name: 'Data Engineer Associate', issuer: 'DataCamp', year: '2026', logo: '/logos/datacamp.svg', url: 'https://www.datacamp.com/certificate/DEA0012848023658' },
-  { name: 'Ryte Expert Badge', issuer: 'Ryte', year: '2021', logo: '', url: 'https://de.ryte.com/' },
+  { name: 'Ryte Expert Badge', issuer: 'Ryte', year: '2021', logo: '/logos/ryte.webp', url: 'https://de.ryte.com/' },
 ];
 
 export const education = [
