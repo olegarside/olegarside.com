@@ -17,9 +17,9 @@ export const person = {
 };
 
 export const summary = [
-  'I work where tracking and technical SEO meet. I build and debug the measurement layer of websites, from GA4 and Google Tag Manager to data layers, server-side tagging and privacy-first consent, and I make sure search engines can crawl, index and rank what gets built.',
-  '12+ years in digital, about ten of them in SEO: in-house at Expedia Group (CarRentals.com), IG and Dreamlines, and agency-side as team lead of 5–7 SEO specialists at the digital marketing agency Second Elements. I have guided ~20 website relaunches through migrations and redirects, grew a pharma brand’s organic traffic 5× to ~1 million sessions a year, and validate SEO changes with split tests rather than opinions.',
-  'I like to own systems, find out why numbers move, and fix the cause myself.',
+  'I work where tracking and technical SEO meet. I build and debug the measurement layer of websites, from GA4 and Google Tag Manager to data layers, server-side tagging and privacy-first consent. And I make sure search engines can crawl, index and rank what gets built.',
+  'I’ve spent 12+ years in digital marketing, about ten of them in SEO: in-house at Expedia Group (CarRentals.com), IG and Dreamlines, and agency-side at the digital marketing agency Second Elements, where I led a team of 5–7 SEO specialists. Along the way, I’ve guided around 20 website relaunches through migrations and redirects and grown a pharma brand’s organic traffic fivefold to about 1 million sessions a year. I validate SEO changes with split tests rather than opinions.',
+  'I enjoy owning systems end to end: finding out why the numbers move and fixing the root cause myself.',
 ];
 
 // {age} is replaced with the current age (computed at build time and refreshed in the browser).
@@ -32,9 +32,9 @@ export function ageOn(d: Date = new Date()) {
 }
 
 export const about = [
-  'I’m {age}, German, and spent most of my career in Hamburg, from my first SEO job at CarRentals.com (Expedia Group) to leading teams at an agency and at Dreamlines, with a short stint at IG in London in between.',
-  'In April 2026, my wife and I moved to British Columbia together with our cat Spencer. We now live in New Westminster and are enjoying getting to know the West Coast.',
-  'Outside of client work I run a small home lab with Unraid, Docker, Home Assistant and Pi-hole. It is where I try things like server-side tagging before they go anywhere near production, and where most of my side projects start.',
+  'I’m {age} and originally from Germany. I spent most of my career in Hamburg, from my first SEO job at CarRentals.com (Expedia Group) to leading teams at an agency and at Dreamlines, with a short stint at IG in London along the way.',
+  'In April 2026, my wife and I moved to British Columbia with our cat, Spencer. We now live in New Westminster and are loving getting to know the West Coast.',
+  'Outside of client work, I run a small home lab with Unraid, Docker, Home Assistant and Pi-hole. It’s where I test things like server-side tagging before they go anywhere near production, and where most of my side projects begin.',
 ];
 
 export const highlights = [
@@ -57,11 +57,11 @@ export const focus = [
   },
   {
     title: 'Technical SEO & Optimization',
-    text: 'Audits, crawlability and indexing, migrations and redirects, Core Web Vitals, structured data, hreflang, and AI search visibility. Changes validated with split tests, not opinions.',
+    text: 'Audits, crawlability and indexing, migrations and redirects, Core Web Vitals, structured data, hreflang, and AI search visibility. Changes backed by data, ideally from a split test.',
   },
   {
     title: 'Analytics Engineering',
-    text: 'GA4 data in BigQuery, SQL, dashboards in Data Studio, automation with n8n. Growing towards dbt-based data models built on the same tracking I implement.',
+    text: 'GA4 data in BigQuery, SQL, dashboards in Data Studio, automation with n8n. Currently expanding into dbt-based data models built on the same tracking I implement.',
   },
 ];
 
@@ -101,9 +101,9 @@ export const experience = [
     note: 'Part-time Dec 2023 – Nov 2024',
     bullets: [
       'Implemented and audited GA4 and Google Tag Manager setups for 20 clients across 12 industries, including Consent Mode v2 with CMP integration, data layer design, e-commerce tracking and server-side tagging. Led Universal Analytics-to-GA4 migrations and kept tracking intact through relaunches.',
-      'Built GDPR-compliant tracking from scratch for several subsidiaries of a leading German technology group, plus action-oriented Data Studio dashboards for stakeholders.',
+      'Built GDPR-compliant tracking from scratch for several subsidiaries of a leading German technology group, plus actionable Data Studio dashboards for stakeholders.',
       'Built 20-page Data Studio dashboards for 12 portals of a B2B media group in the automotive and mobility industry; integrated Meta, LinkedIn and Brevo data via Supermetrics and added a BigQuery-backed benchmark dashboard.',
-      'Led content strategy, technical SEO and link building for two patient awareness portals on rare autoimmune diseases; in 2026 one portal ranks top 10 for 35 of 41 tracked keywords, 12 of them #1.',
+      'Led content strategy, technical SEO and link building for two patient awareness portals on rare autoimmune diseases; as of 2026, one portal ranks in the top 10 for 35 of 41 tracked keywords, 12 of them at #1.',
       'Analyzed visibility in Google AI Overviews and AI Mode and tracked AI assistant referral traffic (ChatGPT, Perplexity, Gemini, Copilot) in GA4.',
       'Ran 10 client workshops on GA4, Google Tag Manager, Data Studio and SEO; taught ~15 SEO courses (~300 participants) as a lecturer for ecomex (2021–2023).',
     ],
@@ -120,7 +120,7 @@ export const experience = [
     bullets: [
       'Led an international team of 6 editors, SEO specialists and copywriters across 5 markets (DE, FR, UK, US, AU).',
       'Built AI-driven content automation that generated ~20,000 destination and route landing pages, combining ChatGPT with live port, ship and itinerary data from the in-house API.',
-      'Ran SEO split tests on groups of comparable landing pages against control groups in GA4 and Google Search Console; AI-generated content beat existing content on click-through rate.',
+      'Ran SEO split tests comparing groups of similar landing pages against control groups in GA4 and Google Search Console; the AI-generated pages outperformed the existing content on click-through rate.',
       'Set up content operations (editorial calendar, workflows, reporting) across marketing, design and tech teams.',
     ],
   },
@@ -135,7 +135,7 @@ export const experience = [
     dates: 'Sep 2016 – Dec 2020',
     note: 'Team Lead (Jun 2019 – Dec 2020) · Senior Consultant (Jan – Jun 2019) · SEO Account Manager (Sep 2016 – Dec 2018)',
     bullets: [
-      'Led a team of 5–7 SEO specialists as functional lead, took part in hiring decisions and deputized for the Director of Organic Search.',
+      'Led a team of 5–7 SEO specialists as functional lead, was involved in hiring decisions and stood in for the Director of Organic Search when needed.',
       'As the agency’s tracking expert, built and led its analytics service: tracking setups, GDPR integration when the regulation took effect in 2018, GA4 migrations and training.',
       'For the largest client, a dermatology pharma brand, led the organic strategy and continued it as a freelancer: organic sessions grew from under 200,000 (2019) to ~1 million per year (2022), with a further +48% year over year in early 2023.',
       'Managed SEO for ~20 B2B, B2C and e-commerce clients, delivering a technical SEO audit almost every month and guiding client relaunches.',
@@ -163,7 +163,7 @@ export const experience = [
     dates: 'Aug 2014 – Aug 2016',
     bullets: [
       'Advised on the relaunch of 15,000 landing pages across 10 international markets, including the UK, France, Spain, Italy and Poland.',
-      'Optimized multi-language site variants technically (hreflang, internationalization) and developed the international SEO strategy.',
+      'Handled the technical optimization of the multilingual sites (hreflang, internationalization) and developed the international SEO strategy.',
     ],
   },
 ];

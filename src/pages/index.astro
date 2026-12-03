@@ -233,7 +233,7 @@ const schema = {
         </div>
         <div class="resume-dl" id="resume">
           <h3>Download my resume</h3>
-          <p>Two focus versions, 2 pages each, ATS-friendly PDF.</p>
+          <p>Two versions with a different focus, 2 pages each, as ATS-friendly PDFs.</p>
           <ul>
             {resumes.map((r) => (
               <li><a href={r.file} target="_blank" rel="noopener" data-track="resume_download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg><span>{r.label}<small>PDF · opens in a new tab</small></span></a></li>
