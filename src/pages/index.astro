@@ -37,7 +37,7 @@ const schema = {
       givenName: person.givenName,
       familyName: person.familyName,
       url: `${site}/`,
-      image: `${site}/favicon.svg`,
+      image: { '@type': 'ImageObject', url: `${site}/img/ole-garside-800.jpg`, width: 800, height: 1000, caption: 'Ole Garside' },
       jobTitle: person.headline,
       description: summary[0],
       email: `mailto:${person.email}`,
@@ -69,7 +69,7 @@ const schema = {
   ],
 };
 ---
-<Base title={title} description={description} schema={schema}>
+<Base title={title} description={description} schema={schema} image="/img/og-image.jpg">
   <header class="hero">
     <div class="wrap">
       <div>
@@ -85,7 +85,11 @@ const schema = {
           {person.github && <a class="btn ghost" href={person.github} rel="me noopener" data-track="profile_click">GitHub</a>}
         </div>
       </div>
-      <img class="logo" src="/favicon.svg" alt="" width="120" height="120" />
+      <picture class="portrait">
+        <source type="image/avif" srcset="/img/ole-garside-400.avif 400w, /img/ole-garside-800.avif 800w" sizes="(max-width: 640px) 10rem, 17rem" />
+        <source type="image/webp" srcset="/img/ole-garside-400.webp 400w, /img/ole-garside-800.webp 800w" sizes="(max-width: 640px) 10rem, 17rem" />
+        <img src="/img/ole-garside-400.jpg" srcset="/img/ole-garside-400.jpg 400w, /img/ole-garside-800.jpg 800w" sizes="(max-width: 640px) 10rem, 17rem" alt="Portrait of Ole Garside" width="400" height="500" fetchpriority="high" decoding="async" />
+      </picture>
     </div>
   </header>
   <div class="strip" aria-hidden="true"></div>
