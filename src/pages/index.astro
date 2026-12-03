@@ -95,7 +95,7 @@ const schema = {
     <div class="wrap">
       <div>
         <h1>{person.name}</h1>
-        <p class="title">{person.headline}</p>
+        <p class="title">{person.headline.split(' · ').map((part, i) => i === 0 ? part : <><span class="sep" aria-hidden="true"> · </span><span class="title-2">{part}</span></>)}</p>
         <p class="meta"><span>{person.location.label}</span><span>{person.availability}</span><span class="status"><span class="dot" aria-hidden="true"></span>{person.workStatus}</span></p>
         <ul class="tools" aria-label="Core tools">
           {person.tools.map((t) => <li>{t}</li>)}

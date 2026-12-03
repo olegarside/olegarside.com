@@ -326,3 +326,6 @@ footer button { color: var(--primary); }
   .hero .cta .btn { padding: .8rem .4rem; font-size: .92rem; }
   .hero .cta .pdf-hint { display: none; }
 }
+
+/* Headline: on narrow screens the second part gets its own line instead of a dangling "·" */
+@media (max-width: 640px) { .hero .title .sep { display: none; } .hero .title .title-2 { display: block; } }
