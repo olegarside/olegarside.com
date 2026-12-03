@@ -1,6 +1,6 @@
 ---
 import { person } from '../data/cv';
-const gtmOn = Boolean(import.meta.env.PUBLIC_GTM_ID?.trim());
+import { trackingOn as gtmOn } from '../data/tracking';
 ---
 <footer>
   <div class="wrap">

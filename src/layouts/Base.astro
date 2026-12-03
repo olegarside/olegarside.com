@@ -4,6 +4,7 @@ import '@fontsource-variable/jost/wght.css';
 import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import ConsentBanner from '../components/ConsentBanner.astro';
+import { gtmId, sgtmUrl, trackingOn as tracking } from '../data/tracking';
 
 interface Props {
   title: string;
@@ -15,8 +16,6 @@ interface Props {
 const { title, description, schema, noindex = false, image } = Astro.props;
 const ogImage = image ? new URL(image, Astro.site).href : undefined;
 const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site).href;
-const gtmId = import.meta.env.PUBLIC_GTM_ID?.trim();
-const tracking = Boolean(gtmId && /^GTM-[A-Z0-9]+$/.test(gtmId));
 const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN?.trim();
 ---
 <!doctype html>
@@ -64,7 +63,7 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN?.trim();
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
 
     {tracking && (
-      <script is:inline define:vars={{ gtmId }}>
+      <script is:inline define:vars={{ gtmId, gtmHost: sgtmUrl || 'https://www.googletagmanager.com' }}>
         // Consent Mode v2: everything denied until the visitor opts in. No ads on this site, so ad signals stay denied.
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
@@ -74,12 +73,14 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN?.trim();
           analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted',
           wait_for_update: 500
         });
-        try {
-          if (localStorage.getItem('og_consent') === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' });
-        } catch (e) {}
+        // Returning visitors: restore their earlier choice before GTM loads, and expose it in the data layer.
+        var stored = null;
+        try { stored = localStorage.getItem('og_consent'); } catch (e) {}
+        if (stored === 'granted') gtag('consent', 'update', { analytics_storage: 'granted' });
+        dataLayer.push({ event: 'consent_default', consent_source: stored ? 'storage' : 'default', consent_analytics: stored === 'granted' ? 'granted' : 'denied' });
         (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
         var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
-        j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        j.async=true;j.src=gtmHost+'/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
         })(window,document,'script','dataLayer',gtmId);
       </script>
     )}

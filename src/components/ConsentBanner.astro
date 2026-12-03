@@ -1,5 +1,6 @@
-<div class="consent" id="consent" role="dialog" aria-live="polite" aria-label="Analytics consent" hidden>
-  <p>May I measure visits to this page with Google Analytics? No ads, no data sold, and nothing is stored before you agree.</p>
+<div class="consent" id="consent" role="dialog" aria-live="polite" aria-labelledby="consent-title" hidden>
+  <p id="consent-title"><strong>May I measure visits with Google Analytics?</strong></p>
+  <p>It helps me see which parts of my CV are read. No ads, no data sold, and no analytics cookies before you agree. <a href="/privacy">Privacy notice</a></p>
   <div class="consent-actions">
     <button type="button" data-consent="denied" class="btn ghost">No thanks</button>
     <button type="button" data-consent="granted" class="btn">Allow analytics</button>
@@ -8,20 +9,34 @@
 <script is:inline>
   (function () {
     var box = document.getElementById('consent');
+    var KEY = 'og_consent';
     var stored = null;
-    try { stored = localStorage.getItem('og_consent'); } catch (e) {}
-    if (!stored) box.hidden = false;
+    try { stored = localStorage.getItem(KEY); } catch (e) {}
+    if (stored !== 'granted' && stored !== 'denied') box.hidden = false;
+
+    // Full Consent Mode v2 state. Ads are never used on this site, so ad signals always stay denied.
+    function state(analytics) {
+      return {
+        analytics_storage: analytics,
+        ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
+        functionality_storage: 'granted', security_storage: 'granted'
+      };
+    }
+
     box.addEventListener('click', function (e) {
       var choice = e.target.getAttribute && e.target.getAttribute('data-consent');
       if (!choice) return;
-      try { localStorage.setItem('og_consent', choice); } catch (err) {}
-      gtag('consent', 'update', { analytics_storage: choice });
-      dataLayer.push({ event: 'consent_choice', consent_analytics: choice });
+      try { localStorage.setItem(KEY, choice); } catch (err) {}
+      var s = state(choice);
+      gtag('consent', 'update', s);
+      // Plain data layer event as well, so GTM triggers and variables can read the choice directly.
+      dataLayer.push({ event: 'consent_update', consent_source: 'banner', consent_analytics: choice, consent_state: s });
       box.hidden = true;
     });
+
     document.querySelectorAll('[data-open-consent]').forEach(function (b) {
       b.hidden = false;
-      b.addEventListener('click', function () { box.hidden = false; });
+      b.addEventListener('click', function () { box.hidden = false; box.querySelector('[data-consent="granted"]').focus(); });
     });
   })();
 </script>

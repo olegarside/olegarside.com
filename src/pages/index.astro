@@ -8,7 +8,7 @@ const site = Astro.site!.href.replace(/\/$/, '');
 const title = `${person.name} – ${person.shortTitle} | Vancouver, BC`;
 const description = 'Measurement & analytics and technical SEO specialist in Greater Vancouver: GA4, Google Tag Manager, server-side tagging, site migrations and GEO for AI search. 12+ years in digital.';
 const sameAs = [person.linkedin, person.github].filter(Boolean);
-const gtmOn = Boolean(import.meta.env.PUBLIC_GTM_ID?.trim());
+import { trackingOn as gtmOn } from '../data/tracking';
 
 const schema = {
   '@context': 'https://schema.org',

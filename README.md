@@ -26,14 +26,17 @@ When it is set:
 - Consent Mode v2 defaults: all storage `denied`; a small banner asks for analytics consent only.
   `ad_storage`, `ad_user_data` and `ad_personalization` always stay denied (no ads on this site).
 - The choice is stored in `localStorage` (`og_consent`) and can be changed via "Privacy settings" in the footer.
+- Container IDs live in `src/data/tracking.ts` (web container `GTM-WLGBFVL6`; optional `sgtmUrl` for the tagging server).
 - Data layer events for GTM:
 
 | event | parameters | fired when |
 |---|---|---|
-| `consent_choice` | `consent_analytics` | visitor answers the banner |
+| `consent_default` | `consent_analytics`, `consent_source` | every page load, before GTM (restored choice or default `denied`) |
+| `consent_update` | `consent_analytics`, `consent_state`, `consent_source` | visitor answers the banner |
 | `contact_click` | `link_url`, `link_text` | mailto link clicked |
 | `profile_click` | `link_url`, `link_text` | LinkedIn / GitHub clicked |
 | `section_view` | `section_id` | a CV section is 40% visible (once per page view) |
+| `company_click`, `credential_click`, `resume_download` | `link_url`, `link_text` | employer / certificate / resume links |
 
 In GTM: Google tag (GA4) on Initialization – All Pages, plus GA4 event tags on Custom Event triggers for the events above.
 Mark `contact_click` as a key event in GA4.
