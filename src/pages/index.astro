@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
-import { person, about, summary, highlights, focus, skills, experience, certifications, education, languages } from '../data/cv';
+import { person, about, ageOn, birthDate, summary, highlights, focus, skills, experience, certifications, education, languages } from '../data/cv';
 
 const site = Astro.site!.href.replace(/\/$/, '');
 const title = `${person.name} – ${person.shortTitle} | Vancouver, BC`;
@@ -134,7 +134,7 @@ const schema = {
       <div class="about">
         <div>
           <h2 id="h-about">A bit about me</h2>
-          {about.map((p) => <p>{p}</p>)}
+          {about.map((p) => p.includes('{age}') ? <p set:html={p.replace('{age}', `<span data-age="${birthDate}">${ageOn()}</span>`)} /> : <p>{p}</p>)}
         </div>
         <picture class="about-photo">
           <source type="image/avif" srcset="/img/about-360.avif 360w, /img/about-720.avif 720w" sizes="(max-width: 700px) 100vw, 20rem" />
@@ -278,6 +278,13 @@ const schema = {
         root.classList.toggle('is-dark', e.matches); label();
       });
     })();
+
+    // Keep the age current between deploys.
+    document.querySelectorAll('[data-age]').forEach(function (el) {
+      var b = el.dataset.age.split('-').map(Number), n = new Date(), a = n.getFullYear() - b[0];
+      if (n.getMonth() + 1 < b[1] || (n.getMonth() + 1 === b[1] && n.getDate() < b[2])) a--;
+      el.textContent = a;
+    });
 
     // Copy email to clipboard (button only shown where the Clipboard API exists).
     (function () {

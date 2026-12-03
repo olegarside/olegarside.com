@@ -21,8 +21,17 @@ export const summary = [
   '12+ years in digital, including in-house roles at Expedia Group (CarRentals.com), IG and Dreamlines, a former team lead of 5–7 SEO specialists, and ~20 website relaunches guided on the technical side. I like to own systems, find out why numbers move, and fix the cause myself.',
 ];
 
+// {age} is replaced with the current age (computed at build time and refreshed in the browser).
+export const birthDate = '1989-09-27';
+export function ageOn(d: Date = new Date()) {
+  const [y, m, day] = birthDate.split('-').map(Number);
+  let a = d.getFullYear() - y;
+  if (d.getMonth() + 1 < m || (d.getMonth() + 1 === m && d.getDate() < day)) a--;
+  return a;
+}
+
 export const about = [
-  'I’m German and spent most of my career in Hamburg, from my first SEO job at CarRentals.com (Expedia Group) to leading teams at an agency and at Dreamlines, with a short stint at IG in London in between.',
+  'I’m {age}, German, and spent most of my career in Hamburg, from my first SEO job at CarRentals.com (Expedia Group) to leading teams at an agency and at Dreamlines, with a short stint at IG in London in between.',
   'In April 2026, my wife and I moved to British Columbia together with our cat Spencer. We now live in New Westminster and are enjoying getting to know the West Coast.',
   'Outside of client work I run a small home lab with Unraid, Docker, Home Assistant and Pi-hole. It is where I try things like server-side tagging before they go anywhere near production, and where most of my side projects start.',
 ];
