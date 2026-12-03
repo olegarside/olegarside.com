@@ -10,7 +10,7 @@ export const person = {
   location: { city: 'New Westminster', region: 'BC', country: 'CA', label: 'New Westminster, BC · Greater Vancouver' },
   email: 'mail@olegarside.com',
   linkedin: 'https://www.linkedin.com/in/ole-garside-87650976',
-  github: 'https://github.com/olegarside',
+  github: '', // e.g. 'https://github.com/olegarside' – shown once portfolio repos are public
   availability: 'Open to in-house roles in Canada · remote or hybrid in Greater Vancouver',
   workStatus: 'Authorized to work in Canada\u00a0· looking for a new challenge from 2027',
   tools: ['GA4', 'Google Tag Manager', 'Server-Side Tagging', 'Consent Mode v2', 'BigQuery', 'Technical SEO'],
