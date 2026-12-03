@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Footer from '../components/Footer.astro';
-import { person, about, ageOn, birthDate, resumes, summary, highlights, focus, skills, experience, certifications, education, languages } from '../data/cv';
+import { person, about, ageOn, birthDate, resumes, summary, highlights, focus, skills, experience, certifications, education, languages, recommendations } from '../data/cv';
 
 const site = Astro.site!.href.replace(/\/$/, '');
 const title = `${person.name} – ${person.shortTitle} | Vancouver, BC`;
@@ -72,7 +72,7 @@ const schema = {
   ],
 };
 ---
-<Base title={title} description={description} schema={schema} image="/img/og-image.jpg">
+<Base title={title} description={description} schema={schema} image="/img/og-image-v2.jpg">
   <nav class="topnav" aria-label="Sections">
     <div class="wrap">
       <a class="brand" href="#top" aria-label="Ole Garside, back to top"><img src="/favicon.svg" alt="" width="28" height="28" /><span>Ole Garside</span></a>
@@ -176,6 +176,20 @@ const schema = {
       ))}
       <p class="earlier">Earlier: online marketing internships at Goodgame Studios and Solegro, Hamburg (2011 – 2014).</p>
     </section>
+
+    {recommendations.length > 0 && (
+      <section id="recommendations" aria-labelledby="h-rec">
+        <h2 id="h-rec">What people say</h2>
+        <div class="recs">
+          {recommendations.map((r) => (
+            <figure class="rec">
+              <blockquote><p>{r.quote}</p></blockquote>
+              <figcaption><strong>{r.url ? <a href={r.url} target="_blank" rel="noopener" data-track="profile_click">{r.name}</a> : r.name}</strong><span>{r.role}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )}
 
     <section id="skills" aria-labelledby="h-skills">
       <h2 id="h-skills">Skills</h2>
