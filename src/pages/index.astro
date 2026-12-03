@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
-import { person, summary, highlights, focus, skills, experience, certifications, education, languages } from '../data/cv';
+import { person, about, summary, highlights, focus, skills, experience, certifications, education, languages } from '../data/cv';
 
 const site = Astro.site!.href.replace(/\/$/, '');
 const title = `${person.name} – ${person.shortTitle} | Vancouver, BC`;
@@ -44,6 +44,7 @@ const schema = {
       email: `mailto:${person.email}`,
       address: { '@type': 'PostalAddress', addressLocality: person.location.city, addressRegion: person.location.region, addressCountry: person.location.country },
       homeLocation: { '@type': 'Place', name: 'Greater Vancouver, British Columbia, Canada' },
+      nationality: { '@type': 'Country', name: 'Germany' },
       sameAs,
       knowsLanguage: languages.map((l) => ({ '@type': 'Language', name: l.name, alternateName: l.code })),
       knowsAbout: [
@@ -77,6 +78,7 @@ const schema = {
       <ul>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
+        <li><a href="#about">About</a></li>
         <li><a href="#credentials">Certifications</a></li>
         <li><a class="nav-cta" href="#contact">Contact</a></li>
       </ul>
@@ -87,7 +89,7 @@ const schema = {
       <div>
         <h1>{person.name}</h1>
         <p class="title">{person.headline}</p>
-        <p class="meta"><span>{person.location.label}</span><span>{person.availability}</span></p>
+        <p class="meta"><span>{person.location.label}</span><span>{person.availability}</span><span class="status"><span class="dot" aria-hidden="true"></span>{person.workStatus}</span></p>
         <ul class="tools" aria-label="Core tools">
           {person.tools.map((t) => <li>{t}</li>)}
         </ul>
@@ -140,7 +142,14 @@ const schema = {
               {job.note && <p class="note">{job.note}</p>}
             </div>
           </div>
-          <ul>{job.bullets.map((b) => <li>{b}</li>)}</ul>
+          {job.collapsed ? (
+            <details class="more">
+              <summary>Show details</summary>
+              <ul>{job.bullets.map((b) => <li>{b}</li>)}</ul>
+            </details>
+          ) : (
+            <ul>{job.bullets.map((b) => <li>{b}</li>)}</ul>
+          )}
         </article>
       ))}
       <p class="earlier">Earlier: online marketing internships at Goodgame Studios and Solegro, Hamburg (2011 – 2014).</p>
@@ -184,6 +193,20 @@ const schema = {
       </div>
     </section>
 
+    <section id="about" aria-labelledby="h-about">
+      <div class="about">
+        <div>
+          <h2 id="h-about">A bit about me</h2>
+          {about.map((p) => <p>{p}</p>)}
+        </div>
+        <picture class="about-photo">
+          <source type="image/avif" srcset="/img/about-360.avif 360w, /img/about-720.avif 720w" sizes="(max-width: 700px) 100vw, 20rem" />
+          <source type="image/webp" srcset="/img/about-360.webp 360w, /img/about-720.webp 720w" sizes="(max-width: 700px) 100vw, 20rem" />
+          <img src="/img/about-360.jpg" srcset="/img/about-360.jpg 360w, /img/about-720.jpg 720w" sizes="(max-width: 700px) 100vw, 20rem" alt="Ole Garside at home in front of a wall of paintings and a record shelf" width="360" height="450" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    </section>
+
     <section id="this-site" aria-labelledby="h-site">
       <h2 id="h-site">How this site is built</h2>
       <div class="summary">
@@ -197,6 +220,7 @@ const schema = {
         <p>I’m looking for an in-house role in Measurement & Analytics, Analytics Implementation or Technical SEO in Canada, remote or hybrid in Greater Vancouver.</p>
         <div class="cta">
           <a class="btn" href={`mailto:${person.email}`} data-track="contact_click">{person.email}</a>
+          <button type="button" class="btn ghost copy" data-copy={person.email} hidden>Copy email</button>
           <a class="btn ghost" href={person.linkedin} rel="me noopener" data-track="profile_click">Connect on LinkedIn</a>
         </div>
       </div>
@@ -226,6 +250,22 @@ const schema = {
         el.classList.add('resetting');
         el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg');
         el.classList.remove('tilting');
+      });
+    })();
+
+    // Copy email to clipboard (button only shown where the Clipboard API exists).
+    (function () {
+      var b = document.querySelector('.copy');
+      if (!b || !navigator.clipboard) return;
+      b.hidden = false;
+      var label = b.textContent;
+      b.addEventListener('click', function () {
+        navigator.clipboard.writeText(b.dataset.copy).then(function () {
+          b.textContent = 'Copied ✓';
+          b.setAttribute('aria-live', 'polite');
+          if (window.dataLayer) dataLayer.push({ event: 'email_copy' });
+          setTimeout(function () { b.textContent = label; }, 2000);
+        });
       });
     })();
 

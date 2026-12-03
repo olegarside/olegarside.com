@@ -1,0 +1,13 @@
+{
+  "name": "Ole Garside – Measurement & Analytics",
+  "short_name": "Ole Garside",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#190f4d",
+  "theme_color": "#190f4d",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

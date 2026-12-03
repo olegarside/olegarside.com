@@ -12,12 +12,19 @@ export const person = {
   linkedin: 'https://www.linkedin.com/in/ole-garside-87650976',
   github: 'https://github.com/olegarside',
   availability: 'Open to in-house roles in Canada · remote or hybrid in Greater Vancouver',
+  workStatus: 'Authorized to work in Canada · looking for a new challenge from 2027',
   tools: ['GA4', 'Google Tag Manager', 'Server-Side Tagging', 'Consent Mode v2', 'BigQuery', 'Technical SEO'],
 };
 
 export const summary = [
   'I build and debug the measurement layer of websites: GA4 and Google Tag Manager setups, data layers, server-side tagging and privacy-first consent that holds up when a site is relaunched.',
   '12+ years in digital, including in-house roles at Expedia Group (CarRentals.com), IG and Dreamlines, a former team lead of 5–7 SEO specialists, and ~20 website relaunches guided on the technical side. I like to own systems, find out why numbers move, and fix the cause myself.',
+];
+
+export const about = [
+  'I’m German and spent most of my career in Hamburg, from my first SEO job at CarRentals.com (Expedia Group) to leading teams at an agency and at Dreamlines, with a short stint at IG in London in between.',
+  'In April 2026, my wife and I moved to British Columbia together with our cat Spencer. We now live in New Westminster and are enjoying getting to know the West Coast.',
+  'Outside of client work I run a small home lab with Unraid, Docker, Home Assistant and Pi-hole. It is where I try things like server-side tagging before they go anywhere near production, and where most of my side projects start.',
 ];
 
 export const highlights = [
@@ -121,6 +128,7 @@ export const experience = [
   {
     title: 'SEO Manager',
     org: 'IG Group',
+    collapsed: true,
     url: 'https://www.ig.com',
     logo: '/logos/ig.webp',
     place: 'London, UK',
@@ -131,6 +139,7 @@ export const experience = [
   {
     title: 'SEO Analyst / Junior SEO Manager',
     org: 'CarRentals.com (Expedia Group)',
+    collapsed: true,
     url: 'https://www.carrentals.com',
     logo: '/logos/carrentals.webp',
     place: 'Hamburg, Germany',
