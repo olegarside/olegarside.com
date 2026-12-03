@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
 import { person, summary, highlights, focus, skills, experience, certifications, education, languages } from '../data/cv';
 
 const site = Astro.site!.href.replace(/\/$/, '');
@@ -56,13 +57,13 @@ const schema = {
         occupationLocation: { '@type': 'AdministrativeArea', name: 'British Columbia, Canada' },
         skills: skills.flatMap((s) => s.items).join(', '),
       },
-      worksFor: { '@type': 'Organization', name: 'Ole Garside (freelance)' },
+      worksFor: { '@type': 'Organization', name: 'Ole Garside (freelance)', url: experience[0].url },
       alumniOf: [
-        ...experience.filter((e) => e.org !== 'Ole Garside').map((e) => ({ '@type': 'Organization', name: e.org })),
+        ...experience.filter((e) => e.org !== 'Ole Garside').map((e) => ({ '@type': 'Organization', name: e.org, ...(e.url && { url: e.url }) })),
         { '@type': 'CollegeOrUniversity', name: 'Europäische Medien- und Business-Akademie', address: 'Hamburg, Germany' },
       ],
       hasCredential: [
-        ...certifications.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.name, credentialCategory: 'certificate', recognizedBy: { '@type': 'Organization', name: c.issuer }, dateCreated: c.year })),
+        ...certifications.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.name, credentialCategory: 'certificate', recognizedBy: { '@type': 'Organization', name: c.issuer }, dateCreated: c.year, ...(c.url && { url: c.url }) })),
         { '@type': 'EducationalOccupationalCredential', name: education[0].name, credentialCategory: 'degree', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Europäische Medien- und Business-Akademie' }, dateCreated: education[0].year },
       ],
     },
@@ -70,7 +71,18 @@ const schema = {
 };
 ---
 <Base title={title} description={description} schema={schema} image="/img/og-image.jpg">
-  <header class="hero">
+  <nav class="topnav" aria-label="Sections">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Ole Garside, back to top"><img src="/favicon.svg" alt="" width="28" height="28" /><span>Ole Garside</span></a>
+      <ul>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#credentials">Certifications</a></li>
+        <li><a class="nav-cta" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+  <header class="hero" id="top">
     <div class="wrap">
       <div>
         <h1>{person.name}</h1>
@@ -114,12 +126,20 @@ const schema = {
       <h2 id="h-exp">Experience</h2>
       {experience.map((job) => (
         <article class="job">
-          <div class="job-head">
-            <h3>{job.title}</h3>
-            <span class="dates">{job.dates}</span>
+          <div class="job-top">
+            <Logo name={job.org} logo={job.logo} />
+            <div class="job-main">
+              <div class="job-head">
+                <h3>{job.title}</h3>
+                <span class="dates">{job.dates}</span>
+              </div>
+              <p class="org">
+                {job.url ? <a href={job.url} target="_blank" rel="noopener" data-track="company_click">{job.org}<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> : job.org}
+                {job.orgNote && <small> · {job.orgNote}</small>} <small>· {job.place}</small>
+              </p>
+              {job.note && <p class="note">{job.note}</p>}
+            </div>
           </div>
-          <p class="org">{job.org}{job.orgNote && <small> · {job.orgNote}</small>} <small>· {job.place}</small></p>
-          {job.note && <p class="note">{job.note}</p>}
           <ul>{job.bullets.map((b) => <li>{b}</li>)}</ul>
         </article>
       ))}
@@ -143,7 +163,15 @@ const schema = {
         <div>
           <h2 id="h-cred">Certifications</h2>
           <ul class="list">
-            {certifications.map((c) => <li>{c.name}<small>{c.issuer} · {c.year}</small></li>)}
+            {certifications.map((c) => (
+              <li class="with-logo">
+                <Logo name={c.issuer} logo={c.logo} size="sm" />
+                <span>
+                  {c.url ? <a href={c.url} target="_blank" rel="noopener" data-track="credential_click">{c.name}<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a> : c.name}
+                  <small>{c.issuer} · {c.year}{c.url && c.issuer !== 'Ryte' && ' · verified credential'}</small>
+                </span>
+              </li>
+            ))}
           </ul>
         </div>
         <div>
@@ -176,6 +204,31 @@ const schema = {
   </main>
 
   <script is:inline>
+    // Subtle 3D tilt for the portrait, mouse/trackpad only.
+    (function () {
+      var el = document.querySelector('.portrait');
+      if (!el || !matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var raf = 0;
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () {
+          el.classList.remove('resetting');
+          el.classList.add('tilting');
+          el.style.setProperty('--ry', ((x - .5) * 18).toFixed(2) + 'deg');
+          el.style.setProperty('--rx', ((.5 - y) * 18).toFixed(2) + 'deg');
+          el.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+          el.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        });
+      });
+      el.addEventListener('pointerleave', function () {
+        cancelAnimationFrame(raf);
+        el.classList.add('resetting');
+        el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg');
+        el.classList.remove('tilting');
+      });
+    })();
+
     // Count-up for the highlight numbers. The real values are in the HTML; this only animates them.
     (function () {
       if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;

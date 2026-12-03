@@ -5,7 +5,7 @@ export const person = {
   name: 'Ole Garside',
   givenName: 'Ole',
   familyName: 'Garside',
-  headline: 'Measurement & Analytics Specialist with deep technical SEO roots',
+  headline: 'Measurement & Analytics Specialist · Technical SEO',
   shortTitle: 'Web Analytics, Measurement & Technical SEO',
   location: { city: 'New Westminster', region: 'BC', country: 'CA', label: 'New Westminster, BC · Greater Vancouver' },
   email: 'mail@olegarside.com',
@@ -65,10 +65,13 @@ export const skills = [
   },
 ];
 
+// logo: path under /public/logos; empty → monogram fallback. url: company website; empty → no link.
 export const experience = [
   {
     title: 'Web Analytics, Tracking & SEO Specialist (Freelance)',
     org: 'Ole Garside',
+    url: 'https://garside.digital',
+    logo: '/logos/ole-garside.svg',
     place: 'Hamburg, Germany / New Westminster, BC (remote)',
     start: '2021-01',
     dates: 'Jan 2021 – Present',
@@ -85,6 +88,8 @@ export const experience = [
   {
     title: 'Global Team Lead Content',
     org: 'Dreamlines',
+    url: 'https://www.dreamlines.de',
+    logo: '',
     orgNote: 'online cruise booking platform',
     place: 'Hamburg, Germany',
     start: '2023-12',
@@ -99,6 +104,8 @@ export const experience = [
   {
     title: 'Team Lead, Digital Marketing – Organic',
     org: 'Second Elements',
+    url: '',
+    logo: '',
     orgNote: 'digital marketing agency',
     place: 'Hamburg, Germany',
     start: '2016-09',
@@ -114,6 +121,8 @@ export const experience = [
   {
     title: 'SEO Manager',
     org: 'IG Group',
+    url: 'https://www.ig.com',
+    logo: '',
     place: 'London, UK',
     start: '2017-01',
     dates: 'Jan 2017 – Mar 2017',
@@ -122,6 +131,8 @@ export const experience = [
   {
     title: 'SEO Analyst / Junior SEO Manager',
     org: 'CarRentals.com (Expedia Group)',
+    url: 'https://www.carrentals.com',
+    logo: '',
     place: 'Hamburg, Germany',
     start: '2014-08',
     dates: 'Aug 2014 – Aug 2016',
@@ -133,10 +144,10 @@ export const experience = [
 ];
 
 export const certifications = [
-  { name: 'Google Analytics Certification', issuer: 'Google', year: '2026' },
-  { name: 'Google Ads Measurement Certification', issuer: 'Google', year: '2026' },
-  { name: 'Data Engineer Associate', issuer: 'DataCamp', year: '2026' },
-  { name: 'Ryte Expert Badge', issuer: 'Ryte', year: '2021' },
+  { name: 'Google Analytics Certification', issuer: 'Google', year: '2026', logo: '/logos/google.svg', url: 'https://skillshop.credential.net/8b62561a-dced-4505-97c1-1eaa2f4342b3#acc.UksZQw3c' },
+  { name: 'Google Ads Measurement Certification', issuer: 'Google', year: '2026', logo: '/logos/google.svg', url: 'https://skillshop.credential.net/b087847f-f36c-4934-a40e-ed189de622e0#acc.mMf9gqJo' },
+  { name: 'Data Engineer Associate', issuer: 'DataCamp', year: '2026', logo: '/logos/datacamp.svg', url: 'https://www.datacamp.com/certificate/DEA0012848023658' },
+  { name: 'Ryte Expert Badge', issuer: 'Ryte', year: '2021', logo: '', url: 'https://de.ryte.com/' },
 ];
 
 export const education = [

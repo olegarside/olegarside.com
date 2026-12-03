@@ -1,0 +1,11 @@
+---
+// Square logo badge. Falls back to a monogram when no logo file is set.
+interface Props { name: string; logo?: string; size?: 'md' | 'sm' }
+const { name, logo, size = 'md' } = Astro.props;
+const clean = name.replace(/\(.*?\)/g, '').replace(/\.com|Group/gi, '').trim();
+const words = clean.split(/\s+/).filter(Boolean);
+const mono = (words.length > 1 ? words[0][0] + words[1][0] : clean.slice(0, clean.length <= 2 ? 2 : 1)).toUpperCase();
+---
+<span class:list={['logo-badge', size]} aria-hidden="true">
+  {logo ? <img src={logo} alt="" width="28" height="28" loading="lazy" decoding="async" /> : <span class="mono">{mono}</span>}
+</span>
