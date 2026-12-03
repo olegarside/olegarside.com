@@ -1,4 +1,7 @@
+# Content Signals (https://contentsignals.org/): this is a public CV,
+# so search, AI answers and AI training are all welcome.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://olegarside.com/sitemap-index.xml
