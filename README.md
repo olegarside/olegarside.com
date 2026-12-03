@@ -38,14 +38,18 @@ When it is set:
 In GTM: Google tag (GA4) on Initialization – All Pages, plus GA4 event tags on Custom Event triggers for the events above.
 Mark `contact_click` as a key event in GA4.
 
-## Deployment (Cloudflare Pages)
+## Deployment (Cloudflare Workers, static assets)
 
-1. Push this repo to GitHub.
-2. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick the repo.
-3. Framework preset **Astro**, build command `npm run build`, output directory `dist`.
-4. Environment variables: `PUBLIC_GTM_ID=GTM-…` (optional), `NODE_VERSION=22`.
-5. Custom domains → add `olegarside.com` and `www.olegarside.com` (redirect www → apex with a Redirect Rule).
+The site deploys as a Cloudflare Worker that only serves static files (`wrangler.jsonc` → `./dist`). No server code.
 
+1. Cloudflare dashboard → Workers & Pages → Create → Import a repository → `olegarside/olegarside.com`.
+2. Project name `olegarside-com` (must match `name` in `wrangler.jsonc`).
+3. Build command `npm run build`, deploy command `npx wrangler deploy`.
+4. Build variables: `NODE_VERSION=22`, optional `PUBLIC_GTM_ID=GTM-…`.
+5. Worker → Settings → Domains & Routes → add `olegarside.com` and `www.olegarside.com` as Custom Domains;
+   redirect www → apex with a Redirect Rule on the zone.
+
+Every push to `main` deploys to production; other branches get preview URLs.
 `public/_headers` sets security headers and long-term caching for hashed assets.
 
 ## SEO checklist after go-live
