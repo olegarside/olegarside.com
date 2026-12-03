@@ -244,10 +244,11 @@ footer button { background: none; border: 0; padding: 0; font: inherit; color: v
 
 /* ---------- Work status ---------- */
 .hero .meta .status { display: flex; align-items: flex-start; gap: .6rem; margin-top: .35rem; color: #fff; font-weight: 600; }
-.dot { flex: none; width: .6rem; height: .6rem; margin-top: calc((1lh - .6rem) / 2); border-radius: 50%; background: #3ddc97; box-shadow: 0 0 0 0 rgba(61,220,151,.6); }
+.dot { position: relative; flex: none; width: .6rem; height: .6rem; margin-top: calc((1lh - .6rem) / 2); border-radius: 50%; background: #3ddc97; }
+.dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #3ddc97; opacity: 0; }
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(61,220,151,.55); } 70% { box-shadow: 0 0 0 .5rem rgba(61,220,151,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,151,0); } }
-  .dot { animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse { 0% { transform: scale(1); opacity: .5; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+  .dot::after { animation: pulse 2.4s ease-out infinite; }
 }
 
 /* ---------- Collapsible older roles ---------- */
@@ -329,3 +330,8 @@ footer button { color: var(--primary); }
 
 /* Headline: on narrow screens the second part gets its own line instead of a dangling "·" */
 @media (max-width: 640px) { .hero .title .sep { display: none; } .hero .title .title-2 { display: block; } }
+/* Key-fact tags: tidy two-column grid on phones instead of ragged wrapping */
+@media (max-width: 640px) {
+  .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tools li { text-align: center; padding: .3rem .5rem; overflow-wrap: anywhere; }
+}

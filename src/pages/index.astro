@@ -6,7 +6,7 @@ import { person, about, ageOn, birthDate, resumes, summary, highlights, focus, s
 
 const site = Astro.site!.href.replace(/\/$/, '');
 const title = `${person.name} – ${person.shortTitle} | Vancouver, BC`;
-const description = 'Measurement & analytics and technical SEO specialist in Greater Vancouver: GA4, Google Tag Manager, server-side tagging, site migrations, crawling and indexing. 12+ years in digital.';
+const description = 'Measurement & analytics and technical SEO specialist in Greater Vancouver: GA4, Google Tag Manager, server-side tagging, site migrations and GEO for AI search. 12+ years in digital.';
 const sameAs = [person.linkedin, person.github].filter(Boolean);
 const gtmOn = Boolean(import.meta.env.PUBLIC_GTM_ID?.trim());
 
@@ -51,7 +51,7 @@ const schema = {
       knowsAbout: [
         'Google Analytics 4', 'Google Tag Manager', 'Server-side tagging', 'Consent Mode', 'Data layer',
         'Web analytics', 'Google BigQuery', 'SQL', 'Technical SEO', 'Structured data', 'Core Web Vitals',
-        'Site migrations', 'SEO split testing', 'A/B testing',
+        'Site migrations', 'Generative engine optimization', 'AI search visibility', 'SEO split testing', 'A/B testing',
       ],
       hasOccupation: {
         '@type': 'Occupation',
@@ -218,14 +218,14 @@ const schema = {
     <section id="this-site" aria-labelledby="h-site">
       <h2 id="h-site">How this site is built</h2>
       <div class="summary">
-        <p>A static page with no framework JavaScript, built with Astro and deployed from Git. It carries Schema.org <code>ProfilePage</code> and <code>Person</code> markup, a sitemap and self-hosted fonts{gtmOn ? ', and runs Google Tag Manager with Consent Mode v2: nothing is measured until you opt in, and contact clicks reach GA4 as data layer events.' : '.'}</p>
+        <p>A static page with no framework JavaScript, built with Astro and deployed from Git. It carries Schema.org <code>ProfilePage</code> and <code>Person</code> markup, a sitemap, an <a href="/llms.txt"><code>llms.txt</code></a> for AI assistants and self-hosted fonts{gtmOn ? ', and runs Google Tag Manager with Consent Mode v2: nothing is measured until you opt in, and contact clicks reach GA4 as data layer events.' : '.'}</p>
       </div>
     </section>
 
     <section id="contact" aria-labelledby="h-contact">
       <div class="contact">
         <h2 id="h-contact">Let’s talk</h2>
-        <p>I’m looking for an in-house role in Measurement & Analytics, Analytics Implementation or Technical SEO in Canada, remote or hybrid in Greater Vancouver.</p>
+        <p>I’m looking for an in-house role in Measurement & Analytics, Analytics Implementation, Technical SEO or GEO in Canada, remote or hybrid in Greater Vancouver.</p>
         <div class="cta">
           <a class="btn" href={`mailto:${person.email}`} data-track="contact_click">{person.email}</a>
           <button type="button" class="btn ghost copy" data-copy={person.email} hidden>Copy email</button>

@@ -5,19 +5,19 @@ export const person = {
   name: 'Ole Garside',
   givenName: 'Ole',
   familyName: 'Garside',
-  headline: 'Measurement & Analytics Specialist · Technical SEO',
-  shortTitle: 'Web Analytics, Measurement & Technical SEO',
+  headline: 'Measurement & Analytics Specialist · Technical SEO & GEO',
+  shortTitle: 'Measurement, Technical SEO & GEO',
   location: { city: 'New Westminster', region: 'BC', country: 'CA', label: 'New Westminster, BC (Greater Vancouver)' },
   email: 'mail@olegarside.com',
   linkedin: 'https://www.linkedin.com/in/ole-garside-87650976',
   github: '', // e.g. 'https://github.com/olegarside' – shown once portfolio repos are public
   availability: 'Open to in-house roles in Canada, remote or hybrid in Greater Vancouver',
   workStatus: 'Authorized to work in Canada, looking for a new challenge from 2027',
-  tools: ['GA4', 'Google Tag Manager', 'Server-Side Tagging', 'Consent Mode v2', 'BigQuery', 'Technical SEO', 'Site Migrations'],
+  tools: ['GA4', 'Google Tag Manager', 'Server-Side Tagging', 'Consent Mode v2', 'Technical SEO', 'GEO', 'BigQuery', 'Site Migrations'],
 };
 
 export const summary = [
-  'I work where tracking and technical SEO meet. I build and debug the measurement layer of websites, from GA4 and Google Tag Manager to data layers, server-side tagging and privacy-first consent. And I make sure search engines can crawl, index and rank what gets built.',
+  'I work where tracking and technical SEO meet. I build and debug the measurement layer of websites, from GA4 and Google Tag Manager to data layers, server-side tagging and privacy-first consent. And I make sure search engines and AI assistants can crawl, understand and recommend what gets built.',
   'I’ve spent 12+ years in digital marketing, about ten of them in SEO: in-house at Expedia Group (CarRentals.com), IG and Dreamlines, and agency-side at the digital marketing agency Second Elements, where I led a team of 5–7 SEO specialists. Along the way, I’ve guided around 20 website relaunches through migrations and redirects and grown a pharma brand’s organic traffic fivefold to about 1 million sessions a year. I validate SEO changes with split tests rather than opinions.',
   'I enjoy owning systems end to end: finding out why the numbers move and fixing the root cause myself.',
 ];
@@ -56,8 +56,8 @@ export const focus = [
     text: 'GA4 and Google Tag Manager implementation, data layer design, server-side tagging, Consent Mode v2 and CMP integration. Tracking that survives relaunches and is documented for the next person.',
   },
   {
-    title: 'Technical SEO & Optimization',
-    text: 'Audits, crawlability and indexing, migrations and redirects, Core Web Vitals, structured data, hreflang, and AI search visibility. Changes backed by data, ideally from a split test.',
+    title: 'Technical SEO & GEO',
+    text: 'Audits, crawlability and indexing, migrations and redirects, Core Web Vitals, structured data and hreflang. Generative engine optimization (GEO) for Google AI Overviews, AI Mode, ChatGPT and Perplexity, with AI referral traffic measured in GA4. Changes backed by data, ideally from a split test.',
   },
   {
     title: 'Analytics Engineering',
@@ -75,8 +75,8 @@ export const skills = [
     items: ['SQL', 'Google BigQuery', 'Supabase (PostgreSQL)', 'n8n', 'Data Studio (formerly Looker Studio)', 'Supermetrics', 'Google Search Console incl. API', 'Data warehousing (Kimball)'],
   },
   {
-    group: 'Technical SEO',
-    items: ['Site audits', 'Crawlability & indexability', 'Site migrations & redirects', 'Core Web Vitals', 'Structured data', 'Hreflang & international SEO', 'Log file analysis', 'AI Overviews & AI Mode visibility', 'Screaming Frog', 'Sistrix', 'Ahrefs'],
+    group: 'Technical SEO & GEO',
+    items: ['Site audits', 'Crawlability & indexability', 'Site migrations & redirects', 'Core Web Vitals', 'Structured data', 'Hreflang & international SEO', 'Log file analysis', 'GEO (generative engine optimization)', 'AI Overviews & AI Mode visibility', 'AI crawler access & llms.txt', 'AI referral tracking in GA4', 'Screaming Frog', 'Sistrix', 'Ahrefs'],
   },
   {
     group: 'Experimentation & Optimization',
@@ -104,7 +104,7 @@ export const experience = [
       'Built GDPR-compliant tracking from scratch for several subsidiaries of a leading German technology group, plus actionable Data Studio dashboards for stakeholders.',
       'Built 20-page Data Studio dashboards for 12 portals of a B2B media group in the automotive and mobility industry; integrated Meta, LinkedIn and Brevo data via Supermetrics and added a BigQuery-backed benchmark dashboard.',
       'Led content strategy, technical SEO and link building for two patient awareness portals on rare autoimmune diseases; as of 2026, one portal ranks in the top 10 for 35 of 41 tracked keywords, 12 of them at #1.',
-      'Analyzed visibility in Google AI Overviews and AI Mode and tracked AI assistant referral traffic (ChatGPT, Perplexity, Gemini, Copilot) in GA4.',
+      'Added GEO (generative engine optimization) to client work: analyzed visibility in Google AI Overviews and AI Mode, and tracked AI assistant referral traffic (ChatGPT, Perplexity, Gemini, Copilot) in GA4.',
       'Ran 10 client workshops on GA4, Google Tag Manager, Data Studio and SEO; taught ~15 SEO courses (~300 participants) as a lecturer for ecomex (2021–2023).',
     ],
   },
