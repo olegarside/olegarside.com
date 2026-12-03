@@ -8,7 +8,7 @@ const gtmOn = Boolean(import.meta.env.PUBLIC_GTM_ID?.trim());
 const cfAnalyticsOn = Boolean(import.meta.env.PUBLIC_CF_BEACON_TOKEN?.trim()) || import.meta.env.PUBLIC_CF_WEB_ANALYTICS === 'true';
 const updated = '2026-12-03';
 ---
-<Base title="Privacy Policy | Ole Garside" description="How olegarside.com handles personal information: hosting, analytics, consent and your rights.">
+<Base title="Privacy & Legal Notice | Ole Garside" description="Site owner, contact and how olegarside.com handles personal information: hosting, analytics, consent and your rights.">
   <header class="slimbar">
     <div class="wrap">
       <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" />Ole Garside</a>
@@ -18,14 +18,15 @@ const updated = '2026-12-03';
   <div class="strip" aria-hidden="true"></div>
 
   <main id="main" class="wrap legal">
-    <h1>Privacy Policy</h1>
+    <h1>Privacy &amp; legal notice</h1>
     <p class="updated">Last updated: <time datetime={updated}>December 3, 2026</time></p>
 
     <p>This website is the personal online CV of {person.name}. I keep the collection of personal information to the minimum needed to run the site and, if you agree, to understand how it is used. This policy is written to meet the requirements of Canada’s PIPEDA, British Columbia’s PIPA and, for visitors from the EU, the GDPR.</p>
 
-    <h2>Who is responsible</h2>
+    <h2>Site owner and contact</h2>
+    <p>olegarside.com is the personal, non-commercial CV website of a private individual based in Canada.</p>
     <p>{person.name}<br />{person.location.city}, British Columbia, Canada<br />Email: <a href={`mailto:${person.email}`}>{person.email}</a></p>
-    <p>I am also the person accountable for privacy questions about this site. Write to the email address above for any request described below.</p>
+    <p>I am responsible for the content of this site and accountable for privacy questions about this site. Write to the email address above for any request described below.</p>
 
     <h2>What happens when you visit</h2>
     <h3>Hosting and delivery (Cloudflare)</h3>
