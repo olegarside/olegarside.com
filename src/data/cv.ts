@@ -5,12 +5,13 @@ export const person = {
   name: 'Ole Garside',
   givenName: 'Ole',
   familyName: 'Garside',
+  alternateName: ['Ole Gitzbrecht'], // former name, schema only
   headline: 'Measurement & Analytics Specialist · Technical SEO & GEO',
   shortTitle: 'Measurement, Technical SEO & GEO',
   location: { city: 'New Westminster', region: 'BC', country: 'CA', label: 'New Westminster, BC (Greater Vancouver)' },
   email: 'mail@olegarside.com',
   linkedin: 'https://www.linkedin.com/in/ole-garside-87650976',
-  github: '', // e.g. 'https://github.com/olegarside' – shown once portfolio repos are public
+  github: '', // intentionally not linked (Ole, 2026-12-03)
   availability: 'Open to in-house roles in Canada, remote or hybrid in Greater Vancouver',
   workStatus: 'Authorized to work in Canada, looking for a new challenge from 2027',
   tools: ['GA4', 'Google Tag Manager', 'Server-Side Tagging', 'Consent Mode v2', 'Technical SEO', 'GEO', 'BigQuery', 'Site Migrations'],
