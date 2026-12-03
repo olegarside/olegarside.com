@@ -330,8 +330,5 @@ footer button { color: var(--primary); }
 
 /* Headline: on narrow screens the second part gets its own line instead of a dangling "·" */
 @media (max-width: 640px) { .hero .title .sep { display: none; } .hero .title .title-2 { display: block; } }
-/* Key-fact tags: tidy two-column grid on phones instead of ragged wrapping */
-@media (max-width: 640px) {
-  .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tools li { text-align: center; padding: .3rem .5rem; overflow-wrap: anywhere; }
-}
+/* Key-fact tags: a bit more compact on phones so they wrap into fewer rows */
+@media (max-width: 640px) { .tools { gap: .4rem; } .tools li { padding: .15rem .55rem; } }
