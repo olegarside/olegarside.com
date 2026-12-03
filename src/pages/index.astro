@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Footer from '../components/Footer.astro';
-import { person, about, ageOn, birthDate, resumes, summary, highlights, focus, skills, experience, certifications, education, languages, recommendations } from '../data/cv';
+import { person, about, ageOn, birthDate, resumes, summary, highlights, focus, skills, experience, certifications, education, languages, recommendations, recommendationsSource } from '../data/cv';
 
 const site = Astro.site!.href.replace(/\/$/, '');
 const title = `${person.name} – ${person.shortTitle} | Vancouver, BC`;
@@ -179,7 +179,7 @@ const schema = {
 
     {recommendations.length > 0 && (
       <section id="recommendations" aria-labelledby="h-rec">
-        <h2 id="h-rec">What people say</h2>
+        <h2 id="h-rec">What clients say</h2>
         <div class="recs">
           {recommendations.map((r) => (
             <figure class="rec">
@@ -188,6 +188,7 @@ const schema = {
             </figure>
           ))}
         </div>
+        <p class="rec-source">Reviews from freelance clients and course participants, originally on <a href={recommendationsSource.url} target="_blank" rel="noopener" data-track="company_click">{recommendationsSource.label}<span class="ext" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a>, translated from German.</p>
       </section>
     )}
 

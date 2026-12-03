@@ -171,7 +171,13 @@ export const experience = [
 // Recommendations from colleagues or clients (e.g. from LinkedIn). The section stays hidden while this list is empty.
 // Only add real quotes with the person's permission. Example:
 // { quote: 'Ole rebuilt our tracking …', name: 'Jane Doe', role: 'Head of Marketing, Example Inc.', url: 'https://www.linkedin.com/in/…' }
-export const recommendations: { quote: string; name: string; role: string; url?: string }[] = [];
+export const recommendations: { quote: string; name: string; role: string; url?: string }[] = [
+  { quote: 'Especially when it comes to tricky tracking issues, complex analytics analyses and anything SEO, he is a true specialist.', name: 'Vivien-Sara Billhardt', role: 'Client · Web analytics & SEO consulting' },
+  { quote: 'Thanks to Ole Garside, we rebuilt our analytics setup from the ground up. We’re completely happy with the result, and working together was great.', name: 'Sirko Polster', role: 'Client · Google Analytics 4 setup' },
+  { quote: '… Especially with technical problems, Ole Garside impressed us with his know-how and actionable recommendations …', name: 'Christine Sudbrink', role: 'Client · SEO consulting' },
+  { quote: 'I’m very grateful to have had Ole as my SEO lecturer. … I learned a great deal and can only recommend him!', name: 'Julia Engelhard', role: 'Course participant · SEO training' },
+];
+export const recommendationsSource = { label: 'garside.digital', url: 'https://garside.digital' };
 
 export const certifications = [
   { name: 'Google Analytics Certification', issuer: 'Google', year: '2026', logo: '/logos/google.webp', url: 'https://skillshop.credential.net/8b62561a-dced-4505-97c1-1eaa2f4342b3#acc.UksZQw3c' },
