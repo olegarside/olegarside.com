@@ -319,3 +319,10 @@ footer button { color: var(--primary); }
 .resume-dl a:hover { background: rgba(255,255,255,.12); border-color: var(--pink); color: #fff; transform: translateY(-2px); }
 .resume-dl svg { flex: none; width: 28px; height: 28px; color: var(--pink); }
 .resume-dl small { display: block; font-weight: 400; font-size: .85rem; color: var(--on-dark); }
+
+/* Hero buttons in one row on phones */
+@media (max-width: 640px) {
+  .hero .cta { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .hero .cta .btn { padding: .8rem .4rem; font-size: .92rem; }
+  .hero .cta .pdf-hint { display: none; }
+}

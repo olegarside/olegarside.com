@@ -104,7 +104,7 @@ const schema = {
           <a class="btn" href={`mailto:${person.email}`} data-track="contact_click">Email me</a>
           <a class="btn ghost" href={person.linkedin} rel="me noopener" data-track="profile_click">LinkedIn</a>
           {person.github && <a class="btn ghost" href={person.github} rel="me noopener" data-track="profile_click">GitHub</a>}
-          <a class="btn ghost" href="#resume">Resume (PDF)</a>
+          <a class="btn ghost" href="#resume">Resume<span class="pdf-hint"> (PDF)</span></a>
         </div>
       </div>
       <picture class="portrait">
