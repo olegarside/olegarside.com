@@ -5,5 +5,5 @@ export default defineConfig({
   site: 'https://olegarside.com',
   trailingSlash: 'never',
   build: { format: 'file', inlineStylesheets: 'always' },
-  integrations: [sitemap({ filter: (page) => !page.includes('/404') })],
+  integrations: [sitemap({ filter: (page) => !/\/(404|privacy)/.test(page) })],
 });

@@ -27,7 +27,7 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN?.trim();
     <title>{title}</title>
     <meta name="description" content={description} />
     {!noindex && <link rel="canonical" href={canonical} />}
-    {noindex && <meta name="robots" content="noindex" />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="theme-color" content="#190f4d" />
     <meta name="color-scheme" content="light dark" />
     <script is:inline>
