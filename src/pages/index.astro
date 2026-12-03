@@ -175,6 +175,30 @@ const schema = {
     </section>
   </main>
 
+  <script is:inline>
+    // Count-up for the highlight numbers. The real values are in the HTML; this only animates them.
+    (function () {
+      if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var els = document.querySelectorAll('.stats strong');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          io.unobserve(en.target);
+          var el = en.target, m = el.textContent.match(/^(\D*)(\d+)(.*)$/);
+          if (!m) return;
+          var end = +m[2], t0 = null;
+          (function step(t) {
+            t0 = t0 || t;
+            var k = Math.min((t - t0) / 1100, 1), e = 1 - Math.pow(1 - k, 3);
+            el.textContent = m[1] + Math.round(end * e) + m[3];
+            if (k < 1) requestAnimationFrame(step);
+          })(performance.now());
+        });
+      }, { threshold: 0.6 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+
   <footer>
     <div class="wrap">
       <span>© {new Date().getFullYear()} {person.name} · {person.location.city}, {person.location.region}</span>

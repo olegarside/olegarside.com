@@ -53,7 +53,7 @@ h2 { font-size: 1.65rem; font-weight: 700; padding-bottom: .4rem; margin-bottom:
 .summary p + p { margin-top: .8rem; }
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 1.5rem 0 0; }
 .stats li { border: 1px solid var(--light); border-radius: .5rem; padding: 1rem 1.1rem; }
-.stats strong { display: block; font: 700 2rem/1.1 var(--head); color: var(--primary); }
+.stats strong { display: block; font: 700 2rem/1.1 var(--head); color: var(--primary); font-variant-numeric: tabular-nums; }
 .stats span { font-size: .92rem; color: var(--muted); }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
 .card { background: var(--card); border-radius: .5rem; padding: 1.25rem 1.3rem; border-top: 4px solid var(--primary); }
@@ -112,3 +112,50 @@ footer button { background: none; border: 0; padding: 0; font: inherit; color: v
   .contact p { color: var(--navy); }
   main section { padding-top: 1.25rem; break-inside: avoid-page; }
 }
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero entrance: staggered fade-up (transform only on the photo, so LCP is not delayed) */
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes settle { from { transform: translateY(10px) scale(.97); } to { transform: none; } }
+  .hero h1, .hero .title, .hero .meta, .hero .tools, .hero .cta { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; }
+  .hero .title { animation-delay: .08s; }
+  .hero .meta { animation-delay: .16s; }
+  .hero .tools { animation-delay: .24s; }
+  .hero .cta { animation-delay: .32s; }
+  .tools li { transition: border-color .2s, color .2s, background-color .2s; }
+  .tools li:hover { border-color: var(--pink); color: #fff; background: rgba(234,110,137,.12); }
+  .portrait { animation: settle .8s cubic-bezier(.2,.7,.2,1) both; transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s; }
+  .portrait:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 28px 50px rgba(0,0,0,.38); }
+
+  /* Flowing colour strip */
+  @keyframes flow { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+  .strip { background: linear-gradient(90deg, #c218fa, #ea6e89, #ff6863, #ea6e89, #c218fa); background-size: 200% 100%; animation: flow 12s linear infinite; }
+
+  /* Buttons, cards, chips */
+  .btn { transition: transform .2s, background-color .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(234,110,137,.3); }
+  .btn.ghost:hover { box-shadow: none; }
+  .card, .stats li { transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s; }
+  .card:hover, .stats li:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,15,92,.1); }
+  .chips li { transition: background-color .2s, border-color .2s, color .2s; }
+  .chips li:hover { background: #fff; border-color: var(--pink); color: var(--primary); }
+  h2 { background: linear-gradient(var(--pink), var(--pink)) left bottom / 0 3px no-repeat; border-bottom-color: transparent; transition: background-size .6s cubic-bezier(.2,.7,.2,1); }
+  .job { position: relative; }
+  .job::before { content: ''; position: absolute; left: -1rem; top: 1.4rem; bottom: 1.4rem; width: 3px; border-radius: 3px; background: var(--strip); transform: scaleY(0); transform-origin: top; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+  .job:first-of-type::before { top: .2rem; }
+  .job:hover::before { transform: scaleY(1); }
+
+  /* Scroll reveal, CSS only (scroll-driven animations; older browsers simply show everything) */
+  @supports (animation-timeline: view()) {
+    @keyframes reveal { from { clip-path: inset(-3rem -3rem 100% -3rem); transform: translateY(28px); } to { clip-path: inset(-3rem); transform: none; } }
+    @keyframes underline { to { background-size: 100% 3px; } }
+    main .card, main .stats li, main .job, main .skills > div, main .list li, main .summary, main .contact, main .earlier {
+      animation-name: reveal; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 0% entry 90%;
+    }
+    main h2 { animation-name: underline; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: entry 40% cover 30%; }
+  }
+  @supports not (animation-timeline: view()) { h2 { background-size: 100% 3px; } }
+}
+@media (prefers-reduced-motion: reduce) { h2 { border-bottom-color: var(--pink); } }
+@media print { *, *::before, *::after { animation: none !important; transition: none !important; } h2 { border-bottom-color: var(--pink) !important; background: none !important; } }
