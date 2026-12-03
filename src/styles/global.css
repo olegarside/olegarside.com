@@ -18,7 +18,7 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --navy: #e7eaf7;
     --primary: #b3b8ff;
     --muted: #a5acd0;
@@ -29,6 +29,17 @@
     --surface: #140f38;
     color-scheme: dark;
   }
+}
+:root[data-theme="dark"] {
+  --navy: #e7eaf7;
+  --primary: #b3b8ff;
+  --muted: #a5acd0;
+  --light: #2d2766;
+  --card: #18123f;
+  --pink-text: #ff8fa6;
+  --bg: #0e0a2b;
+  --surface: #140f38;
+  color-scheme: dark;
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -205,7 +216,7 @@ footer button { background: none; border: 0; padding: 0; font: inherit; color: v
 .topnav .brand:hover { background: none; }
 .topnav .nav-cta { color: #190f4d; background: var(--pink); margin-left: .35rem; }
 .topnav .nav-cta:hover { color: #190f4d; background: #ff8aa2; }
-@media (max-width: 640px) { .topnav li:not(:last-child) { display: none; } }
+@media (max-width: 640px) { .topnav li:not(:nth-last-child(-n+2)) { display: none; } }
 
 /* ---------- Logos ---------- */
 .logo-badge { flex: none; display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: .6rem; background: var(--logo-bg); border: 1px solid var(--light); box-shadow: 0 2px 6px rgba(0,15,92,.06); overflow: hidden; }
@@ -250,8 +261,20 @@ footer button { background: none; border: 0; padding: 0; font: inherit; color: v
 
 /* ---------- Dark mode details ---------- */
 @media (prefers-color-scheme: dark) {
-  .card:hover, .stats li:hover { box-shadow: 0 12px 28px rgba(0,0,0,.35); }
-  .consent { box-shadow: 0 10px 30px rgba(0,0,0,.5); }
-  .summary code, code { color: var(--navy); }
-  footer button { color: var(--primary); }
+  :root:not([data-theme="light"]) .card:hover, :root:not([data-theme="light"]) .stats li:hover { box-shadow: 0 12px 28px rgba(0,0,0,.35); }
+  :root:not([data-theme="light"]) .consent { box-shadow: 0 10px 30px rgba(0,0,0,.5); }
 }
+:root[data-theme="dark"] .card:hover, :root[data-theme="dark"] .stats li:hover { box-shadow: 0 12px 28px rgba(0,0,0,.35); }
+:root[data-theme="dark"] .consent { box-shadow: 0 10px 30px rgba(0,0,0,.5); }
+code { color: var(--navy); }
+footer button { color: var(--primary); }
+
+/* ---------- Theme toggle ---------- */
+.theme-toggle { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: .5rem; border: 0; background: transparent; color: var(--on-dark); cursor: pointer; }
+.theme-toggle:hover { background: rgba(255,255,255,.08); color: #fff; }
+.theme-toggle svg { width: 20px; height: 20px; }
+.theme-toggle .sun { display: none; }
+.is-dark .theme-toggle .sun { display: block; }
+.is-dark .theme-toggle .moon { display: none; }
+@media (prefers-reduced-motion: no-preference) { .theme-toggle svg { transition: transform .4s cubic-bezier(.2,.7,.2,1); } .theme-toggle:hover svg { transform: rotate(-20deg); } }
+.topnav .nav-right { display: flex; align-items: center; gap: .25rem; }
