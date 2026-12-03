@@ -282,3 +282,20 @@ footer button { color: var(--primary); }
 /* ---------- Large text settings ---------- */
 .btn { max-width: 100%; overflow-wrap: anywhere; text-align: center; }
 @media (max-width: 24.5em) { .topnav .brand span { display: none; } }
+
+/* ---------- Footer links & legal pages ---------- */
+.footer-links { display: flex; gap: 1.25rem; align-items: center; }
+.footer-links a { color: var(--primary); }
+.legal { max-width: 46rem; padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(3rem, 7vw, 5rem); }
+.legal h1 { font-size: clamp(2rem, 5vw, 2.75rem); margin-bottom: .5rem; }
+.legal .updated { color: var(--muted); margin: 0 0 2.5rem; }
+.legal h2 { font-size: 1.35rem; margin: 2.5rem 0 1rem; background: none; border-bottom: 3px solid var(--pink); }
+.legal h3 { font-size: 1.1rem; margin: 1.5rem 0 .5rem; }
+.legal p, .legal li { max-width: 72ch; }
+.legal ul { padding-left: 1.2rem; }
+.legal li { margin-bottom: .4rem; }
+.legal li::marker { color: var(--pink); }
+.slimbar { background: var(--band); }
+.slimbar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 3.75rem; }
+.slimbar a { color: #fff; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; }
+.slimbar .brand { font-family: var(--head); font-size: 1.05rem; }

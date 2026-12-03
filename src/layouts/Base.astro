@@ -17,6 +17,7 @@ const ogImage = image ? new URL(image, Astro.site).href : undefined;
 const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site).href;
 const gtmId = import.meta.env.PUBLIC_GTM_ID?.trim();
 const tracking = Boolean(gtmId && /^GTM-[A-Z0-9]+$/.test(gtmId));
+const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN?.trim();
 ---
 <!doctype html>
 <html lang="en-CA">
@@ -85,6 +86,7 @@ const tracking = Boolean(gtmId && /^GTM-[A-Z0-9]+$/.test(gtmId));
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <slot />
+    {cfBeacon && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfBeacon })}></script>}
     {tracking && <ConsentBanner />}
     {tracking && (
       <script is:inline>
