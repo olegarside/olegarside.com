@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Footer from '../components/Footer.astro';
-import { person, about, ageOn, birthDate, summary, highlights, focus, skills, experience, certifications, education, languages } from '../data/cv';
+import { person, about, ageOn, birthDate, resumes, summary, highlights, focus, skills, experience, certifications, education, languages } from '../data/cv';
 
 const site = Astro.site!.href.replace(/\/$/, '');
 const title = `${person.name} – ${person.shortTitle} | Vancouver, BC`;
@@ -104,6 +104,7 @@ const schema = {
           <a class="btn" href={`mailto:${person.email}`} data-track="contact_click">Email me</a>
           <a class="btn ghost" href={person.linkedin} rel="me noopener" data-track="profile_click">LinkedIn</a>
           {person.github && <a class="btn ghost" href={person.github} rel="me noopener" data-track="profile_click">GitHub</a>}
+          <a class="btn ghost" href="#resume">Resume (PDF)</a>
         </div>
       </div>
       <picture class="portrait">
@@ -229,6 +230,15 @@ const schema = {
           <a class="btn" href={`mailto:${person.email}`} data-track="contact_click">{person.email}</a>
           <button type="button" class="btn ghost copy" data-copy={person.email} hidden>Copy email</button>
           <a class="btn ghost" href={person.linkedin} rel="me noopener" data-track="profile_click">Connect on LinkedIn</a>
+        </div>
+        <div class="resume-dl" id="resume">
+          <h3>Download my resume</h3>
+          <p>Two focus versions, 2 pages each, ATS-friendly PDF.</p>
+          <ul>
+            {resumes.map((r) => (
+              <li><a href={r.file} target="_blank" rel="noopener" data-track="resume_download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg><span>{r.label}<small>PDF · opens in a new tab</small></span></a></li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

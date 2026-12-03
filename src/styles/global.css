@@ -309,3 +309,13 @@ footer button { color: var(--primary); }
 .slimbar .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 3.75rem; }
 .slimbar a { color: #fff; text-decoration: none; font-weight: 600; display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; }
 .slimbar .brand { font-family: var(--head); font-size: 1.05rem; }
+
+/* ---------- Resume downloads ---------- */
+.resume-dl { margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid rgba(215,225,244,.2); }
+.resume-dl h3 { font-size: 1.2rem; color: #fff; margin-bottom: .35rem; }
+.resume-dl p { margin: 0 0 1rem; }
+.resume-dl ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: .75rem; }
+.resume-dl a { display: flex; align-items: center; gap: .85rem; padding: .9rem 1rem; min-height: 48px; border-radius: .6rem; background: rgba(255,255,255,.07); border: 1px solid rgba(215,225,244,.22); color: #fff; text-decoration: none; font-weight: 600; transition: background-color .2s, border-color .2s, transform .2s; }
+.resume-dl a:hover { background: rgba(255,255,255,.12); border-color: var(--pink); color: #fff; transform: translateY(-2px); }
+.resume-dl svg { flex: none; width: 28px; height: 28px; color: var(--pink); }
+.resume-dl small { display: block; font-weight: 400; font-size: .85rem; color: var(--on-dark); }
