@@ -2,6 +2,7 @@
 import '@fontsource-variable/manrope/wght.css';
 import '@fontsource-variable/jost/wght.css';
 import manropeLatin from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import jostLatin from '@fontsource-variable/jost/files/jost-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import ConsentBanner from '../components/ConsentBanner.astro';
 import { gtmId, sgtmUrl, sgtmPath, trackingOn as tracking } from '../data/tracking';
@@ -45,6 +46,7 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN?.trim();
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href={manropeLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={jostLatin} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />

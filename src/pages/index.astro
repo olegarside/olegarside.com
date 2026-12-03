@@ -109,9 +109,9 @@ const schema = {
         </div>
       </div>
       <picture class="portrait">
-        <source type="image/avif" srcset="/img/ole-garside-400.avif 400w, /img/ole-garside-800.avif 800w" sizes="(max-width: 640px) 7rem, 17rem" />
-        <source type="image/webp" srcset="/img/ole-garside-400.webp 400w, /img/ole-garside-800.webp 800w" sizes="(max-width: 640px) 7rem, 17rem" />
-        <img src="/img/ole-garside-400.jpg" srcset="/img/ole-garside-400.jpg 400w, /img/ole-garside-800.jpg 800w" sizes="(max-width: 640px) 7rem, 17rem" alt="Portrait of Ole Garside" width="400" height="500" fetchpriority="high" decoding="async" />
+        <source type="image/avif" srcset="/img/ole-garside-240.avif 240w, /img/ole-garside-400.avif 400w, /img/ole-garside-800.avif 800w" sizes="(max-width: 640px) 7rem, 17rem" />
+        <source type="image/webp" srcset="/img/ole-garside-240.webp 240w, /img/ole-garside-400.webp 400w, /img/ole-garside-800.webp 800w" sizes="(max-width: 640px) 7rem, 17rem" />
+        <img src="/img/ole-garside-400.jpg" srcset="/img/ole-garside-240.jpg 240w, /img/ole-garside-400.jpg 400w, /img/ole-garside-800.jpg 800w" sizes="(max-width: 640px) 7rem, 17rem" alt="Portrait of Ole Garside" width="400" height="500" fetchpriority="high" decoding="async" />
       </picture>
     </div>
   </header>
@@ -140,9 +140,9 @@ const schema = {
           {about.map((p) => p.includes('{age}') ? <p set:html={p.replace('{age}', `<span data-age="${birthDate}">${ageOn()}</span>`)} /> : <p>{p}</p>)}
         </div>
         <picture class="about-photo">
-          <source type="image/avif" srcset="/img/about-360.avif 360w, /img/about-720.avif 720w" sizes="(max-width: 700px) 100vw, 20rem" />
-          <source type="image/webp" srcset="/img/about-360.webp 360w, /img/about-720.webp 720w" sizes="(max-width: 700px) 100vw, 20rem" />
-          <img src="/img/about-360.jpg" srcset="/img/about-360.jpg 360w, /img/about-720.jpg 720w" sizes="(max-width: 700px) 100vw, 20rem" alt="Ole Garside at home in front of a wall of paintings and a record shelf" width="360" height="450" loading="lazy" decoding="async" />
+          <source type="image/avif" srcset="/img/about-360.avif 360w, /img/about-540.avif 540w, /img/about-720.avif 720w" sizes="(max-width: 700px) min(calc(100vw - 2rem), 22rem), 20rem" />
+          <source type="image/webp" srcset="/img/about-360.webp 360w, /img/about-540.webp 540w, /img/about-720.webp 720w" sizes="(max-width: 700px) min(calc(100vw - 2rem), 22rem), 20rem" />
+          <img src="/img/about-360.jpg" srcset="/img/about-360.jpg 360w, /img/about-540.jpg 540w, /img/about-720.jpg 720w" sizes="(max-width: 700px) min(calc(100vw - 2rem), 22rem), 20rem" alt="Ole Garside at home in front of a wall of paintings and a record shelf" width="360" height="450" loading="lazy" decoding="async" />
         </picture>
       </div>
     </section>
