@@ -216,7 +216,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'skincare-advice-hub',
     title: 'Turning a skincare advice hub into a brand’s biggest organic channel',
     kicker: 'SEO strategy · Content',
-    client: 'International skincare brand, consumer website for one European market',
+    client: 'International skincare group with several brands; this case covers one brand’s consumer website in one European market',
     period: '2019 – 2023',
     role: 'SEO strategy, keyword and topic research, content planning, SEO audits, relaunch support, link building, working with the tech team',
     tools: ['Google Search Console', 'Universal Analytics', 'Screaming Frog', 'Semrush', 'Sistrix', 'Searchmetrics (now Conductor)', 'Ahrefs'],
