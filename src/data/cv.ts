@@ -6,8 +6,8 @@ export const person = {
   givenName: 'Ole',
   familyName: 'Garside',
   alternateName: ['Ole Gitzbrecht'], // former name, schema only
-  headline: 'Measurement & Analytics Specialist · Technical SEO & GEO',
-  shortTitle: 'Measurement, Technical SEO & GEO',
+  headline: 'Web Analytics & Measurement Specialist · Technical SEO & GEO',
+  shortTitle: 'Web Analytics, Technical SEO & GEO',
   location: { city: 'New Westminster', region: 'BC', country: 'CA', label: 'New Westminster, BC (Greater Vancouver)' },
   email: 'mail@olegarside.com',
   linkedin: 'https://www.linkedin.com/in/ole-garside-87650976',
@@ -18,7 +18,7 @@ export const person = {
 };
 
 export const summary = [
-  'I work where tracking and technical SEO meet. I build and debug the measurement layer of websites, from GA4 and Google Tag Manager to data layers, server-side tagging and privacy-first consent. And I make sure search engines and AI assistants can crawl, understand and recommend what gets built.',
+  'I work where web analytics and technical SEO meet. I build and debug the tracking and measurement layer of websites, from GA4 and Google Tag Manager to data layers, server-side tagging and privacy-first consent. And I make sure search engines and AI assistants can crawl, understand and recommend what gets built.',
   'I’ve spent 12+ years in digital marketing, about ten of them in SEO: in-house at Expedia Group (CarRentals.com), IG and Dreamlines, and agency-side at the digital marketing agency Second Elements, where I led a team of 5–7 SEO specialists. Along the way, I’ve worked with 50+ clients, guided around 20 website relaunches through migrations and redirects and turned a skincare brand’s advice hub into its largest organic channel. I validate SEO changes with split tests rather than opinions.',
   'I enjoy owning systems end to end: finding out why the numbers move and fixing the root cause myself.',
 ];
@@ -47,13 +47,13 @@ export const highlights = [
 
 // Current resume versions (PDF, 2 pages, Letter). Replace the files in /public/resume to update.
 export const resumes = [
-  { label: 'Measurement & Analytics', file: '/resume/Ole_Garside_Resume_Measurement_Analytics.pdf' },
+  { label: 'Web Analytics & Measurement', file: '/resume/Ole_Garside_Resume_Measurement_Analytics.pdf' },
   { label: 'Technical SEO & Optimization', file: '/resume/Ole_Garside_Resume_Technical_SEO.pdf' },
 ];
 
 export const focus = [
   {
-    title: 'Measurement & Tracking',
+    title: 'Analytics Implementation & Tracking',
     text: 'GA4 and Google Tag Manager implementation, data layer design, server-side tagging, Consent Mode v2 and CMP integration. Tracking that survives relaunches and is documented for whoever comes next.',
   },
   {
