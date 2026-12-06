@@ -415,3 +415,7 @@ footer button { color: var(--primary); }
 .cs .cs-contact { padding-bottom: clamp(2rem, 5vw, 3rem) !important; }
 #case-studies .cs-grid { grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr)); }
 .cs .stats { grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr)); }
+/* Case study cards: value column + label column, so labels don't wrap under the number */
+.cs-metrics li { display: grid; grid-template-columns: 4.6rem 1fr; gap: .6rem; align-items: baseline; }
+.cs-metrics strong { margin-right: 0; white-space: nowrap; }
+.cs-card h3 { text-wrap: pretty; }

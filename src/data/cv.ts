@@ -19,7 +19,7 @@ export const person = {
 
 export const summary = [
   'I work where tracking and technical SEO meet. I build and debug the measurement layer of websites, from GA4 and Google Tag Manager to data layers, server-side tagging and privacy-first consent. And I make sure search engines and AI assistants can crawl, understand and recommend what gets built.',
-  'I’ve spent 12+ years in digital marketing, about ten of them in SEO: in-house at Expedia Group (CarRentals.com), IG and Dreamlines, and agency-side at the digital marketing agency Second Elements, where I led a team of 5–7 SEO specialists. Along the way, I’ve guided around 20 website relaunches through migrations and redirects and built a skincare advice hub into a brand’s largest organic channel. I validate SEO changes with split tests rather than opinions.',
+  'I’ve spent 12+ years in digital marketing, about ten of them in SEO: in-house at Expedia Group (CarRentals.com), IG and Dreamlines, and agency-side at the digital marketing agency Second Elements, where I led a team of 5–7 SEO specialists. Along the way, I’ve guided around 20 website relaunches through migrations and redirects and turned a skincare brand’s advice hub into its largest organic channel. I validate SEO changes with split tests rather than opinions.',
   'I enjoy owning systems end to end: finding out why the numbers move and fixing the root cause myself.',
 ];
 
@@ -54,7 +54,7 @@ export const resumes = [
 export const focus = [
   {
     title: 'Measurement & Tracking',
-    text: 'GA4 and Google Tag Manager implementation, data layer design, server-side tagging, Consent Mode v2 and CMP integration. Tracking that survives relaunches and is documented for the next person.',
+    text: 'GA4 and Google Tag Manager implementation, data layer design, server-side tagging, Consent Mode v2 and CMP integration. Tracking that survives relaunches and is documented for whoever comes next.',
   },
   {
     title: 'Technical SEO & GEO',
@@ -62,7 +62,7 @@ export const focus = [
   },
   {
     title: 'Analytics Engineering',
-    text: 'GA4 data in BigQuery, SQL, dashboards in Data Studio, automation with n8n. Currently expanding into dbt-based data models built on the same tracking I implement.',
+    text: 'GA4 data in BigQuery, SQL, dashboards in Data Studio, automation with n8n. I’m currently adding dbt data models on top of the tracking I implement.',
   },
 ];
 
@@ -102,11 +102,11 @@ export const experience = [
     note: 'Part-time Dec 2023 – Nov 2024',
     bullets: [
       'Implemented and audited GA4 and Google Tag Manager setups for 20 clients across 12 industries, including Consent Mode v2 with CMP integration, data layer design, e-commerce tracking and server-side tagging. Led Universal Analytics-to-GA4 migrations and kept tracking intact through relaunches.',
-      'Built GDPR-compliant tracking from scratch for several subsidiaries of a large technology group, plus actionable Data Studio dashboards for stakeholders.',
+      'Built GDPR-compliant tracking from scratch for several subsidiaries of a large technology group, plus Data Studio dashboards that stakeholders actually use.',
       'Built a Python ETL pipeline and filterable Excel analysis for two B2B market research studies (~500 respondents, ~2,500 raw data columns): every figure traceable to the raw response, zero discrepancies across 700,000+ validated values.',
-      'Designed and maintain the GA4 tracking framework (Consent Mode v2, event tracking for every module) for around ten trade magazine sites and shops of a B2B publisher; built 20+ page reports per magazine and benchmark dashboards combining ~10 data sources via Supermetrics and BigQuery.',
-      'Led content strategy, technical SEO and link building for two patient awareness portals on rare diseases; organic sessions of the newer portal roughly quadrupled in two years, and about three in four of its core keywords rank in Google’s top 10. Audited and fixed its GA4 and consent tracking and built a cross-channel performance dashboard.',
-      'Analyzed client visibility in AI search (Google AI Overviews, AI Mode, ChatGPT, Perplexity) and turned the findings into actionable technical SEO and content measures to improve generative engine optimization (GEO); tracked the resulting AI referral traffic in GA4.',
+      'Designed and maintain the GA4 tracking framework (Consent Mode v2, event tracking for every site feature) for around ten trade magazine sites and shops of a B2B publisher; built 20+ page reports per magazine and benchmark dashboards combining ~10 data sources via Supermetrics and BigQuery.',
+      'Led content strategy, technical SEO and link building for two patient awareness portals on rare diseases; the newer portal roughly quadrupled its organic sessions in two years and ranks in Google’s top 10 for about three in four of its core keywords. Also audited and fixed its GA4 and consent tracking and built a cross-channel performance dashboard.',
+      'Analyzed client visibility in AI search (Google AI Overviews, AI Mode, ChatGPT, Perplexity) and turned the findings into concrete technical SEO and content fixes for generative engine optimization (GEO); tracked the resulting AI referral traffic in GA4.',
       'Ran 10 client workshops on GA4, Google Tag Manager, Data Studio and SEO; taught ~15 SEO courses (~300 participants) as a lecturer for ecomex (2021–2023).',
     ],
   },
@@ -137,9 +137,9 @@ export const experience = [
     dates: 'Sep 2016 – Dec 2020',
     note: 'Team Lead (Jun 2019 – Dec 2020) · Senior Consultant (Jan – Jun 2019) · SEO Account Manager (Sep 2016 – Dec 2018)',
     bullets: [
-      'Led a team of 5–7 SEO specialists as functional lead, was involved in hiring decisions and stood in for the Director of Organic Search when needed.',
-      'As the agency’s tracking expert, built and led its analytics service: tracking setups, GDPR integration when the regulation took effect in 2018, GA4 migrations and training.',
-      'For the largest client, an international skincare brand, led the organic strategy and continued it as a freelancer: built an advice hub of ~200 articles that became the site’s largest organic channel with ~60% of its organic clicks, and supported a major relaunch with a CMS change and new URL structure without losing traffic.',
+      'Led a team of 5–7 SEO specialists, helped make hiring decisions and stood in for the Director of Organic Search when needed.',
+      'As the agency’s tracking expert, built and led its analytics service: tracking setups, GDPR compliance when the regulation came into force in 2018, GA4 migrations and training.',
+      'For the largest client, an international skincare brand, led the organic strategy and kept it going as a freelancer: built an advice hub of ~200 articles that became the site’s largest organic channel, with ~60% of its organic clicks, and steered a major relaunch with a new CMS and URL structure without losing traffic.',
       'Managed SEO for ~20 B2B, B2C and e-commerce clients, delivering a technical SEO audit almost every month and guiding client relaunches.',
     ],
   },
