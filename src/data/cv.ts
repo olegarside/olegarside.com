@@ -19,7 +19,7 @@ export const person = {
 
 export const summary = [
   'I work where web analytics and technical SEO meet. I build and debug the tracking and measurement layer of websites, from GA4 and Google Tag Manager to data layers, server-side tagging and privacy-first consent. On the SEO side, I identify technical and content opportunities, translate them into actionable recommendations and work with editorial and development teams to improve visibility in search and AI-driven discovery.',
-  'I’ve spent 12+ years in digital marketing, about ten of them in SEO: in-house at Expedia Group (CarRentals.com), IG and Dreamlines, and agency-side at the digital marketing agency Second Elements, where I led a team of 5–7 SEO specialists. Along the way, I’ve worked with 50+ clients, guided around 20 website relaunches through migrations and redirects and led the SEO and content strategy behind the growth of a skincare brand’s advice hub into its largest organic channel. I validate SEO changes with split tests rather than opinions.',
+  'I’ve spent 12+ years in digital marketing, about ten of them in SEO: in-house at Expedia Group (CarRentals.com), IG and Dreamlines, and agency-side at the digital marketing agency Second Elements, where I led a team of 5–7 SEO specialists. Along the way, I’ve worked with 50+ clients, guided around 20 website relaunches through migrations and redirects and led the SEO and content strategy behind the growth of a skincare brand’s advice hub into its largest organic channel. Where feasible, I validate SEO changes with split tests and performance data rather than opinions.',
   'I enjoy taking ownership of measurement and optimization: finding out why the numbers move, resolving issues directly where I can and working with the right teams to address the root cause.',
 ];
 
@@ -39,10 +39,10 @@ export const about = [
 ];
 
 export const highlights = [
+  { value: '12+', label: 'years in digital marketing, in-house, agency-side and freelance' },
   { value: '20+', label: 'clients with GA4 & GTM setups implemented or audited, across 15+ industries' },
-  { value: '~60%', label: 'of a skincare brand’s organic clicks came from an advice hub I supported through content strategy and SEO' },
-  { value: '3 in 4', label: 'core keywords in Google’s top 10 for a new patient awareness portal' },
-  { value: '~300', label: 'people trained in SEO and analytics through courses and client workshops' },
+  { value: '~20', label: 'website relaunches guided through migrations and redirects' },
+  { value: '700k+', label: 'data values validated with zero discrepancies in a Python ETL pipeline' },
 ];
 
 // Current resume versions (PDF, 2 pages, Letter). Replace the files in /public/resume to update.
@@ -69,7 +69,7 @@ export const focus = [
 export const skills = [
   {
     group: 'Privacy, Consent & Tracking',
-    items: ['Google Analytics 4', 'Google Tag Manager', 'Data layer design', 'Server-side tagging', 'Consent Mode v2', 'CMPs (Usercentrics, OneTrust, ConsentManager)', 'GDPR opt-in (transferable to Quebec Law 25 & PIPEDA)', 'Piwik PRO', 'E-commerce & conversion tracking', 'Meta, TikTok & Google Ads tracking'],
+    items: ['Google Analytics 4', 'Google Tag Manager', 'Data layer design', 'Server-side tagging', 'Consent Mode v2', 'CMPs (Usercentrics, OneTrust, ConsentManager)', 'GDPR opt-in consent (relevant to Quebec Law 25 & PIPEDA)', 'Piwik PRO', 'E-commerce & conversion tracking', 'Meta, TikTok & Google Ads tracking'],
   },
   {
     group: 'Data, Automation & Reporting',
@@ -101,8 +101,8 @@ export const experience = [
     dates: 'Jan 2021 – Present',
     note: 'Part-time Dec 2023 – Nov 2024',
     bullets: [
-      'Implemented and audited GA4 and Google Tag Manager setups for 20+ clients across 15+ industries, directly and through six partner agencies, including Consent Mode v2 with CMP integration, data layer design, e-commerce tracking and server-side tagging. Led Universal Analytics-to-GA4 migrations and kept tracking intact through relaunches.',
-      'Built GDPR-compliant tracking from scratch for several subsidiaries of a large technology group, plus Data Studio dashboards that stakeholders actually use.',
+      'Implemented and audited GA4 and Google Tag Manager setups for 20+ clients across 15+ industries, directly and through six partner agencies, working with marketing, development and business teams to define measurement requirements and resolve data quality issues. This includes Consent Mode v2 with CMP integration, data layer design, e-commerce tracking and server-side tagging. Led Universal Analytics-to-GA4 migrations and kept tracking intact through relaunches.',
+      'Built privacy-conscious tracking aligned with GDPR requirements from scratch for several subsidiaries of a large technology group, plus Data Studio dashboards designed around the questions their teams ask every week.',
       'Developed an LLM-assisted Python ETL pipeline and filterable Excel analysis for two B2B market research studies (~500 respondents, ~2,500 raw data columns): every figure traceable to the raw response, zero discrepancies across 700,000+ validated values.',
       'Refined and maintain an existing GA4 tracking framework with a B2B publisher and a partner agency across around ten trade magazine sites and shops, including Consent Mode v2 and feature-level event tracking. Optimized, implemented and scaled the publisher’s reporting concepts into 20+ page reports per magazine and benchmark dashboards combining ~10 data sources; troubleshoot and optimize the existing Supermetrics and BigQuery integrations.',
       'Worked with a partner agency on content strategy, technical SEO and link building for two patient awareness portals on rare diseases; the newer portal roughly quadrupled its organic sessions in two years and ranks in Google’s top 10 for about three in four of its core keywords. Also audited and optimized its GA4 and consent tracking and implemented a cross-channel performance dashboard.',

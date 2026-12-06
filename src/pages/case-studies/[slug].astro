@@ -82,6 +82,15 @@ const max = (b: NonNullable<CaseStudy['blocks'][number]['bars']>) => Math.max(..
           </ol>
         )}
         {b.list && <ul class="cs-list">{b.list.map((l) => <li set:html={l} />)}</ul>}
+        {b.flow && (
+          <figure class="flow">
+            <figcaption>{b.flow.caption}</figcaption>
+            <ol>
+              {b.flow.stages.map((st) => <li><h3>{st.title}</h3><ul>{st.items.map((i) => <li>{i}</li>)}</ul></li>)}
+            </ol>
+            {b.flow.note && <p class="fig-note">{b.flow.note}</p>}
+          </figure>
+        )}
         {b.bars && (
           <figure class="bars">
             <figcaption>{b.bars.caption}</figcaption>
