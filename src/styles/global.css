@@ -84,7 +84,7 @@ h1, h2, h3 { text-wrap: balance; }
   .portrait { grid-column: 1; grid-row: 1; width: clamp(5.5rem, 26vw, 7rem); padding: 3px; border-radius: .9rem; }
   .portrait img { border-radius: calc(.9rem - 3px); }
   .hero h1 { grid-column: 2; grid-row: 1; font-size: clamp(2.1rem, 10.5vw, 2.75rem); }
-  .hero .title, .hero .title-detail, .hero .meta, .hero .tools, .hero .cta { grid-column: 1 / -1; }
+  .hero .title, .hero .meta, .hero .tools, .hero .cta { grid-column: 1 / -1; }
   .hero .title { margin-top: 1.25rem; }
 }
 
@@ -457,6 +457,4 @@ footer button { color: var(--primary); }
 /* Hero title on two lines; focus cards in two columns */
 .hero .title .title-1, .hero .title .title-2 { display: block; }
 .hero .title .sep { display: none; }
-.hero .title { margin-bottom: .2rem; }
-.hero .title-detail { margin: 0 0 1.25rem; color: var(--on-dark); font-size: 1rem; }
 @media (min-width: 760px) { .cards-2 { grid-template-columns: repeat(2, 1fr); } }

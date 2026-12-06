@@ -7,7 +7,6 @@ export const person = {
   familyName: 'Garside',
   alternateName: ['Ole Gitzbrecht'], // former name, schema only
   headline: 'Senior Web Analytics & Measurement Specialist · SEO & GEO Specialist',
-  headlineDetail: 'Technical SEO, content strategy & team leadership',
   shortTitle: 'Senior Web Analytics, Technical SEO & GEO',
   location: { city: 'New Westminster', region: 'BC', country: 'CA', label: 'New Westminster, BC (Greater Vancouver)' },
   email: 'mail@olegarside.com',
