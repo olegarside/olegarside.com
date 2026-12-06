@@ -62,7 +62,7 @@ export const focus = [
   },
   {
     title: 'Analytics Engineering',
-    text: 'GA4 data in BigQuery, SQL, dashboards in Data Studio, automation with n8n. I’m currently adding dbt data models on top of the tracking I implement.',
+    text: 'GA4 data in BigQuery, SQL, dashboards in Data Studio, automation with n8n. Next, I plan to deepen my data engineering skills, with a focus on dbt and Python.',
   },
 ];
 
