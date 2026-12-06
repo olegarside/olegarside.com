@@ -18,9 +18,9 @@ export const person = {
 };
 
 export const summary = [
-  'I work where web analytics and technical SEO meet. I build and debug the tracking and measurement layer of websites, from GA4 and Google Tag Manager to data layers, server-side tagging and privacy-first consent. And I make sure search engines and AI assistants can crawl, understand and recommend what gets built.',
-  'I’ve spent 12+ years in digital marketing, about ten of them in SEO: in-house at Expedia Group (CarRentals.com), IG and Dreamlines, and agency-side at the digital marketing agency Second Elements, where I led a team of 5–7 SEO specialists. Along the way, I’ve worked with 50+ clients, guided around 20 website relaunches through migrations and redirects and turned a skincare brand’s advice hub into its largest organic channel. I validate SEO changes with split tests rather than opinions.',
-  'I enjoy owning systems end to end: finding out why the numbers move and fixing the root cause myself.',
+  'I work where web analytics and technical SEO meet. I build and debug the tracking and measurement layer of websites, from GA4 and Google Tag Manager to data layers, server-side tagging and privacy-first consent. On the SEO side, I identify technical and content opportunities, translate them into actionable recommendations and work with editorial and development teams to improve visibility in search and AI-driven discovery.',
+  'I’ve spent 12+ years in digital marketing, about ten of them in SEO: in-house at Expedia Group (CarRentals.com), IG and Dreamlines, and agency-side at the digital marketing agency Second Elements, where I led a team of 5–7 SEO specialists. Along the way, I’ve worked with 50+ clients, guided around 20 website relaunches through migrations and redirects and led the SEO and content strategy behind the growth of a skincare brand’s advice hub into its largest organic channel. I validate SEO changes with split tests rather than opinions.',
+  'I enjoy taking ownership of measurement and optimization: finding out why the numbers move, resolving issues directly where I can and working with the right teams to address the root cause.',
 ];
 
 // {age} is replaced with the current age (computed at build time and refreshed in the browser).
@@ -40,7 +40,7 @@ export const about = [
 
 export const highlights = [
   { value: '20+', label: 'clients with GA4 & GTM setups implemented or audited, across 15+ industries' },
-  { value: '~60%', label: 'of a skincare brand’s organic clicks came from the advice hub I built' },
+  { value: '~60%', label: 'of a skincare brand’s organic clicks came from an advice hub I supported through content strategy and SEO' },
   { value: '3 in 4', label: 'core keywords in Google’s top 10 for a new patient awareness portal' },
   { value: '~300', label: 'people trained in SEO and analytics through courses and client workshops' },
 ];
@@ -58,7 +58,7 @@ export const focus = [
   },
   {
     title: 'Technical SEO & GEO',
-    text: 'Audits, crawlability and indexing, migrations and redirects, Core Web Vitals, structured data and hreflang. Generative engine optimization (GEO) for Google AI Overviews, AI Mode, ChatGPT and Perplexity, with AI referral traffic measured in GA4. Changes backed by data, ideally from a split test.',
+    text: 'Technical audits and prioritized action plans covering crawlability, indexing, migrations, redirects, Core Web Vitals, structured data and hreflang, with implementation support for development teams. Generative engine optimization (GEO) for Google AI Overviews, AI Mode, ChatGPT and Perplexity, with AI referral traffic measured in GA4. Changes backed by data, ideally from a split test.',
   },
   {
     title: 'Analytics Engineering',
@@ -103,10 +103,10 @@ export const experience = [
     bullets: [
       'Implemented and audited GA4 and Google Tag Manager setups for 20+ clients across 15+ industries, directly and through six partner agencies, including Consent Mode v2 with CMP integration, data layer design, e-commerce tracking and server-side tagging. Led Universal Analytics-to-GA4 migrations and kept tracking intact through relaunches.',
       'Built GDPR-compliant tracking from scratch for several subsidiaries of a large technology group, plus Data Studio dashboards that stakeholders actually use.',
-      'Built a Python ETL pipeline and filterable Excel analysis for two B2B market research studies (~500 respondents, ~2,500 raw data columns): every figure traceable to the raw response, zero discrepancies across 700,000+ validated values.',
-      'Designed and maintain the GA4 tracking framework (Consent Mode v2, event tracking for every site feature) for around ten trade magazine sites and shops of a B2B publisher; built 20+ page reports per magazine and benchmark dashboards combining ~10 data sources via Supermetrics and BigQuery.',
-      'Led content strategy, technical SEO and link building for two patient awareness portals on rare diseases; the newer portal roughly quadrupled its organic sessions in two years and ranks in Google’s top 10 for about three in four of its core keywords. Also audited and fixed its GA4 and consent tracking and built a cross-channel performance dashboard.',
-      'Analyzed client visibility in AI search (Google AI Overviews, AI Mode, ChatGPT, Perplexity) and turned the findings into concrete technical SEO and content fixes for generative engine optimization (GEO); tracked the resulting AI referral traffic in GA4.',
+      'Developed an LLM-assisted Python ETL pipeline and filterable Excel analysis for two B2B market research studies (~500 respondents, ~2,500 raw data columns): every figure traceable to the raw response, zero discrepancies across 700,000+ validated values.',
+      'Refined and maintain an existing GA4 tracking framework with a B2B publisher and a partner agency across around ten trade magazine sites and shops, including Consent Mode v2 and feature-level event tracking. Optimized, implemented and scaled the publisher’s reporting concepts into 20+ page reports per magazine and benchmark dashboards combining ~10 data sources; troubleshoot and optimize the existing Supermetrics and BigQuery integrations.',
+      'Worked with a partner agency on content strategy, technical SEO and link building for two patient awareness portals on rare diseases; the newer portal roughly quadrupled its organic sessions in two years and ranks in Google’s top 10 for about three in four of its core keywords. Also audited and optimized its GA4 and consent tracking and implemented a cross-channel performance dashboard.',
+      'Analyzed client visibility in AI search (Google AI Overviews, AI Mode, ChatGPT, Perplexity) and translated the findings into actionable technical SEO and content recommendations for generative engine optimization (GEO); tracked the resulting AI referral traffic in GA4.',
       'Ran 10 client workshops on GA4, Google Tag Manager, Data Studio and SEO; taught ~15 SEO courses (~300 participants) as a lecturer for ecomex (2021–2023).',
     ],
   },
@@ -121,9 +121,9 @@ export const experience = [
     dates: 'Dec 2023 – Nov 2024',
     bullets: [
       'Led an international team of 6 editors, SEO specialists and copywriters across 5 markets (DE, FR, UK, US, AU).',
-      'Built AI-driven content automation that generated ~20,000 destination and route landing pages, combining ChatGPT with live port, ship and itinerary data from the in-house API.',
+      'Led the development of AI-driven content automation that generated ~20,000 destination and route landing pages, combining ChatGPT with live port, ship and itinerary data from the in-house API.',
       'Ran SEO split tests comparing groups of similar landing pages against control groups in GA4 and Google Search Console; the AI-generated pages outperformed the existing content on click-through rate.',
-      'Set up content operations (editorial calendar, workflows, reporting) across marketing, design and tech teams.',
+      'Established content operations (editorial calendar, workflows, reporting) in collaboration with marketing, design and tech teams.',
     ],
   },
   {
@@ -139,8 +139,8 @@ export const experience = [
     bullets: [
       'Led a team of 5–7 SEO specialists, helped make hiring decisions and stood in for the Director of Organic Search when needed.',
       'As the agency’s tracking expert, built and led its analytics service: tracking setups, GDPR compliance when the regulation came into force in 2018, GA4 migrations and training.',
-      'For the largest client, several brands of an international skincare group, led the organic strategy and kept it going as a freelancer until 2023: built an advice hub of ~200 articles that became one brand site’s largest organic channel, with ~60% of its organic clicks, and steered a major relaunch with a new CMS and URL structure without losing traffic.',
-      'Managed SEO for ~20 B2B, B2C and e-commerce clients, delivering a technical SEO audit almost every month and guiding client relaunches.',
+      'For the largest client, several brands of an international skincare group, led the organic strategy and kept it going as a freelancer until 2023: led content planning, keyword research, writer briefings, production coordination and SEO optimization for an advice hub that grew to ~200 articles and accounted for ~60% of one brand site’s organic clicks. Guided the SEO work for a major CMS and URL migration in collaboration with the client’s technical teams, with organic traffic holding steady.',
+      'Managed SEO for ~20 B2B, B2C and e-commerce clients, delivering technical SEO audits and prioritized action plans almost every month and supporting client teams through relaunches.',
     ],
   },
   {
@@ -165,7 +165,7 @@ export const experience = [
     dates: 'Aug 2014 – Aug 2016',
     bullets: [
       'Advised on the relaunch of 15,000 landing pages across 10 international markets, including the UK, France, Spain, Italy and Poland.',
-      'Handled the technical optimization of the multilingual sites (hreflang, internationalization) and developed the international SEO strategy.',
+      'Developed technical SEO recommendations for the multilingual sites (hreflang, internationalization) and contributed to the international SEO strategy.',
     ],
   },
 ];
