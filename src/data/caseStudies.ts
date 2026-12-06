@@ -175,7 +175,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'health-awareness-portal',
-    title: 'Launching a health awareness portal into Google’s top 10 for 3 in 4 core keywords',
+    title: 'Launching a health awareness portal into Google’s top 10 for ~75% of core keywords',
     kicker: 'SEO · Web analytics',
     client: 'Pharmaceutical company, patient awareness portal for a rare disease',
     period: '2022 – present',
@@ -184,7 +184,7 @@ export const caseStudies: CaseStudy[] = [
     summary: 'A brand-new domain up against clinics, health insurers and big health portals for a small set of search terms. Organic sessions roughly quadrupled in two years, and most of the core terms for the disease now rank on page one. Working with a partner agency, I supported this growth through content strategy, technical SEO and ongoing optimization. Improvements to tracking also made it possible to assess channel performance more reliably.',
     metrics: [
       { value: '~4×', label: 'organic sessions, launch year vs. two years later' },
-      { value: '3 in 4', label: 'tracked core keywords in Google’s top 10' },
+      { value: '~75%', label: 'of tracked core keywords in Google’s top 10' },
       { value: '60+', label: 'editorial backlinks from trade journals and news sites' },
       { value: '~3×', label: 'conversion rate of organic visitors vs. paid search' },
     ],
@@ -212,6 +212,15 @@ export const caseStudies: CaseStudy[] = [
           'Organic sessions roughly quadrupled from the launch year to two years later, and visibility grew most on the highest-volume queries. The most important symptom query climbed from the bottom of page one to the top spots, a broad symptom term that big health portals compete for moved from page two into the top five, and the name of the disease itself now sits right at the edge of page one.',
           'About three in four tracked core keywords now rank in Google’s top 10, up from roughly half when rank tracking began. Around 80% of ranking pages sit in the top 10 on average, and patient stories sometimes reach the very top with above-average click-through rates.',
         ],
+        bars: {
+          caption: 'Organic sessions per year, indexed to the launch year',
+          items: [
+            { label: 'Launch year', value: 100, display: '1×' },
+            { label: 'Year 2', value: 340, display: '~3.4×' },
+            { label: 'Year 3', value: 419, display: '~4.2×' },
+          ],
+          note: 'Indexed GA4 data; actual session counts aren’t shown. Consent handling was corrected in year 3, so the years aren’t perfectly comparable; Search Console data backs up the trend.',
+        },
       },
       {
         heading: 'Tracking and reporting',

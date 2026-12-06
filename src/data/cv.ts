@@ -6,7 +6,8 @@ export const person = {
   givenName: 'Ole',
   familyName: 'Garside',
   alternateName: ['Ole Gitzbrecht'], // former name, schema only
-  headline: 'Senior Web Analytics & Measurement Specialist · Technical SEO & GEO',
+  headline: 'Senior Web Analytics & Measurement Specialist · SEO & GEO Specialist',
+  headlineDetail: 'Technical SEO, content strategy & team leadership',
   shortTitle: 'Senior Web Analytics, Technical SEO & GEO',
   location: { city: 'New Westminster', region: 'BC', country: 'CA', label: 'New Westminster, BC (Greater Vancouver)' },
   email: 'mail@olegarside.com',
@@ -34,7 +35,7 @@ export const highlights = [
   { value: '20+', label: 'clients with GA4 & GTM setups implemented or audited, across 15+ industries' },
   { value: '700k+', label: 'data values validated with zero discrepancies in a Python ETL pipeline' },
   { value: '~60%', label: 'of a skincare brand’s organic clicks came from an advice hub I supported through content strategy and SEO' },
-  { value: '3 in 4', label: 'core keywords in Google’s top 10 for a new patient awareness portal' },
+  { value: '~75%', label: 'of core keywords in Google’s top 10 for a new patient awareness portal' },
   { value: '~20', label: 'website relaunches guided through migrations and redirects' },
 ];
 
@@ -81,12 +82,12 @@ export const skills = [
   {
     group: 'Core expertise',
     note: 'Many years of hands-on project work',
-    items: ['Google Analytics 4', 'Google Tag Manager', 'Data layer design', 'Server-side tagging', 'Consent Mode v2 & CMPs (Usercentrics, OneTrust, ConsentManager)', 'Tracking audits & debugging', 'E-commerce & conversion tracking', 'Root cause analysis', 'Technical SEO audits', 'Site migrations & redirects', 'Hreflang & international SEO', 'Structured data', 'SEO content strategy', 'Keyword & topic research', 'Search intent mapping', 'Content briefs & editorial planning', 'GEO (generative engine optimization)', 'Data Studio dashboards', 'Google Search Console', 'Team leadership & training'],
+    items: ['Google Analytics 4', 'Google Tag Manager', 'Data layer design', 'Server-side tagging', 'Consent Mode v2 & CMPs (Usercentrics, OneTrust, ConsentManager)', 'GDPR opt-in consent (relevant to Quebec Law 25 & PIPEDA)', 'Tracking audits & debugging', 'E-commerce & conversion tracking', 'Technical SEO audits', 'Screaming Frog', 'Site migrations & redirects', 'Hreflang & international SEO', 'Structured data', 'SEO content strategy', 'Keyword & topic research', 'Search intent mapping', 'Content briefs & editorial planning', 'GEO (generative engine optimization)', 'Data Studio dashboards', 'Google Search Console', 'Team leadership & training'],
   },
   {
     group: 'Working knowledge',
     note: 'Used regularly in projects',
-    items: ['SQL', 'Google BigQuery', 'Supermetrics', 'n8n', 'Piwik PRO', 'Meta, TikTok & Google Ads tracking', 'GDPR opt-in consent (relevant to Quebec Law 25 & PIPEDA)', 'AI referral tracking in GA4', 'AI crawler access & llms.txt', 'Core Web Vitals', 'Log file analysis', 'Link building', 'SEO split testing', 'A/B testing (Optimizely)', 'LLM-based content automation', 'Search Console API', 'Screaming Frog', 'Sistrix', 'Ahrefs', 'Semrush', 'HTML', 'JavaScript (reading & debugging)', 'Docker', 'Linux', 'Shopify, Shopware, WooCommerce, WordPress, TYPO3'],
+    items: ['SQL', 'Google BigQuery', 'Supermetrics', 'n8n', 'Piwik PRO', 'Meta, TikTok & Google Ads tracking', 'AI referral tracking in GA4', 'AI crawler access & llms.txt', 'Core Web Vitals', 'Log file analysis', 'Link building', 'SEO split testing', 'A/B testing (Optimizely)', 'LLM-based content automation', 'Search Console API', 'Sistrix', 'Ahrefs', 'Semrush', 'HTML', 'JavaScript (reading & debugging)', 'Docker', 'Linux', 'Shopify, Shopware, WooCommerce, WordPress, TYPO3'],
   },
   {
     group: 'Currently developing',
