@@ -94,7 +94,7 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: 'b2b-publisher-tracking-reporting',
     title: 'Consistent tracking and reporting for a group of B2B trade magazines',
-    kicker: 'Measurement · Reporting',
+    kicker: 'Web analytics · Reporting',
     client: 'B2B trade publisher with around ten magazine websites and online shops',
     period: '2023 – present',
     role: 'Tracking concept and ongoing implementation with a partner agency; designed and built the benchmark dashboards; BigQuery data pipeline support',
@@ -159,8 +159,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'health-awareness-portal',
-    title: 'Launching a health awareness portal: SEO and measurement',
-    kicker: 'SEO · Measurement',
+    title: 'Launching a health awareness portal: SEO and web analytics',
+    kicker: 'SEO · Web analytics',
     client: 'Pharmaceutical company, patient awareness portal for a rare disease',
     period: '2022 – present',
     role: 'Content strategy and keyword research (with a partner agency), SEO for the launch, ongoing content optimization, link building, tracking and reporting',
@@ -198,7 +198,7 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        heading: 'Measurement and reporting',
+        heading: 'Tracking and reporting',
         paragraphs: ['More recently, the focus has shifted to data quality. An analysis uncovered several basic tracking errors that skewed the numbers, and some of them weren’t privacy-compliant.'],
         list: [
           '<strong>Tracking audit:</strong> analytics sometimes fired without consent, file downloads were counted twice, and events that fired too early created sessions without a landing page. A bug in the consent banner also delayed tracking after people opted in. I found and fixed all of these issues.',
@@ -216,7 +216,7 @@ export const caseStudies: CaseStudy[] = [
     slug: 'skincare-advice-hub',
     title: 'Turning a skincare advice hub into a brand’s biggest organic channel',
     kicker: 'SEO strategy · Content',
-    client: 'International skincare brand, consumer website for one European market',
+    client: 'International skincare group with several brands; this case covers one brand’s consumer website in one European market',
     period: '2019 – 2023',
     role: 'SEO strategy, keyword and topic research, content planning, SEO audits, relaunch support, link building, working with the tech team',
     tools: ['Google Search Console', 'Universal Analytics', 'Screaming Frog', 'Semrush', 'Sistrix', 'Searchmetrics (now Conductor)', 'Ahrefs'],

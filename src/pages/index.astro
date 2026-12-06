@@ -6,7 +6,7 @@ import { person, about, ageOn, birthDate, resumes, summary, highlights, focus, s
 
 const site = Astro.site!.href.replace(/\/$/, '');
 const title = `${person.name} – ${person.shortTitle} | Vancouver, BC`;
-const description = 'Measurement & analytics and technical SEO specialist in Greater Vancouver: GA4, Google Tag Manager, server-side tagging, site migrations and GEO for AI search. 12+ years in digital.';
+const description = 'Web analytics and technical SEO specialist in Greater Vancouver: GA4 and Google Tag Manager tracking, server-side tagging, measurement, site migrations and GEO for AI search. 12+ years in digital.';
 const sameAs = [person.linkedin, person.github].filter(Boolean);
 import { trackingOn as gtmOn } from '../data/tracking';
 import { caseStudies } from '../data/caseStudies';
@@ -260,7 +260,7 @@ const schema = {
     <section id="contact" aria-labelledby="h-contact">
       <div class="contact">
         <h2 id="h-contact">Let’s talk</h2>
-        <p>I’m looking for an in-house role in Measurement & Analytics, Analytics Implementation, Technical SEO or GEO in Canada, remote or hybrid in Greater Vancouver.</p>
+        <p>I’m looking for an in-house role in web or digital analytics, analytics implementation, marketing measurement, technical SEO or GEO in Canada, remote or hybrid in Greater Vancouver.</p>
         <div class="cta">
           <a class="btn" href={`mailto:${person.email}`} data-track="contact_click">{person.email}</a>
           <button type="button" class="btn ghost copy" data-copy={person.email} hidden>Copy email</button>
