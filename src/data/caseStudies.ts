@@ -181,9 +181,9 @@ export const caseStudies: CaseStudy[] = [
     period: '2022 – present',
     role: 'Content strategy and keyword research with a partner agency, technical SEO launch support, ongoing content optimization, link building, tracking and reporting',
     tools: ['Google Search Console', 'GA4', 'Screaming Frog', 'Sistrix', 'Ahrefs', 'Searchmetrics', 'Consent management platform', 'Data Studio'],
-    summary: 'A brand-new domain up against clinics, health insurers and big health portals for a small set of search terms. Organic sessions roughly quadrupled in two years, and most of the core terms for the disease now rank on page one. Working with a partner agency, I supported this growth through content strategy, technical SEO and ongoing optimization. Improvements to tracking also made it possible to assess channel performance more reliably.',
+    summary: 'A brand-new domain up against clinics, health insurers and big health portals for a small set of search terms. Measured without cookies, organic search visits grew by about 75% within a year and a half, and most of the core terms for the disease now rank on page one. Working with a partner agency, I supported this growth through content strategy, technical SEO and ongoing optimization. Improvements to tracking also made it possible to assess channel performance more reliably.',
     metrics: [
-      { value: '~4×', label: 'organic sessions, launch year vs. two years later' },
+      { value: '~1.75×', label: 'organic search visits within 18 months, measured without cookies' },
       { value: '~75%', label: 'of tracked core keywords in Google’s top 10' },
       { value: '60+', label: 'editorial backlinks from trade journals and news sites' },
       { value: '~3×', label: 'conversion rate of organic visitors vs. paid search' },
@@ -209,17 +209,21 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: 'Results in search',
         paragraphs: [
-          'Organic sessions roughly quadrupled from the launch year to two years later, and visibility grew most on the highest-volume queries. The most important symptom query climbed from the bottom of page one to the top spots, a broad symptom term that big health portals compete for moved from page two into the top five, and the name of the disease itself now sits right at the edge of page one.',
+          'A cookieless analytics tool that doesn’t depend on consent shows organic search visits growing by about 75% from the portal’s first autumn to the first half of its third year. Search Console clicks then held roughly at that level for another year. Visibility grew most on the highest-volume queries. The most important symptom query climbed from the bottom of page one to the top spots, a broad symptom term that big health portals compete for moved from page two into the top five, and the name of the disease itself now sits right at the edge of page one.',
           'About three in four tracked core keywords now rank in Google’s top 10, up from roughly half when rank tracking began. Around 80% of ranking pages sit in the top 10 on average, and patient stories sometimes reach the very top with above-average click-through rates.',
         ],
         bars: {
-          caption: 'Organic sessions per year, indexed to the launch year',
+          caption: 'Organic search visits per quarter, indexed (months 7–9 after launch = 100)',
           items: [
-            { label: 'Launch year', value: 100, display: '1×' },
-            { label: 'Year 2', value: 340, display: '~3.4×' },
-            { label: 'Year 3', value: 419, display: '~4.2×' },
+            { label: 'Months 7–9', value: 100, display: '100' },
+            { label: 'Months 10–12', value: 114, display: '114' },
+            { label: 'Months 13–15', value: 129, display: '129' },
+            { label: 'Months 16–18', value: 119, display: '119' },
+            { label: 'Months 19–21', value: 122, display: '122' },
+            { label: 'Months 22–24', value: 176, display: '176' },
+            { label: 'Months 25–27', value: 173, display: '173' },
           ],
-          note: 'Indexed GA4 data; actual session counts aren’t shown. Consent handling was corrected in year 3, so the years aren’t perfectly comparable; Search Console data backs up the trend.',
+          note: 'Source: cookieless analytics, which counts visits regardless of consent choices. Actual visit counts aren’t shown. Earlier months aren’t available in this tool.',
         },
       },
       {
@@ -227,6 +231,7 @@ export const caseStudies: CaseStudy[] = [
         paragraphs: ['More recently, the focus has shifted to data quality. An analysis uncovered several basic tracking errors that skewed the numbers, and some of them weren’t privacy-compliant.'],
         list: [
           '<strong>Tracking audit:</strong> analytics sometimes fired without consent, file downloads were counted twice, and events that fired too early created sessions without a landing page. A bug in the consent banner also delayed tracking after people opted in. I identified these issues through the audit and worked on resolving them, including direct fixes in the tracking setup.',
+          '<strong>Cookieless comparison:</strong> compared GA4 with a cookieless analytics tool day by day. Consent-based GA4 captured only about a quarter of organic visits, so channel numbers in GA4 have to be read as a sample, not a total.',
           '<strong>Consent and privacy:</strong> optimized consent handling in the tracking setup and addressed issues with the consent banner in collaboration with the project team.',
           '<strong>Campaign tracking:</strong> wrote cross-channel tracking plans for new campaigns, with event tracking for downloads, app clicks, newsletter sign-ups and videos.',
           '<strong>Website performance dashboard:</strong> brings together GA4, Search Console, Google Ads and crawl data to show campaign impact by channel, page and conversion. A tracking log records every fix, so the numbers can be read correctly over time.',
@@ -234,7 +239,7 @@ export const caseStudies: CaseStudy[] = [
         after: ['With clean data, it became clear which channel brings the most valuable visitors: people arriving from organic search downloaded the portal’s key resource about three times as often as visitors from paid search, and they stayed on the site longer.'],
       },
     ],
-    method: 'The disease, company and domain aren’t named, and keywords are described rather than quoted. All numbers are rounded. Because consent handling was corrected during the project, session counts before and after the fix aren’t fully comparable; Search Console data, which doesn’t depend on consent, backs up the trend.',
+    method: 'The disease, company and domain aren’t named, and keywords are described rather than quoted. All numbers are rounded or indexed. The growth trend comes from cookieless analytics and Search Console, which don’t depend on consent. GA4 session counts changed when consent handling was corrected, so they aren’t used for the trend.',
     published: '2026-12-06',
   },
   {
