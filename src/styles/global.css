@@ -436,3 +436,22 @@ footer button { color: var(--primary); }
   .flow > ol { grid-template-columns: 1fr; gap: 1.6rem; }
   .flow > ol > li:not(:last-child)::after { content: '↓'; right: auto; left: 50%; top: auto; bottom: -1.45rem; transform: translateX(-50%); }
 }
+
+/* Homepage highlights: 3 x 2 on wide screens */
+@media (min-width: 760px) { #summary .stats { grid-template-columns: repeat(3, 1fr); } }
+.skill-note { margin: -.45rem 0 .75rem; font-size: .9rem; color: var(--muted); }
+
+/* What I'm looking for next */
+.look { display: grid; gap: 1.5rem; }
+.look-text p { max-width: 70ch; }
+.look-text p:last-child { margin-bottom: 0; }
+.roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1.25rem; }
+.role-group { background: var(--card); border-radius: .5rem; padding: 1.25rem 1.4rem; border-top: 4px solid var(--primary); }
+.role-group + .role-group { border-top-color: var(--pink); }
+.role-group h3 { font-size: 1.02rem; margin: 0 0 .75rem; }
+.role-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
+.role-group li { position: relative; padding-left: 1.4rem; font-weight: 600; }
+.role-group li::before { content: ''; position: absolute; left: 0; top: .55em; width: .55rem; height: .55rem; border-radius: 50%; background: var(--strip); }
+.terms { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .95rem; color: var(--muted); }
+.terms li { display: flex; align-items: center; gap: .5rem; }
+.terms li::before { content: '✓'; color: var(--pink-text); font-weight: 700; }

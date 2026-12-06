@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import Footer from '../components/Footer.astro';
-import { person, about, ageOn, birthDate, resumes, summary, highlights, focus, skills, experience, certifications, education, languages, recommendations, recommendationsSource } from '../data/cv';
+import { person, about, lookingFor, resumes, summary, highlights, focus, skills, experience, certifications, education, languages, recommendations, recommendationsSource } from '../data/cv';
 
 const site = Astro.site!.href.replace(/\/$/, '');
 const title = `${person.name} – ${person.shortTitle} | Vancouver, BC`;
@@ -53,11 +53,11 @@ const schema = {
       knowsAbout: [
         'Google Analytics 4', 'Google Tag Manager', 'Server-side tagging', 'Consent Mode', 'Data layer',
         'Web analytics', 'Google BigQuery', 'SQL', 'Technical SEO', 'Structured data', 'Core Web Vitals',
-        'Site migrations', 'Generative engine optimization', 'AI search visibility', 'SEO split testing', 'A/B testing',
+        'Site migrations', 'SEO content strategy', 'Keyword research', 'Generative engine optimization', 'AI search visibility', 'SEO split testing', 'A/B testing',
       ],
       hasOccupation: {
         '@type': 'Occupation',
-        name: 'Web Analytics & Measurement Specialist',
+        name: 'Senior Web Analytics & Measurement Specialist',
         occupationLocation: { '@type': 'AdministrativeArea', name: 'British Columbia, Canada' },
         skills: skills.flatMap((s) => s.items).join(', '),
       },
@@ -79,11 +79,11 @@ const schema = {
     <div class="wrap">
       <a class="brand" href="#top" aria-label="Ole Garside, back to top"><img src="/favicon.svg" alt="" width="28" height="28" /><span>Ole Garside</span></a>
       <ul>
-        <li><a href="#about">About</a></li>
         <li><a href="#case-studies">Case studies</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#credentials">Certifications</a></li>
+        <li><a href="#about">About</a></li>
         <li><a class="nav-cta" href="#contact">Contact</a></li>
         <li>
           <button type="button" class="theme-toggle" aria-label="Switch to dark mode" title="Switch theme">
@@ -126,6 +126,22 @@ const schema = {
       <ul class="stats">
         {highlights.map((h) => <li><strong>{h.value}</strong><span>{h.label}</span></li>)}
       </ul>
+    </section>
+
+    <section id="looking-for" aria-labelledby="h-look">
+      <h2 id="h-look">What I’m looking for next</h2>
+      <div class="look">
+        <div class="look-text">{lookingFor.text.map((p) => <p>{p}</p>)}</div>
+        <div class="roles">
+          {lookingFor.roles.map((r) => (
+            <div class="role-group">
+              <h3>{r.group}</h3>
+              <ul>{r.items.map((i) => <li>{i}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <ul class="terms">{lookingFor.terms.map((t) => <li>{t}</li>)}</ul>
+      </div>
     </section>
 
     <section id="focus" aria-labelledby="h-focus">
@@ -203,6 +219,7 @@ const schema = {
         {skills.map((s) => (
           <div>
             <h3>{s.group}</h3>
+            {s.note && <p class="skill-note">{s.note}</p>}
             <ul class="chips">{s.items.map((i) => <li>{i}</li>)}</ul>
           </div>
         ))}
@@ -239,7 +256,7 @@ const schema = {
       <div class="about">
         <div>
           <h2 id="h-about">A bit about me</h2>
-          {about.map((p) => p.includes('{age}') ? <p set:html={p.replace('{age}', `<span data-age="${birthDate}">${ageOn()}</span>`)} /> : <p>{p}</p>)}
+          {about.map((p) => <p>{p}</p>)}
         </div>
         <picture class="about-photo">
           <source type="image/avif" srcset="/img/about-v3-360.avif 360w, /img/about-v3-540.avif 540w, /img/about-v3-720.avif 720w, /img/about-v3-1080.avif 1080w" sizes="(max-width: 700px) min(calc(100vw - 2rem), 22rem), 20rem" />
@@ -324,13 +341,6 @@ const schema = {
         root.classList.toggle('is-dark', e.matches); label();
       });
     })();
-
-    // Keep the age current between deploys.
-    document.querySelectorAll('[data-age]').forEach(function (el) {
-      var b = el.dataset.age.split('-').map(Number), n = new Date(), a = n.getFullYear() - b[0];
-      if (n.getMonth() + 1 < b[1] || (n.getMonth() + 1 === b[1] && n.getDate() < b[2])) a--;
-      el.textContent = a;
-    });
 
     // Copy email to clipboard (button only shown where the Clipboard API exists).
     (function () {

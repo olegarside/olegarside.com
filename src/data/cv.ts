@@ -6,34 +6,25 @@ export const person = {
   givenName: 'Ole',
   familyName: 'Garside',
   alternateName: ['Ole Gitzbrecht'], // former name, schema only
-  headline: 'Web Analytics & Measurement Specialist · Technical SEO & GEO',
-  shortTitle: 'Web Analytics, Technical SEO & GEO',
+  headline: 'Senior Web Analytics & Measurement Specialist · Technical SEO & GEO',
+  shortTitle: 'Senior Web Analytics, Technical SEO & GEO',
   location: { city: 'New Westminster', region: 'BC', country: 'CA', label: 'New Westminster, BC (Greater Vancouver)' },
   email: 'mail@olegarside.com',
   linkedin: 'https://www.linkedin.com/in/ole-garside-87650976',
   github: '', // intentionally not linked (Ole, 2026-12-03)
-  availability: 'Open to in-house roles in Canada, remote or hybrid in Greater Vancouver',
-  workStatus: 'Authorized to work in Canada, looking for a new challenge from 2027',
-  tools: ['GA4', 'Google Tag Manager', 'Server-Side Tagging', 'Consent Mode v2', 'Technical SEO', 'GEO', 'BigQuery', 'Site Migrations'],
+  availability: 'Open to permanent roles in Canada, remote or hybrid in Greater Vancouver',
+  workStatus: 'Authorized to work in Canada · available from January 2027',
+  tools: ['GA4', 'Google Tag Manager', 'Server-Side Tagging', 'Consent Mode v2', 'BigQuery', 'Technical SEO', 'GEO', 'Content Strategy', 'Site Migrations'],
 };
 
 export const summary = [
-  'I work where web analytics and technical SEO meet. I build and debug the tracking and measurement layer of websites, from GA4 and Google Tag Manager to data layers, server-side tagging and privacy-first consent. On the SEO side, I identify technical and content opportunities, translate them into actionable recommendations and work with editorial and development teams to improve visibility in search and AI-driven discovery.',
-  'I’ve spent 12+ years in digital marketing, about ten of them in SEO: in-house at Expedia Group (CarRentals.com), IG and Dreamlines, and agency-side at the digital marketing agency Second Elements, where I led a team of 5–7 SEO specialists. Along the way, I’ve worked with 50+ clients, guided around 20 website relaunches through migrations and redirects and led the SEO and content strategy behind the growth of a skincare brand’s advice hub into its largest organic channel. Where feasible, I validate SEO changes with split tests and performance data rather than opinions.',
-  'I enjoy taking ownership of measurement and optimization: finding out why the numbers move, resolving issues directly where I can and working with the right teams to address the root cause.',
+  'I’m a senior web analytics and measurement specialist with a strong technical SEO background and 12+ years in digital marketing. I build and fix the measurement layer of websites, from GA4, Google Tag Manager and data layers to server-side tagging and consent, and I make sure the data holds up when decisions depend on it.',
+  'On the SEO side, I combine technical SEO with content strategy and generative engine optimization (GEO): audits and migrations, topic and keyword strategy, and visibility in AI search such as Google AI Overviews and ChatGPT. I’ve done this in-house at Expedia Group (CarRentals.com), IG and Dreamlines, as a team lead at the agency Second Elements and as a freelancer for 50+ clients.',
+  'I work best close to the data and the implementation: finding out why the numbers move, fixing the root cause with developers, marketing and editorial teams, and documenting it so it stays fixed.',
 ];
 
-// {age} is replaced with the current age (computed at build time and refreshed in the browser).
-export const birthDate = '1989-09-27';
-export function ageOn(d: Date = new Date()) {
-  const [y, m, day] = birthDate.split('-').map(Number);
-  let a = d.getFullYear() - y;
-  if (d.getMonth() + 1 < m || (d.getMonth() + 1 === m && d.getDate() < day)) a--;
-  return a;
-}
-
 export const about = [
-  'I’m {age} and originally from Germany. I spent most of my career in Hamburg, from my first SEO job at CarRentals.com (Expedia Group) to leading teams at an agency and at Dreamlines, with a short stint at IG in London along the way.',
+  'I’m originally from Germany and spent most of my career in Hamburg, from my first SEO job at CarRentals.com (Expedia Group) to leading teams at an agency and at Dreamlines, with a short stint at IG in London along the way.',
   'In April 2026, my wife and I moved to British Columbia with our cat, Spencer. We now live in New Westminster and are loving getting to know the West Coast.',
   'Outside of client work, I run a small home lab with Unraid, Docker, Home Assistant and Pi-hole. It’s where I test things like server-side tagging before they go anywhere near production, and where most of my side projects begin.',
 ];
@@ -41,9 +32,24 @@ export const about = [
 export const highlights = [
   { value: '12+', label: 'years in digital marketing, in-house, agency-side and freelance' },
   { value: '20+', label: 'clients with GA4 & GTM setups implemented or audited, across 15+ industries' },
-  { value: '~20', label: 'website relaunches guided through migrations and redirects' },
   { value: '700k+', label: 'data values validated with zero discrepancies in a Python ETL pipeline' },
+  { value: '~60%', label: 'of a skincare brand’s organic clicks came from an advice hub I supported through content strategy and SEO' },
+  { value: '3 in 4', label: 'core keywords in Google’s top 10 for a new patient awareness portal' },
+  { value: '~20', label: 'website relaunches guided through migrations and redirects' },
 ];
+
+// "What I'm looking for" section. Roles are a search aid for recruiters, not a hard limit.
+export const lookingFor = {
+  text: [
+    'After years of working across many clients, I want to commit to one team for the long term: own the measurement setup and organic search performance of one business, improve it step by step and see the results over time.',
+    'I enjoy working closely with marketing, product, editorial and engineering teams, and I want to keep growing toward analytics engineering along the way.',
+  ],
+  roles: [
+    { group: 'Web analytics & measurement', items: ['Senior Web Analytics Specialist', 'Digital Analytics Manager', 'Analytics Implementation Specialist', 'Measurement & Tracking Specialist', 'Marketing Analytics Engineer'] },
+    { group: 'SEO & GEO', items: ['Senior Technical SEO Specialist', 'SEO Manager / SEO Lead', 'GEO & AI Search Specialist', 'SEO Content Strategist'] },
+  ],
+  terms: ['Permanent, full-time', 'Remote across Canada or hybrid in Greater Vancouver', 'Available from January 2027'],
+};
 
 // Current resume versions (PDF, 2 pages, Letter). Replace the files in /public/resume to update.
 export const resumes = [
@@ -58,34 +64,34 @@ export const focus = [
   },
   {
     title: 'Technical SEO & GEO',
-    text: 'Technical audits and prioritized action plans covering crawlability, indexing, migrations, redirects, Core Web Vitals, structured data and hreflang, with implementation support for development teams. Generative engine optimization (GEO) for Google AI Overviews, AI Mode, ChatGPT and Perplexity, with AI referral traffic measured in GA4. Changes backed by data, ideally from a split test.',
+    text: 'Technical audits and prioritized action plans covering crawlability, indexing, migrations, redirects, Core Web Vitals, structured data and hreflang, with implementation support for development teams. Generative engine optimization (GEO) for Google AI Overviews, AI Mode, ChatGPT and Perplexity, with AI referral traffic measured in GA4.',
+  },
+  {
+    title: 'SEO Content Strategy',
+    text: 'Topic and keyword research, search intent mapping, hub-and-spoke structures and internal linking, writer briefings and editorial planning. Content that answers real questions and earns its place in search and AI answers.',
   },
   {
     title: 'Analytics Engineering',
-    text: 'GA4 data in BigQuery, SQL, dashboards in Data Studio, automation with n8n. Next, I plan to deepen my data engineering skills, with a focus on dbt and Python.',
+    text: 'GA4 data in BigQuery, SQL, dashboards in Data Studio, automation with n8n, and a Python ETL pipeline for survey data. Next, I plan to deepen my data engineering skills, with a focus on dbt and Python.',
   },
 ];
 
+// Grouped by depth of experience (confirm with Ole before moving items between levels).
 export const skills = [
   {
-    group: 'Privacy, Consent & Tracking',
-    items: ['Google Analytics 4', 'Google Tag Manager', 'Data layer design', 'Server-side tagging', 'Consent Mode v2', 'CMPs (Usercentrics, OneTrust, ConsentManager)', 'GDPR opt-in consent (relevant to Quebec Law 25 & PIPEDA)', 'Piwik PRO', 'E-commerce & conversion tracking', 'Meta, TikTok & Google Ads tracking'],
+    group: 'Core expertise',
+    note: 'Many years of hands-on project work',
+    items: ['Google Analytics 4', 'Google Tag Manager', 'Data layer design', 'Server-side tagging', 'Consent Mode v2 & CMPs (Usercentrics, OneTrust, ConsentManager)', 'Tracking audits & debugging', 'E-commerce & conversion tracking', 'Root cause analysis', 'Technical SEO audits', 'Site migrations & redirects', 'Hreflang & international SEO', 'Structured data', 'SEO content strategy', 'Keyword & topic research', 'Search intent mapping', 'Content briefs & editorial planning', 'GEO (generative engine optimization)', 'Data Studio dashboards', 'Google Search Console', 'Team leadership & training'],
   },
   {
-    group: 'Data, Automation & Reporting',
-    items: ['SQL', 'Google BigQuery', 'Supabase (PostgreSQL)', 'n8n', 'Data Studio (formerly Looker Studio)', 'Supermetrics', 'Google Search Console incl. API', 'Data warehousing (Kimball)'],
+    group: 'Working knowledge',
+    note: 'Used regularly in projects',
+    items: ['SQL', 'Google BigQuery', 'Supermetrics', 'n8n', 'Piwik PRO', 'Meta, TikTok & Google Ads tracking', 'GDPR opt-in consent (relevant to Quebec Law 25 & PIPEDA)', 'AI referral tracking in GA4', 'AI crawler access & llms.txt', 'Core Web Vitals', 'Log file analysis', 'Link building', 'SEO split testing', 'A/B testing (Optimizely)', 'LLM-based content automation', 'Search Console API', 'Screaming Frog', 'Sistrix', 'Ahrefs', 'Semrush', 'HTML', 'JavaScript (reading & debugging)', 'Docker', 'Linux', 'Shopify, Shopware, WooCommerce, WordPress, TYPO3'],
   },
   {
-    group: 'Technical SEO & GEO',
-    items: ['Site audits', 'Crawlability & indexability', 'Site migrations & redirects', 'Core Web Vitals', 'Structured data', 'Hreflang & international SEO', 'Log file analysis', 'GEO (generative engine optimization)', 'AI Overviews & AI Mode visibility', 'AI crawler access & llms.txt', 'AI referral tracking in GA4', 'Screaming Frog', 'Sistrix', 'Ahrefs', 'Semrush', 'Searchmetrics (now Conductor)'],
-  },
-  {
-    group: 'Experimentation & Optimization',
-    items: ['SEO split testing', 'A/B testing (Optimizely, Google Optimize)', 'Before/after impact analysis'],
-  },
-  {
-    group: 'Technical Foundations',
-    items: ['HTML', 'JavaScript (reading & debugging)', 'Docker', 'Linux', 'Shopify', 'Shopware', 'WooCommerce', 'WordPress', 'TYPO3', 'LLM-based content automation'],
+    group: 'Currently developing',
+    note: 'Focused learning toward analytics engineering',
+    items: ['Python', 'dbt', 'Data modelling (Kimball)', 'Supabase (PostgreSQL)'],
   },
 ];
 
