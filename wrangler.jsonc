@@ -5,6 +5,8 @@
   // Production runs only on olegarside.com; the *.workers.dev address would be duplicate content.
   "workers_dev": false,
   "preview_urls": true,
+  // Required by `wrangler preview`, which Workers Builds runs for pull requests. Empty = same settings as production.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
