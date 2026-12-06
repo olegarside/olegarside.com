@@ -39,7 +39,7 @@ export const caseStudies: CaseStudy[] = [
     period: '2026',
     role: 'Question mapping, Python ETL pipeline, Excel analysis with a central filter panel, quality assurance',
     tools: ['Python', 'Excel', 'LLM-assisted development'],
-    summary: 'The client’s earlier AI-assisted analyses produced figures that didn’t hold up when someone recalculated them. I built a Python pipeline that maps every raw data column to its question and calculates each result on the right base. Now the client can slice both studies by target group in Excel on their own.',
+    summary: 'The client’s earlier AI-assisted analyses produced figures that didn’t hold up when someone recalculated them. Using LLM-assisted development, I built a Python pipeline that maps every raw data column to its question and calculates each result on the right base. Now the client can slice both studies by target group in Excel on their own.',
     metrics: [
       { value: '~500', label: 'respondents across two B2B market research studies' },
       { value: '~2,500', label: 'raw data columns mapped to their questions' },
@@ -97,9 +97,9 @@ export const caseStudies: CaseStudy[] = [
     kicker: 'Web analytics · Reporting',
     client: 'B2B trade publisher with around ten magazine websites and online shops',
     period: '2023 – present',
-    role: 'Tracking concept and ongoing implementation with a partner agency; designed and built the benchmark dashboards; BigQuery data pipeline support',
+    role: 'Refinement and ongoing implementation of an existing tracking framework with the client and a partner agency; dashboard optimization, implementation and scaling; BigQuery and Supermetrics integration support',
     tools: ['GA4', 'Google Tag Manager', 'Consent Mode v2', 'BigQuery', 'Supermetrics', 'Data Studio'],
-    summary: 'Around ten trade magazines, each with its own features, and data scattered across a long list of tools. I’m responsible for the tracking framework that measures all of them the same way, and I built the reports and benchmark dashboards the editorial and ad sales teams use to run their sites.',
+    summary: 'Around ten trade magazines, each with its own features, and data scattered across a long list of tools. Working with the publisher and a partner agency, I refined the existing tracking framework to establish consistent measurement across the sites. I optimized, implemented and scaled the publisher’s reporting and benchmark dashboard concepts for its editorial and ad sales teams.',
     metrics: [
       { value: '~10', label: 'magazine sites and shops on one GA4 tracking standard' },
       { value: '20+', label: 'report pages per magazine, each answering a real team question' },
@@ -115,9 +115,9 @@ export const caseStudies: CaseStudy[] = [
         ],
       },
       {
-        heading: 'Tracking concept and implementation',
+        heading: 'Tracking optimization and implementation',
         steps: [
-          { title: 'One tracking framework', text: 'A shared GA4 and Google Tag Manager standard for every magazine and shop, with content groups and consistent naming for events and parameters.' },
+          { title: 'One tracking framework', text: 'Refined the existing GA4 and Google Tag Manager framework with the publisher and a partner agency, standardizing content groups, events and parameter names across the magazines and shops.' },
           { title: 'Google Consent Mode v2', text: 'Set up so that analytics and advertising respect each visitor’s consent choice.' },
           { title: 'Event tracking for every feature', text: 'Clicks on headlines, teasers, advertorials, job listings and events; on-site search, including how often results get clicked; scroll depth; social sharing; newsletter sign-ups and podcast subscriptions.' },
           { title: 'AI traffic made visible', text: 'Visits from AI assistants such as ChatGPT, Perplexity, Gemini, Claude and Copilot show up as their own channel.' },
@@ -126,7 +126,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         heading: 'Reports for every magazine',
-        paragraphs: ['Each magazine gets a report of 20+ pages covering four weeks, compared with the same period last year. Every page answers a specific question from the editorial or sales team.'],
+        paragraphs: ['Based on the publisher’s reporting concept, I refined the reports, implemented them and scaled them across the magazines. Each magazine gets a report of 20+ pages covering four weeks, compared with the same period last year. Every page answers a specific question from the editorial or sales team.'],
         table: {
           caption: 'Questions the magazine reports answer',
           head: ['Area', 'Example questions'],
@@ -144,13 +144,13 @@ export const caseStudies: CaseStudy[] = [
       {
         heading: 'Benchmark dashboard and data pipeline',
         paragraphs: [
-          'I designed and built the benchmark dashboards, which bring data from every channel together in one place. GA4 data flows into BigQuery through the native export, and Supermetrics brings in the other sources. The publisher set up the connections with its own accounts, with our advice and support.',
+          'The publisher developed the benchmark dashboard concept and initially set up BigQuery and Supermetrics. I refined the concept, implemented the dashboards and scaled the reporting across its magazine brands. GA4 data flows into BigQuery through the native export, and Supermetrics brings in the other sources. My ongoing role includes optimizing the existing connections, troubleshooting import issues and supporting the rollout across the brands.',
           'For each site, the dashboard shows totals and averages by month, week and day: reach for the site and its sections, clicks from Google Search, Discover and News, newsletter and push performance, and social reach. That gives the editorial and sales teams benchmarks to measure new numbers against and lets them compare the sites over long periods.',
         ],
         list: [
           '<strong>Regular connector health checks:</strong> making sure every data source keeps loading into BigQuery completely and on schedule.',
           '<strong>Error analysis:</strong> tracking down failed or incomplete imports and fixing the root cause.',
-          '<strong>Import optimization:</strong> fine-tuning how each source is loaded into BigQuery so the data stays clean, consistent and efficient to query.',
+          '<strong>Import optimization:</strong> fine-tuning existing data imports into BigQuery and adapting the integrations as reporting expands across brands, keeping data consistent and efficient to query.',
         ],
       },
     ],
@@ -163,9 +163,9 @@ export const caseStudies: CaseStudy[] = [
     kicker: 'SEO · Web analytics',
     client: 'Pharmaceutical company, patient awareness portal for a rare disease',
     period: '2022 – present',
-    role: 'Content strategy and keyword research (with a partner agency), SEO for the launch, ongoing content optimization, link building, tracking and reporting',
+    role: 'Content strategy and keyword research with a partner agency, technical SEO launch support, ongoing content optimization, link building, tracking and reporting',
     tools: ['Google Search Console', 'GA4', 'Screaming Frog', 'Sistrix', 'Ahrefs', 'Searchmetrics', 'Consent management platform', 'Data Studio'],
-    summary: 'A brand-new domain up against clinics, health insurers and big health portals for a small set of search terms. Organic sessions roughly quadrupled in two years, and most of the core terms for the disease now rank on page one. Once the tracking was fixed, the data also showed which channel really works.',
+    summary: 'A brand-new domain up against clinics, health insurers and big health portals for a small set of search terms. Organic sessions roughly quadrupled in two years, and most of the core terms for the disease now rank on page one. Working with a partner agency, I supported this growth through content strategy, technical SEO and ongoing optimization. Improvements to tracking also made it possible to assess channel performance more reliably.',
     metrics: [
       { value: '~4×', label: 'organic sessions, launch year vs. two years later' },
       { value: '3 in 4', label: 'tracked core keywords in Google’s top 10' },
@@ -185,9 +185,9 @@ export const caseStudies: CaseStudy[] = [
         steps: [
           { title: 'Content strategy', text: 'Worked with a partner agency to define the main topic areas: symptoms, treatment, everyday life and patient stories.' },
           { title: 'Keyword research', text: 'Mapped search terms from broad symptom and disease queries down to the long tail, such as work, nutrition, family planning and exercise, and matched them to pages.' },
-          { title: 'Technical launch', text: 'Looked after the SEO side of the launch, from site structure to indexing.' },
-          { title: 'Content optimization after launch', text: 'Kept refining existing pages based on rankings and search queries, and added first-hand patient stories.' },
-          { title: 'Sustainable link building', text: 'Earned more than 60 links from relevant trade journals and news sites through partnerships over several years. For a new domain, this was the biggest lever for building authority.' },
+          { title: 'Technical launch', text: 'Provided SEO requirements and launch support, from site structure to indexing, in collaboration with the project team.' },
+          { title: 'Content optimization after launch', text: 'Identified content optimization opportunities based on rankings and search queries, and incorporated first-hand patient stories into the content strategy.' },
+          { title: 'Sustainable link building', text: 'Link-building efforts through partnerships over several years resulted in more than 60 links from relevant trade journals and news sites. For a new domain, this was the biggest lever for building authority.' },
         ],
       },
       {
@@ -201,8 +201,8 @@ export const caseStudies: CaseStudy[] = [
         heading: 'Tracking and reporting',
         paragraphs: ['More recently, the focus has shifted to data quality. An analysis uncovered several basic tracking errors that skewed the numbers, and some of them weren’t privacy-compliant.'],
         list: [
-          '<strong>Tracking audit:</strong> analytics sometimes fired without consent, file downloads were counted twice, and events that fired too early created sessions without a landing page. A bug in the consent banner also delayed tracking after people opted in. I found and fixed all of these issues.',
-          '<strong>Consent and privacy:</strong> improved the consent banner and made every tracking point privacy-compliant.',
+          '<strong>Tracking audit:</strong> analytics sometimes fired without consent, file downloads were counted twice, and events that fired too early created sessions without a landing page. A bug in the consent banner also delayed tracking after people opted in. I identified these issues through the audit and worked on resolving them, including direct fixes in the tracking setup.',
+          '<strong>Consent and privacy:</strong> optimized consent handling in the tracking setup and addressed issues with the consent banner in collaboration with the project team.',
           '<strong>Campaign tracking:</strong> wrote cross-channel tracking plans for new campaigns, with event tracking for downloads, app clicks, newsletter sign-ups and videos.',
           '<strong>Website performance dashboard:</strong> brings together GA4, Search Console, Google Ads and crawl data to show campaign impact by channel, page and conversion. A tracking log records every fix, so the numbers can be read correctly over time.',
         ],
@@ -214,13 +214,13 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: 'skincare-advice-hub',
-    title: 'Turning a skincare advice hub into a brand’s biggest organic channel',
+    title: 'SEO and content strategy behind a skincare brand’s largest organic channel',
     kicker: 'SEO strategy · Content',
     client: 'International skincare group with several brands; this case covers one brand’s consumer website in one European market',
     period: '2019 – 2023',
-    role: 'SEO strategy, keyword and topic research, content planning, SEO audits, relaunch support, link building, working with the tech team',
+    role: 'SEO strategy, keyword and topic research, content planning, writer briefings, production coordination, SEO optimization, technical audits and action plans, relaunch support, link building and collaboration with the tech team',
     tools: ['Google Search Console', 'Universal Analytics', 'Screaming Frog', 'Semrush', 'Sistrix', 'Searchmetrics (now Conductor)', 'Ahrefs'],
-    summary: 'The brand’s product-heavy website mostly reached existing fans through Google. We built an advice hub around common skin concerns, matched every page to a single search intent and worked the products in without a hard sell. It grew into the brand’s largest organic channel.',
+    summary: 'The brand’s product-heavy website mostly reached existing fans through Google. Working with the client, writers and technical teams, I led the SEO and content strategy for an advice hub around common skin concerns. My role covered content planning, writer briefings, production coordination and SEO optimization, with a focus on matching search intent and integrating products naturally. The hub grew into the brand’s largest organic channel.',
     metrics: [
       { value: '~200', label: 'advice articles, grown from a handful of pages' },
       { value: '~60%', label: 'of all organic clicks on the domain' },
@@ -239,12 +239,12 @@ export const caseStudies: CaseStudy[] = [
         heading: 'How I approached it',
         steps: [
           { title: 'Keyword and topic research', text: 'Mapped search demand around common skin concerns and grouped it into topic clusters, from large, established conditions to seasonal and niche topics.' },
-          { title: 'One search intent per page', text: 'Worked out what people really want to know about each topic (symptoms, causes, treatment, home remedies, where on the body) and wrote each article to answer exactly that.' },
-          { title: 'Hub-and-spoke structure', text: 'Topic hubs with sub-pages on symptoms, causes and treatment, connected through breadcrumbs and internal links.' },
-          { title: 'Content production', text: 'Grew the hub to around 200 in-depth advice articles with images and some videos.' },
-          { title: 'Templates and calls to action with the tech team', text: 'Designed landing pages that make products and calls to action easy to find without taking away from the advice: product links on every advice page, a newsletter sign-up on most and cross-selling on many.' },
+          { title: 'One search intent per page', text: 'Identified the search intent behind each topic (symptoms, causes, treatment, home remedies, where on the body) and translated it into detailed briefs for writers, so each article addressed a distinct user need.' },
+          { title: 'Hub-and-spoke structure', text: 'Planned topic hubs with sub-pages on symptoms, causes and treatment, and defined internal linking and breadcrumb requirements for the technical team.' },
+          { title: 'Content planning and production coordination', text: 'Planned and coordinated the expansion of the hub to around 200 in-depth advice articles with images and some videos. Writers produced the articles based on my briefs, and I focused on SEO optimization.' },
+          { title: 'Templates and calls to action with the tech team', text: 'Defined SEO and content requirements for landing page templates and worked with the tech team to make products and calls to action easy to find without taking away from the advice: product links on every advice page, a newsletter sign-up on most and cross-selling on many.' },
           { title: 'Regular SEO audits with action plans', text: 'Ran detailed technical and content audits at regular intervals and turned each one into a prioritized action plan. In between, crawls combined with Google Search Console and Google Analytics data flagged pages with untapped potential.' },
-          { title: 'Link profile', text: 'Cleaned up and strengthened the domain’s backlink profile and earned new, relevant links to support the advice content.' },
+          { title: 'Link profile', text: 'Reviewed and optimized the domain’s backlink profile and supported link-building efforts to strengthen the advice content.' },
           { title: 'Relaunches and a CMS migration', text: 'Supported several relaunches on the SEO side, including a major one with a new CMS and a new URL structure: redirect mapping, crawl checks and layout feedback. Organic clicks held steady through the migration. The site ran on a central CMS shared by several country sites, and this market’s advice hub was the exception, so every template change needed close coordination with the central team.' },
         ],
       },
@@ -253,7 +253,7 @@ export const caseStudies: CaseStudy[] = [
         paragraphs: [
           'The advice content grew from a handful of pages into the domain’s largest section, bringing in nearly 60% of all organic clicks. In the last year alone, organic clicks to the hub rose by about 40% and Google impressions by more than half. The number of pages ranking in the top 10 grew by about half too, and the strongest articles each brought in tens of thousands of clicks a year.',
           'The whole domain benefited as well: organic sessions were up about 40% year over year, and the hub’s bounce rate dropped sharply once the new page modules went live. Most hub visitors were new to the brand.',
-          'The hub also drove sales: about 4% of organic visitors to the advice pages clicked “Buy online” or through to a retailer, and in the best-performing cluster it was closer to 7%.',
+          'The hub also generated purchase-related clicks: about 4% of organic visitors to the advice pages clicked “Buy online” or through to a retailer, and in the best-performing cluster it was closer to 7%.',
         ],
       },
       {
