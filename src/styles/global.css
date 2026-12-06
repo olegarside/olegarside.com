@@ -103,8 +103,7 @@ h2 { font-size: clamp(1.6rem, 3vw, 1.9rem); font-weight: 700; padding-bottom: .5
 .stats span { font-size: .92rem; color: var(--muted); }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1.25rem; }
 .card { background: var(--card); border-radius: .5rem; padding: 1.5rem 1.6rem 1.6rem; border-top: 4px solid var(--primary); }
-.card:nth-child(2) { border-top-color: var(--pink); }
-.card:nth-child(3) { border-top-color: #ff6863; }
+#focus .card { border-top-color: var(--pink); }
 .card h3 { font-size: 1.2rem; margin-bottom: .75rem; }
 .card p { margin: 0; font-size: .97rem; }
 .skills { display: grid; gap: 1.75rem; }
@@ -446,8 +445,7 @@ footer button { color: var(--primary); }
 .look-text p { max-width: 70ch; }
 .look-text p:last-child { margin-bottom: 0; }
 .roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1.25rem; }
-.role-group { background: var(--card); border-radius: .5rem; padding: 1.25rem 1.4rem; border-top: 4px solid var(--primary); }
-.role-group + .role-group { border-top-color: var(--pink); }
+.role-group { background: var(--card); border-radius: .5rem; padding: 1.25rem 1.4rem; border-top: 4px solid var(--pink); }
 .role-group h3 { font-size: 1.02rem; margin: 0 0 .75rem; }
 .role-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .45rem; }
 .role-group li { position: relative; padding-left: 1.4rem; font-weight: 600; }
@@ -455,3 +453,8 @@ footer button { color: var(--primary); }
 .terms { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; font-size: .95rem; color: var(--muted); }
 .terms li { display: flex; align-items: center; gap: .5rem; }
 .terms li::before { content: '✓'; color: var(--pink-text); font-weight: 700; }
+
+/* Hero title on two lines; focus cards in two columns */
+.hero .title .title-1, .hero .title .title-2 { display: block; }
+.hero .title .sep { display: none; }
+@media (min-width: 760px) { .cards-2 { grid-template-columns: repeat(2, 1fr); } }
