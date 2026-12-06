@@ -137,7 +137,7 @@ const schema = {
 
     <section id="case-studies" aria-labelledby="h-cs">
       <h2 id="h-cs">Case studies</h2>
-      <p class="section-intro">Selected projects from my freelance and agency work. Clients are anonymized and numbers are rounded.</p>
+      <p class="section-intro">A few projects from my freelance and agency work. Client names stay confidential, and the numbers are rounded.</p>
       <div class="cs-grid">
         {caseStudies.map((cs) => (
           <a class="cs-card" href={`/case-studies/${cs.slug}`} data-track="case_study_click">
@@ -158,9 +158,9 @@ const schema = {
           {about.map((p) => p.includes('{age}') ? <p set:html={p.replace('{age}', `<span data-age="${birthDate}">${ageOn()}</span>`)} /> : <p>{p}</p>)}
         </div>
         <picture class="about-photo">
-          <source type="image/avif" srcset="/img/about-360.avif 360w, /img/about-540.avif 540w, /img/about-720.avif 720w, /img/about-1080.avif 1080w" sizes="(max-width: 700px) min(calc(100vw - 2rem), 22rem), 20rem" />
-          <source type="image/webp" srcset="/img/about-360.webp 360w, /img/about-540.webp 540w, /img/about-720.webp 720w, /img/about-1080.webp 1080w" sizes="(max-width: 700px) min(calc(100vw - 2rem), 22rem), 20rem" />
-          <img src="/img/about-360.jpg" srcset="/img/about-360.jpg 360w, /img/about-540.jpg 540w, /img/about-720.jpg 720w, /img/about-1080.jpg 1080w" sizes="(max-width: 700px) min(calc(100vw - 2rem), 22rem), 20rem" alt="Ole Garside at home in front of a wall of paintings and a record shelf" width="360" height="450" loading="lazy" decoding="async" />
+          <source type="image/avif" srcset="/img/about-v2-360.avif 360w, /img/about-v2-540.avif 540w, /img/about-v2-720.avif 720w, /img/about-v2-1080.avif 1080w" sizes="(max-width: 700px) min(calc(100vw - 2rem), 22rem), 20rem" />
+          <source type="image/webp" srcset="/img/about-v2-360.webp 360w, /img/about-v2-540.webp 540w, /img/about-v2-720.webp 720w, /img/about-v2-1080.webp 1080w" sizes="(max-width: 700px) min(calc(100vw - 2rem), 22rem), 20rem" />
+          <img src="/img/about-v2-360.jpg" srcset="/img/about-v2-360.jpg 360w, /img/about-v2-540.jpg 540w, /img/about-v2-720.jpg 720w, /img/about-v2-1080.jpg 1080w" sizes="(max-width: 700px) min(calc(100vw - 2rem), 22rem), 20rem" alt="Ole Garside at home in front of a wall of paintings and a record shelf" width="360" height="450" loading="lazy" decoding="async" />
         </picture>
       </div>
     </section>
