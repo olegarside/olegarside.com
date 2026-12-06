@@ -160,7 +160,7 @@ export const caseStudies: CaseStudy[] = [
     client: 'Pharmaceutical company, patient awareness portal for a rare disease',
     period: '2022 – present',
     role: 'Content strategy and keyword research (with a partner agency), SEO for the launch, ongoing content optimization, link building, tracking and reporting',
-    tools: ['Google Search Console', 'GA4', 'Screaming Frog', 'Consent management platform', 'Data Studio'],
+    tools: ['Google Search Console', 'GA4', 'Screaming Frog', 'Sistrix', 'Ahrefs', 'Searchmetrics', 'Consent management platform', 'Data Studio'],
     summary: 'A brand-new domain competing with clinics, health insurers and large health portals for a small set of search terms. Organic sessions roughly quadrupled in two years and most core terms now rank on page one. Fixing the tracking then showed which channel really works.',
     metrics: [
       { value: '~4×', label: 'organic sessions, launch year vs. two years later' },
@@ -214,8 +214,8 @@ export const caseStudies: CaseStudy[] = [
     kicker: 'SEO strategy · Content',
     client: 'International skincare brand, consumer website for one European market',
     period: '2019 – 2023',
-    role: 'SEO strategy, keyword and topic research, content concept, coordination with the tech team',
-    tools: ['Google Search Console', 'Universal Analytics', 'Screaming Frog'],
+    role: 'SEO strategy, keyword and topic research, content concept, SEO audits, relaunch support, link building, coordination with the tech team',
+    tools: ['Google Search Console', 'Universal Analytics', 'Screaming Frog', 'Semrush', 'Sistrix', 'Searchmetrics (now Conductor)', 'Ahrefs'],
     summary: 'A product-heavy brand website reached almost only existing fans through Google. We built an advice hub on common skin concerns, matched every page to one search intent and worked products in without a hard sell. It grew into the brand’s largest organic channel.',
     metrics: [
       { value: '~200', label: 'advice articles built from a handful of pages' },
@@ -239,8 +239,9 @@ export const caseStudies: CaseStudy[] = [
           { title: 'Hub-and-spoke structure', text: 'Topic hubs with sub-pages on symptoms, causes and treatment, connected through breadcrumbs and internal links.' },
           { title: 'Content production', text: 'Grew the hub to around 200 in-depth advice articles with images and some videos.' },
           { title: 'Templates and CTAs with the tech team', text: 'Designed landing pages so products and calls to action are clearly visible without breaking the advice character: product links on every advice page, a newsletter module on most and cross-selling on many.' },
-          { title: 'Ongoing monitoring', text: 'Regular crawls combined with Google Search Console and Google Analytics data to spot pages with potential and optimize them.' },
-          { title: 'Relaunches on a shared international CMS', text: 'The site ran on a central CMS shared by several country sites, and this market’s advice hub was the exception, so every template change needed close alignment with the central team. I supported several relaunches on the SEO side with redirect mapping, crawl checks and layout feedback. During a move to a new URL structure, organic clicks held steady.' },
+          { title: 'Regular SEO audits with action plans', text: 'Detailed technical and content audits at regular intervals, each turned into a prioritized action plan. Between audits, crawls combined with Google Search Console and Google Analytics data flagged pages with potential.' },
+          { title: 'Link profile', text: 'Cleaned up and strengthened the domain’s backlink profile and built new, relevant links to support the advice content.' },
+          { title: 'Relaunches and a CMS migration', text: 'Supported several relaunches on the SEO side, including a major one with a change of CMS and a new URL structure: redirect mapping, crawl checks and layout feedback. Organic clicks held steady through the migration. The site ran on a central CMS shared by several country sites, and this market’s advice hub was the exception, so every template change needed close alignment with the central team.' },
         ],
       },
       {
