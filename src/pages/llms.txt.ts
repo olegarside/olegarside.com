@@ -2,6 +2,7 @@
 // Generated from the same data as the page, so it never drifts.
 import type { APIRoute } from 'astro';
 import { person, summary, focus, experience, certifications, languages } from '../data/cv';
+import { caseStudies } from '../data/caseStudies';
 
 export const GET: APIRoute = () => {
   const site = 'https://olegarside.com';
@@ -13,6 +14,9 @@ export const GET: APIRoute = () => {
     ...summary.flatMap((p) => [p, '']),
     '## Focus',
     ...focus.map((f) => `- **${f.title}:** ${f.text}`),
+    '',
+    '## Case studies',
+    ...caseStudies.map((c) => `- [${c.title}](${site}/case-studies/${c.slug}): ${c.summary}`),
     '',
     '## Experience',
     ...experience.map((j) => `- ${j.title}, ${j.org} (${j.dates})`),

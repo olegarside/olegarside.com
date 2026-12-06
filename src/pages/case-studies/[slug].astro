@@ -1,0 +1,149 @@
+---
+import Base from '../../layouts/Base.astro';
+import Footer from '../../components/Footer.astro';
+import { person } from '../../data/cv';
+import { caseStudies, type CaseStudy } from '../../data/caseStudies';
+
+export function getStaticPaths() {
+  return caseStudies.map((cs) => ({ params: { slug: cs.slug }, props: { cs } }));
+}
+
+const { cs } = Astro.props as { cs: CaseStudy };
+const site = Astro.site!.href.replace(/\/$/, '');
+const url = `${site}/case-studies/${cs.slug}`;
+const others = caseStudies.filter((c) => c.slug !== cs.slug);
+const title = `${cs.title} | Case study by ${person.name}`;
+const description = cs.summary.length > 160 ? cs.summary.slice(0, cs.summary.lastIndexOf(' ', 157)) + '…' : cs.summary;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      headline: cs.title,
+      description: cs.summary,
+      url,
+      inLanguage: 'en-CA',
+      datePublished: cs.published,
+      dateModified: cs.published,
+      author: { '@id': `${site}/#person` },
+      publisher: { '@id': `${site}/#person` },
+      isPartOf: { '@id': `${site}/#website` },
+      about: cs.tools,
+    },
+    { '@type': 'Person', '@id': `${site}/#person`, name: person.name, url: `${site}/` },
+    { '@type': 'WebSite', '@id': `${site}/#website`, url: `${site}/`, name: person.name },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: person.name, item: `${site}/` },
+        { '@type': 'ListItem', position: 2, name: 'Case studies', item: `${site}/#case-studies` },
+        { '@type': 'ListItem', position: 3, name: cs.title, item: url },
+      ],
+    },
+  ],
+};
+const max = (b: NonNullable<CaseStudy['blocks'][number]['bars']>) => Math.max(...b.items.map((i) => Math.max(i.value, i.before ?? 0)));
+---
+<Base title={title} description={description} schema={schema} image="/img/og-image-v2.jpg">
+  <header class="slimbar">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" />Ole Garside</a>
+      <a href="/#case-studies">← All case studies</a>
+    </div>
+  </header>
+  <div class="strip" aria-hidden="true"></div>
+
+  <main id="main" class="wrap cs">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/#case-studies">Case studies</a></nav>
+    <p class="kicker">{cs.kicker}</p>
+    <h1>{cs.title}</h1>
+    <p class="lead">{cs.summary}</p>
+
+    <dl class="facts">
+      <div><dt>Client</dt><dd>{cs.client}</dd></div>
+      <div><dt>Period</dt><dd>{cs.period}</dd></div>
+      <div><dt>My role</dt><dd>{cs.role}</dd></div>
+      <div><dt>Tools</dt><dd><ul class="chips">{cs.tools.map((t) => <li>{t}</li>)}</ul></dd></div>
+    </dl>
+
+    <ul class="stats">
+      {cs.metrics.map((m) => <li><strong>{m.value}</strong><span>{m.label}</span></li>)}
+    </ul>
+
+    {cs.blocks.map((b) => (
+      <section>
+        <h2>{b.heading}</h2>
+        {b.paragraphs?.map((p) => <p set:html={p} />)}
+        {b.steps && (
+          <ol class="steps">
+            {b.steps.map((s) => <li><h3>{s.title}</h3><p>{s.text}</p></li>)}
+          </ol>
+        )}
+        {b.list && <ul class="cs-list">{b.list.map((l) => <li set:html={l} />)}</ul>}
+        {b.bars && (
+          <figure class="bars">
+            <figcaption>{b.bars.caption}</figcaption>
+            {b.bars.legend && (
+              <p class="legend"><span class="sw before" aria-hidden="true"></span>{b.bars.legend[0]} <span class="sw after" aria-hidden="true"></span>{b.bars.legend[1]}</p>
+            )}
+            <dl>
+              {b.bars.items.map((i) => (
+                <div class="bar-row">
+                  <dt>{i.label}</dt>
+                  <dd>
+                    {i.before !== undefined && (
+                      <span class="bar before" style={`--w:${(i.before / max(b.bars!)) * 100}%`}><span class="sr-only">{b.bars!.legend?.[0]}: </span><span class="v">{i.beforeDisplay}</span></span>
+                    )}
+                    <span class="bar after" style={`--w:${(i.value / max(b.bars!)) * 100}%`}>{b.bars!.legend && <span class="sr-only">{b.bars!.legend[1]}: </span>}<span class="v">{i.display}</span></span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            {b.bars.note && <p class="fig-note">{b.bars.note}</p>}
+          </figure>
+        )}
+        {b.table && (
+          <div class="table-wrap">
+            <table>
+              <caption>{b.table.caption}</caption>
+              <thead><tr>{b.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+              <tbody>{b.table.rows.map((r) => <tr>{r.map((c, i) => i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>)}</tr>)}</tbody>
+            </table>
+            {b.table.note && <p class="fig-note">{b.table.note}</p>}
+          </div>
+        )}
+        {b.after?.map((p) => <p set:html={p} />)}
+      </section>
+    ))}
+
+    <aside class="method">
+      <h2>A note on the data</h2>
+      <p>{cs.method}</p>
+    </aside>
+
+    <section class="more-cs" aria-labelledby="h-more">
+      <h2 id="h-more">More case studies</h2>
+      <div class="cs-grid">
+        {others.map((o) => (
+          <a class="cs-card" href={`/case-studies/${o.slug}`}>
+            <span class="kicker">{o.kicker}</span>
+            <h3>{o.title}</h3>
+            <span class="go">Read case study <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="contact cs-contact" aria-labelledby="h-contact">
+      <h2 id="h-contact">Want to know more?</h2>
+      <p>Happy to walk you through the details in a conversation.</p>
+      <div class="cta">
+        <a class="btn" href={`mailto:${person.email}`} data-track="contact_click">{person.email}</a>
+        <a class="btn ghost" href="/" >Back to my CV</a>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Base>
