@@ -6,6 +6,7 @@
 
 export type Table = { caption: string; head: string[]; rows: string[][]; note?: string };
 export type Bars = { caption: string; items: { label: string; value: number; display: string; before?: number; beforeDisplay?: string }[]; legend?: [string, string]; note?: string };
+export type Flow = { caption: string; stages: { title: string; items: string[] }[]; note?: string };
 export type Block = {
   heading: string;
   paragraphs?: string[];
@@ -13,6 +14,7 @@ export type Block = {
   list?: string[];
   table?: Table;
   bars?: Bars;
+  flow?: Flow;
   after?: string[];
 };
 export type CaseStudy = {
@@ -32,8 +34,88 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: 'b2b-publisher-tracking-reporting',
+    title: 'One GA4 measurement standard and scalable reporting for ~10 trade magazine sites',
+    kicker: 'Web analytics · Reporting',
+    client: 'B2B trade publisher with around ten magazine websites and online shops',
+    period: '2023 – present',
+    role: 'Refinement and ongoing implementation of an existing tracking framework with the client and a partner agency; dashboard optimization, implementation and scaling; BigQuery and Supermetrics integration support',
+    tools: ['GA4', 'Google Tag Manager', 'Consent Mode v2', 'BigQuery', 'Supermetrics', 'Data Studio'],
+    summary: 'Around ten trade magazines, each with its own features, and data scattered across a long list of tools. Working with the publisher and a partner agency, I refined the existing tracking framework to establish consistent measurement across the sites. I optimized, implemented and scaled the publisher’s reporting and benchmark dashboard concepts for its editorial and ad sales teams.',
+    metrics: [
+      { value: '~10', label: 'magazine sites and shops on one GA4 tracking standard' },
+      { value: '20+', label: 'report pages per magazine, each answering a real team question' },
+      { value: '~10', label: 'data sources combined in one benchmark dashboard' },
+      { value: 'Millions', label: 'of page views a year on the largest site' },
+    ],
+    blocks: [
+      {
+        heading: 'The challenge',
+        paragraphs: [
+          'The publisher runs a group of trade magazines, each with its own website, newsletter, web push and social channels. Data was scattered across many tools, and every site had its own features, from advertorials and directories to events, podcasts and job boards.',
+          'The goal was tracking that works the same way on every site and respects privacy rules. On that foundation, the editorial and ad sales teams needed a reliable view of which content, channels and ad formats work, and a way to compare the sites with each other.',
+        ],
+      },
+      {
+        heading: 'Measurement and reporting architecture',
+        paragraphs: ['A simplified view of how data moves from the magazine sites to the teams who use it. Names of sites, tools and data sources that could identify the client are left out.'],
+        flow: {
+          caption: 'From consented page interaction to team reporting',
+          stages: [
+            { title: 'Collect', items: ['~10 magazine sites and shops', 'One shared Google Tag Manager framework', 'Consent Mode v2 on every site', 'Standard content groups, events and parameters'] },
+            { title: 'Store', items: ['GA4 with one event schema across all sites', 'Native GA4 export to BigQuery', 'Other sources loaded via Supermetrics: Google Search, Discover & News, newsletter, web push, social'] },
+            { title: 'Report', items: ['Data Studio report of 20+ pages per magazine', 'Benchmark dashboard combining ~10 data sources', 'Month, week and day views per site and section'] },
+            { title: 'Use', items: ['Editorial teams: content, channels, AI referrals', 'Ad sales: banners, advertorials, listings', 'Site-to-site benchmarks over long periods'] },
+          ],
+          note: 'Quality checks run across the whole chain: connector health checks, error analysis for failed imports and documentation of every new event.',
+        },
+      },
+      {
+        heading: 'Tracking optimization and implementation',
+        steps: [
+          { title: 'One tracking framework', text: 'Refined the existing GA4 and Google Tag Manager framework with the publisher and a partner agency, standardizing content groups, events and parameter names across the magazines and shops.' },
+          { title: 'Google Consent Mode v2', text: 'Set up so that analytics and advertising respect each visitor’s consent choice.' },
+          { title: 'Event tracking for every feature', text: 'Clicks on headlines, teasers, advertorials, job listings and events; on-site search, including how often results get clicked; scroll depth; social sharing; newsletter sign-ups and podcast subscriptions.' },
+          { title: 'AI traffic made visible', text: 'Visits from AI assistants such as ChatGPT, Perplexity, Gemini, Claude and Copilot show up as their own channel.' },
+          { title: 'Ongoing implementation', text: 'New features, websites, analyses and reports are added and documented as the publisher’s needs change.' },
+        ],
+      },
+      {
+        heading: 'Reports for every magazine',
+        paragraphs: ['Based on the publisher’s reporting concept, I refined the reports, implemented them and scaled them across the magazines. Each magazine gets a report of 20+ pages covering four weeks, compared with the same period last year. Every page answers a specific question from the editorial or sales team.'],
+        table: {
+          caption: 'Questions the magazine reports answer',
+          head: ['Area', 'Example questions'],
+          rows: [
+            ['Reach', 'Where do readers of the top articles come from? Which content groups perform best?'],
+            ['Advertising', 'How often are banners shown and clicked? Where do an advertorial’s readers come from?'],
+            ['Site features', 'Which teasers, events, jobs and directory listings get clicked?'],
+            ['On-site search', 'What are people searching for on the site, and which results do they click?'],
+            ['Google', 'How many clicks come from Search, Discover and News, and for which terms?'],
+            ['Channels', 'How are newsletters, web push, podcasts and social media performing?'],
+            ['AI', 'How many people arrive through AI assistants, and which pages do they land on?'],
+          ],
+        },
+      },
+      {
+        heading: 'Benchmark dashboard and data pipeline',
+        paragraphs: [
+          'The publisher developed the benchmark dashboard concept and initially set up BigQuery and Supermetrics. I refined the concept, implemented the dashboards and scaled the reporting across its magazine brands. GA4 data flows into BigQuery through the native export, and Supermetrics brings in the other sources. My ongoing role includes optimizing the existing connections, troubleshooting import issues and supporting the rollout across the brands.',
+          'For each site, the dashboard shows totals and averages by month, week and day: reach for the site and its sections, clicks from Google Search, Discover and News, newsletter and push performance, and social reach. That gives the editorial and sales teams benchmarks to measure new numbers against and lets them compare the sites over long periods.',
+        ],
+        list: [
+          '<strong>Regular connector health checks:</strong> making sure every data source keeps loading into BigQuery completely and on schedule.',
+          '<strong>Error analysis:</strong> tracking down failed or incomplete imports and fixing the root cause.',
+          '<strong>Import optimization:</strong> fine-tuning existing data imports into BigQuery and adapting the integrations as reporting expands across brands, keeping data consistent and efficient to query.',
+        ],
+      },
+    ],
+    method: 'The publisher, its magazines, advertisers and domains aren’t named, and all numbers are rounded. Audience growth shown in the reports is the editorial teams’ achievement, so I don’t claim it here.',
+    published: '2026-12-06',
+  },
+  {
     slug: 'market-research-data-pipeline',
-    title: 'Traceable market research analysis in Python and Excel',
+    title: 'A traceable Python data pipeline for B2B market research, with zero discrepancies',
     kicker: 'Analytics engineering · Data quality',
     client: 'Large industrial technology company',
     period: '2026',
@@ -92,74 +174,8 @@ export const caseStudies: CaseStudy[] = [
     published: '2026-12-06',
   },
   {
-    slug: 'b2b-publisher-tracking-reporting',
-    title: 'Consistent tracking and reporting for a group of B2B trade magazines',
-    kicker: 'Web analytics · Reporting',
-    client: 'B2B trade publisher with around ten magazine websites and online shops',
-    period: '2023 – present',
-    role: 'Refinement and ongoing implementation of an existing tracking framework with the client and a partner agency; dashboard optimization, implementation and scaling; BigQuery and Supermetrics integration support',
-    tools: ['GA4', 'Google Tag Manager', 'Consent Mode v2', 'BigQuery', 'Supermetrics', 'Data Studio'],
-    summary: 'Around ten trade magazines, each with its own features, and data scattered across a long list of tools. Working with the publisher and a partner agency, I refined the existing tracking framework to establish consistent measurement across the sites. I optimized, implemented and scaled the publisher’s reporting and benchmark dashboard concepts for its editorial and ad sales teams.',
-    metrics: [
-      { value: '~10', label: 'magazine sites and shops on one GA4 tracking standard' },
-      { value: '20+', label: 'report pages per magazine, each answering a real team question' },
-      { value: '~10', label: 'data sources combined in one benchmark dashboard' },
-      { value: 'Millions', label: 'of page views a year on the largest site' },
-    ],
-    blocks: [
-      {
-        heading: 'The challenge',
-        paragraphs: [
-          'The publisher runs a group of trade magazines, each with its own website, newsletter, web push and social channels. Data was scattered across many tools, and every site had its own features, from advertorials and directories to events, podcasts and job boards.',
-          'The goal was tracking that works the same way on every site and respects privacy rules. On that foundation, the editorial and ad sales teams needed a reliable view of which content, channels and ad formats work, and a way to compare the sites with each other.',
-        ],
-      },
-      {
-        heading: 'Tracking optimization and implementation',
-        steps: [
-          { title: 'One tracking framework', text: 'Refined the existing GA4 and Google Tag Manager framework with the publisher and a partner agency, standardizing content groups, events and parameter names across the magazines and shops.' },
-          { title: 'Google Consent Mode v2', text: 'Set up so that analytics and advertising respect each visitor’s consent choice.' },
-          { title: 'Event tracking for every feature', text: 'Clicks on headlines, teasers, advertorials, job listings and events; on-site search, including how often results get clicked; scroll depth; social sharing; newsletter sign-ups and podcast subscriptions.' },
-          { title: 'AI traffic made visible', text: 'Visits from AI assistants such as ChatGPT, Perplexity, Gemini, Claude and Copilot show up as their own channel.' },
-          { title: 'Ongoing implementation', text: 'New features, websites, analyses and reports are added and documented as the publisher’s needs change.' },
-        ],
-      },
-      {
-        heading: 'Reports for every magazine',
-        paragraphs: ['Based on the publisher’s reporting concept, I refined the reports, implemented them and scaled them across the magazines. Each magazine gets a report of 20+ pages covering four weeks, compared with the same period last year. Every page answers a specific question from the editorial or sales team.'],
-        table: {
-          caption: 'Questions the magazine reports answer',
-          head: ['Area', 'Example questions'],
-          rows: [
-            ['Reach', 'Where do readers of the top articles come from? Which content groups perform best?'],
-            ['Advertising', 'How often are banners shown and clicked? Where do an advertorial’s readers come from?'],
-            ['Site features', 'Which teasers, events, jobs and directory listings get clicked?'],
-            ['On-site search', 'What are people searching for on the site, and which results do they click?'],
-            ['Google', 'How many clicks come from Search, Discover and News, and for which terms?'],
-            ['Channels', 'How are newsletters, web push, podcasts and social media performing?'],
-            ['AI', 'How many people arrive through AI assistants, and which pages do they land on?'],
-          ],
-        },
-      },
-      {
-        heading: 'Benchmark dashboard and data pipeline',
-        paragraphs: [
-          'The publisher developed the benchmark dashboard concept and initially set up BigQuery and Supermetrics. I refined the concept, implemented the dashboards and scaled the reporting across its magazine brands. GA4 data flows into BigQuery through the native export, and Supermetrics brings in the other sources. My ongoing role includes optimizing the existing connections, troubleshooting import issues and supporting the rollout across the brands.',
-          'For each site, the dashboard shows totals and averages by month, week and day: reach for the site and its sections, clicks from Google Search, Discover and News, newsletter and push performance, and social reach. That gives the editorial and sales teams benchmarks to measure new numbers against and lets them compare the sites over long periods.',
-        ],
-        list: [
-          '<strong>Regular connector health checks:</strong> making sure every data source keeps loading into BigQuery completely and on schedule.',
-          '<strong>Error analysis:</strong> tracking down failed or incomplete imports and fixing the root cause.',
-          '<strong>Import optimization:</strong> fine-tuning existing data imports into BigQuery and adapting the integrations as reporting expands across brands, keeping data consistent and efficient to query.',
-        ],
-      },
-    ],
-    method: 'The publisher, its magazines, advertisers and domains aren’t named, and all numbers are rounded. Audience growth shown in the reports is the editorial teams’ achievement, so I don’t claim it here.',
-    published: '2026-12-06',
-  },
-  {
     slug: 'health-awareness-portal',
-    title: 'Launching a health awareness portal: SEO and web analytics',
+    title: 'Launching a health awareness portal into Google’s top 10 for 3 in 4 core keywords',
     kicker: 'SEO · Web analytics',
     client: 'Pharmaceutical company, patient awareness portal for a rare disease',
     period: '2022 – present',
