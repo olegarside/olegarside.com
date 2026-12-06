@@ -9,6 +9,7 @@ const title = `${person.name} – ${person.shortTitle} | Vancouver, BC`;
 const description = 'Measurement & analytics and technical SEO specialist in Greater Vancouver: GA4, Google Tag Manager, server-side tagging, site migrations and GEO for AI search. 12+ years in digital.';
 const sameAs = [person.linkedin, person.github].filter(Boolean);
 import { trackingOn as gtmOn } from '../data/tracking';
+import { caseStudies } from '../data/caseStudies';
 
 const schema = {
   '@context': 'https://schema.org',
@@ -79,6 +80,7 @@ const schema = {
       <a class="brand" href="#top" aria-label="Ole Garside, back to top"><img src="/favicon.svg" alt="" width="28" height="28" /><span>Ole Garside</span></a>
       <ul>
         <li><a href="#about">About</a></li>
+        <li><a href="#case-studies">Case studies</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#credentials">Certifications</a></li>
@@ -130,6 +132,22 @@ const schema = {
       <h2 id="h-focus">What I work on</h2>
       <div class="cards">
         {focus.map((f) => <article class="card"><h3>{f.title}</h3><p>{f.text}</p></article>)}
+      </div>
+    </section>
+
+    <section id="case-studies" aria-labelledby="h-cs">
+      <h2 id="h-cs">Case studies</h2>
+      <p class="section-intro">Selected projects from my freelance and agency work. Clients are anonymized and numbers are rounded.</p>
+      <div class="cs-grid">
+        {caseStudies.map((cs) => (
+          <a class="cs-card" href={`/case-studies/${cs.slug}`} data-track="case_study_click">
+            <span class="kicker">{cs.kicker}</span>
+            <h3>{cs.title}</h3>
+            <p>{cs.client}</p>
+            <ul class="cs-metrics">{cs.metrics.slice(0, 2).map((m) => <li><strong>{m.value}</strong> {m.label}</li>)}</ul>
+            <span class="go">Read case study <span aria-hidden="true">→</span></span>
+          </a>
+        ))}
       </div>
     </section>
 
