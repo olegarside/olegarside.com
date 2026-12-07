@@ -329,6 +329,9 @@ footer button { color: var(--primary); }
 
 /* Headline: on narrow screens the second part gets its own line instead of a dangling "·" */
 @media (max-width: 640px) { .hero .title .sep { display: none; } .hero .title .title-2 { display: block; } }
+/* Phones: scale the job title with the screen so "Senior Web Analytics & Measurement Specialist" stays on one line
+   (two-line title instead of three). ~22.3em is the width of that line in Jost 600; very narrow screens may still wrap. */
+@media (max-width: 640px) { .hero .title { font-size: clamp(14px, calc((100vw - 2.5rem) / 22.3), 1.1rem); letter-spacing: -.005em; } }
 /* Key-fact tags: a bit more compact on phones so they wrap into fewer rows */
 @media (max-width: 640px) { .tools { gap: .4rem; } .tools li { padding: .15rem .55rem; } }
 
@@ -458,3 +461,10 @@ footer button { color: var(--primary); }
 .hero .title .title-1, .hero .title .title-2 { display: block; }
 .hero .title .sep { display: none; }
 @media (min-width: 760px) { .cards-2 { grid-template-columns: repeat(2, 1fr); } }
+
+/* Phones: less inner padding on text cards (more room per line) and full-width contact buttons, like the hero buttons */
+@media (max-width: 640px) {
+  .summary { padding: 1.25rem 1.1rem; }
+  .contact .cta { display: grid; grid-template-columns: 1fr; gap: .6rem; }
+  .contact .cta .btn { width: 100%; }
+}

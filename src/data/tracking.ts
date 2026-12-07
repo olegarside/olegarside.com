@@ -16,6 +16,7 @@ export const sgtmUrl = (env.PUBLIC_SGTM_URL ?? 'https://data.olegarside.com').tr
  * Tag serving path of the "Google Tag Manager: Web Container" client in the server container (Google tag gateway).
  * With a path, gtm.js is loaded from `${sgtmUrl}${sgtmPath}/` (no id parameter), as in Google's snippet.
  */
-export const sgtmPath = (env.PUBLIC_SGTM_PATH ?? '') // '/gwygl3cW2VfGQ' returned 400 for dependent scripts on 2026-12-03.trim().replace(/\/+$/, '');
+// '/gwygl3cW2VfGQ' returned 400 for dependent scripts on 2026-12-03, so the default stays empty.
+export const sgtmPath = (env.PUBLIC_SGTM_PATH ?? '').trim().replace(/\/+$/, '');
 
 export const trackingOn = /^GTM-[A-Z0-9]+$/.test(gtmId);

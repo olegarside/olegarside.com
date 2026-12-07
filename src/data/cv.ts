@@ -7,20 +7,21 @@ export const person = {
   familyName: 'Garside',
   alternateName: ['Ole Gitzbrecht'], // former name, schema only
   headline: 'Senior Web Analytics & Measurement Specialist · SEO & GEO Specialist',
-  shortTitle: 'Senior Web Analytics, Technical SEO & GEO',
+  shortTitle: 'Senior Web Analytics, SEO & GEO',
   location: { city: 'New Westminster', region: 'BC', country: 'CA', label: 'New Westminster, BC (Greater Vancouver)' },
   email: 'mail@olegarside.com',
   linkedin: 'https://www.linkedin.com/in/ole-garside-87650976',
   github: '', // intentionally not linked (Ole, 2026-12-03)
-  availability: 'Open to permanent roles in Canada, remote or hybrid in Greater Vancouver',
+  availability: 'Open to permanent roles in Canada, remote or hybrid',
   workStatus: 'Authorized to work in Canada · available from January 2027',
-  tools: ['GA4', 'Google Tag Manager', 'Server-Side Tagging', 'Consent Mode v2', 'BigQuery', 'Technical SEO', 'GEO', 'Content Strategy', 'Site Migrations'],
+  // Hero chips, roughly 60% analytics / 40% SEO & GEO.
+  tools: ['GA4', 'Google Tag Manager', 'Server-Side Tagging', 'Consent Mode v2', 'BigQuery', 'Data Studio', 'SEO', 'GEO', 'Content Strategy', 'Site Migrations'],
 };
 
 export const summary = [
-  'I’m a senior web analytics and measurement specialist with a strong technical SEO background and 12+ years in digital marketing. I build and fix the measurement layer of websites, from GA4, Google Tag Manager and data layers to server-side tagging and consent, and I make sure the data holds up when decisions depend on it.',
-  'On the SEO side, I combine technical SEO with content strategy and generative engine optimization (GEO): audits and migrations, topic and keyword strategy, and visibility in AI search such as Google AI Overviews and ChatGPT. I’ve done this in-house at Expedia Group (CarRentals.com), IG and Dreamlines, as a team lead at the agency Second Elements and as a freelancer for 50+ clients.',
-  'I work best close to the data and the implementation: finding out why the numbers move, fixing the root cause with developers, marketing and editorial teams, and documenting it so it stays fixed.',
+  'I’m a senior web analytics and measurement specialist with a strong SEO background and 12+ years in digital marketing. I build and fix the measurement layer of websites, from GA4, Google Tag Manager and data layers to server-side tagging and consent, and I make sure the data holds up when decisions depend on it.',
+  'In SEO, I cover the technical foundation, content strategy and generative engine optimization (GEO): audits and migrations, topic and keyword strategy, and visibility in AI search such as Google AI Overviews and ChatGPT. I’ve done this in-house at Expedia Group (CarRentals.com), IG and Dreamlines, as a team lead at the agency Second Elements and as a freelancer for 50+ clients.',
+  'I like to get to the bottom of things. When the numbers change, I find out why, fix the cause together with developers, marketers and editors, and document the solution so it lasts.',
 ];
 
 export const about = [
@@ -35,7 +36,7 @@ export const highlights = [
   { value: '700k+', label: 'data values validated with zero discrepancies in a Python ETL pipeline' },
   { value: '~60%', label: 'of a skincare brand’s organic clicks came from an advice hub I supported through content strategy and SEO' },
   { value: '~75%', label: 'of core keywords in Google’s top 10 for a new patient awareness portal' },
-  { value: '~20', label: 'website relaunches guided through migrations and redirects' },
+  { value: '~20', label: 'website relaunches guided through migrations, redirects and tracking' },
 ];
 
 // "What I'm looking for" section. Roles are a search aid for recruiters, not a hard limit.
@@ -46,7 +47,7 @@ export const lookingFor = {
   ],
   roles: [
     { group: 'Web analytics & measurement', items: ['Senior Web Analytics Specialist', 'Digital Analytics Manager', 'Analytics Implementation Specialist', 'Measurement & Tracking Specialist', 'Marketing Analytics Engineer'] },
-    { group: 'SEO & GEO', items: ['Senior Technical SEO Specialist', 'SEO Manager / SEO Lead', 'GEO & AI Search Specialist', 'SEO Content Strategist'] },
+    { group: 'SEO & GEO', items: ['Senior SEO Specialist', 'SEO Manager / SEO Lead', 'GEO & AI Search Specialist', 'SEO Content Strategist'] },
   ],
   terms: ['Permanent, full-time', 'Remote across Canada or hybrid in Greater Vancouver', 'Available from January 2027'],
 };
@@ -54,7 +55,7 @@ export const lookingFor = {
 // Current resume versions (PDF, 2 pages, Letter). Replace the files in /public/resume to update.
 export const resumes = [
   { label: 'Web Analytics & Measurement', file: '/resume/Ole_Garside_Resume_Measurement_Analytics.pdf' },
-  { label: 'Technical SEO & Optimization', file: '/resume/Ole_Garside_Resume_Technical_SEO.pdf' },
+  { label: 'SEO & GEO', file: '/resume/Ole_Garside_Resume_SEO_GEO.pdf' },
 ];
 
 export const focus = [
@@ -63,16 +64,16 @@ export const focus = [
     text: 'GA4 and Google Tag Manager implementation, data layer design, server-side tagging, Consent Mode v2 and CMP integration. Tracking that survives relaunches and is documented for whoever comes next.',
   },
   {
-    title: 'Technical SEO & GEO',
+    title: 'Reporting & Analytics Engineering',
+    text: 'GA4 data in BigQuery, SQL, dashboards in Data Studio, automation with n8n, and a Python ETL pipeline for survey data. Next, I plan to deepen my data engineering skills, with a focus on dbt and Python.',
+  },
+  {
+    title: 'SEO & GEO',
     text: 'Technical audits and prioritized action plans covering crawlability, indexing, migrations, redirects, Core Web Vitals, structured data and hreflang, with implementation support for development teams. Generative engine optimization (GEO) for Google AI Overviews, AI Mode, ChatGPT and Perplexity, with AI referral traffic measured in GA4.',
   },
   {
     title: 'SEO Content Strategy',
     text: 'Topic and keyword research, search intent mapping, hub-and-spoke structures and internal linking, writer briefings and editorial planning. Content that answers real questions and earns its place in search and AI answers.',
-  },
-  {
-    title: 'Analytics Engineering',
-    text: 'GA4 data in BigQuery, SQL, dashboards in Data Studio, automation with n8n, and a Python ETL pipeline for survey data. Next, I plan to deepen my data engineering skills, with a focus on dbt and Python.',
   },
 ];
 
@@ -81,7 +82,7 @@ export const skills = [
   {
     group: 'Core expertise',
     note: 'Many years of hands-on project work',
-    items: ['Google Analytics 4', 'Google Tag Manager', 'Data layer design', 'Server-side tagging', 'Consent Mode v2 & CMPs (Usercentrics, OneTrust, ConsentManager)', 'GDPR opt-in consent (relevant to Quebec Law 25 & PIPEDA)', 'Tracking audits & debugging', 'E-commerce & conversion tracking', 'Technical SEO audits', 'Screaming Frog', 'Site migrations & redirects', 'Hreflang & international SEO', 'Structured data', 'SEO content strategy', 'Keyword & topic research', 'Search intent mapping', 'Content briefs & editorial planning', 'GEO (generative engine optimization)', 'Data Studio dashboards', 'Google Search Console', 'Team leadership & training'],
+    items: ['Google Analytics 4', 'Google Tag Manager', 'Data layer design', 'Server-side tagging', 'Consent Mode v2 & CMPs (Usercentrics, OneTrust, ConsentManager)', 'GDPR opt-in consent (relevant to Quebec Law 25 & PIPEDA)', 'Tracking audits & debugging', 'E-commerce & conversion tracking', 'Technical SEO audits', 'Screaming Frog', 'Site migrations & redirects', 'Hreflang & international SEO', 'Structured data', 'SEO content strategy', 'Keyword & topic research', 'Search intent mapping', 'Content briefs & editorial planning', 'GEO (generative engine optimization)', 'Data Studio (formerly Looker Studio) dashboards', 'Google Search Console', 'Team leadership & training'],
   },
   {
     group: 'Working knowledge',
@@ -112,7 +113,7 @@ export const experience = [
       'Developed an LLM-assisted Python ETL pipeline and filterable Excel analysis for two B2B market research studies (~500 respondents, ~2,500 raw data columns): every figure traceable to the raw response, zero discrepancies across 700,000+ validated values.',
       'Refined and maintain an existing GA4 tracking framework with a B2B publisher and a partner agency across around ten trade magazine sites and shops, including Consent Mode v2 and feature-level event tracking. Optimized, implemented and scaled the publisher’s reporting concepts into 20+ page reports per magazine and benchmark dashboards combining ~10 data sources; troubleshoot and optimize the existing Supermetrics and BigQuery integrations.',
       'Worked with a partner agency on content strategy, technical SEO and link building for two patient awareness portals on rare diseases; the newer portal grew organic search visits by ~75% within 18 months and ranks in Google’s top 10 for about 75% of its core keywords. Also audited and optimized its GA4 and consent tracking, benchmarked GA4 against cookieless measurement and implemented a cross-channel performance dashboard.',
-      'Analyzed client visibility in AI search (Google AI Overviews, AI Mode, ChatGPT, Perplexity) and translated the findings into actionable technical SEO and content recommendations for generative engine optimization (GEO); tracked the resulting AI referral traffic in GA4.',
+      'Analyzed client visibility in AI search (Google AI Overviews, AI Mode, ChatGPT, Perplexity) and translated the findings into actionable SEO and content recommendations for generative engine optimization (GEO); tracked the resulting AI referral traffic in GA4.',
       'Ran 10 client workshops on GA4, Google Tag Manager, Data Studio and SEO; taught ~15 SEO courses (~300 participants) as a lecturer for ecomex (2021–2023).',
     ],
   },
