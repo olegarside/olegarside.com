@@ -54,8 +54,7 @@ export const lookingFor = {
 
 // Current resume versions (PDF, 2 pages, Letter). Replace the files in /public/resume to update.
 export const resumes = [
-  { label: 'SEO & Analytics Manager', file: '/resume/Ole_Garside_Resume_SEO_Analytics.pdf' },
-  { label: 'Web Analytics & SEO Manager', file: '/resume/Ole_Garside_Resume_Analytics_SEO.pdf' },
+  { label: 'Senior SEO & Analytics Manager', file: '/resume/Ole_Garside_Resume_SEO_Analytics.pdf' },
 ];
 
 export const focus = [
