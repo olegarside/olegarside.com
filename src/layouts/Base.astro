@@ -14,8 +14,11 @@ interface Props {
   schema?: object;
   noindex?: boolean;
   image?: string;
+  /** Pushed to the data layer before GTM loads (page_type, page_id), e.g. for GA4 content groups. */
+  pageType?: string;
+  pageId?: string;
 }
-const { title, description, schema, noindex = false, image } = Astro.props;
+const { title, description, schema, noindex = false, image, pageType = 'page', pageId = '' } = Astro.props;
 const ogImage = image ? new URL(image, Astro.site).href : undefined;
 const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site).href;
 const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN?.trim();
@@ -60,17 +63,18 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN?.trim();
     {ogImage && <meta property="og:image:type" content="image/jpeg" />}
     {ogImage && <meta property="og:image:width" content="1200" />}
     {ogImage && <meta property="og:image:height" content="630" />}
-    {ogImage && <meta property="og:image:alt" content="Ole Garside – Web Analytics & Measurement, Technical SEO & GEO" />}
+    {ogImage && <meta property="og:image:alt" content="Ole Garside – Senior Web Analytics & Measurement, SEO & GEO" />}
     <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
 
     {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
 
     {tracking && (
-      <script is:inline define:vars={{ gtmId, gtmSrc }}>
+      <script is:inline define:vars={{ gtmId, gtmSrc, pageType, pageId }}>
         // Consent Mode v2: everything denied until the visitor opts in. No ads on this site, so ad signals stay denied.
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         window.gtag = gtag;
+        dataLayer.push({ page_type: pageType, page_id: pageId || undefined });
         gtag('consent', 'default', {
           ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied',
           analytics_storage: 'denied', functionality_storage: 'granted', security_storage: 'granted',
@@ -104,11 +108,18 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN?.trim();
     {tracking && <ConsentBanner />}
     {tracking && (
       <script is:inline>
-        // Data layer events for GTM: contact and profile clicks, CV section views.
+        // Data layer events for GTM: link clicks (contact, profile, company, credential, case study, resume) and section views.
         document.addEventListener('click', function (e) {
           var a = e.target.closest && e.target.closest('a[data-track]');
           if (!a) return;
-          dataLayer.push({ event: a.dataset.track, link_url: a.href, link_text: a.textContent.trim() });
+          // Clean link text: an explicit data-track-label wins; otherwise drop screen-reader hints and icons.
+          var label = a.dataset.trackLabel;
+          if (!label) {
+            var c = a.cloneNode(true);
+            c.querySelectorAll('.sr-only, [aria-hidden="true"], small').forEach(function (n) { n.remove(); });
+            label = c.textContent;
+          }
+          dataLayer.push({ event: a.dataset.track, link_url: a.href, link_text: label.replace(/\s+/g, ' ').trim() });
         });
         if ('IntersectionObserver' in window) {
           var seen = {};
@@ -117,7 +128,9 @@ const cfBeacon = import.meta.env.PUBLIC_CF_BEACON_TOKEN?.trim();
               var id = en.target.id;
               if (en.isIntersecting && !seen[id]) { seen[id] = 1; dataLayer.push({ event: 'section_view', section_id: id }); io.unobserve(en.target); }
             });
-          }, { threshold: 0.4 });
+          // A section counts as viewed once any part of it reaches the middle band of the screen.
+          // Works for tall sections too (a share-of-section threshold never fires for them on phones).
+          }, { rootMargin: '-35% 0px -35% 0px', threshold: 0 });
           document.querySelectorAll('section[id]').forEach(function (s) { io.observe(s); });
         }
       </script>

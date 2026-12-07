@@ -12,7 +12,7 @@ const { cs } = Astro.props as { cs: CaseStudy };
 const site = Astro.site!.href.replace(/\/$/, '');
 const url = `${site}/case-studies/${cs.slug}`;
 const others = caseStudies.filter((c) => c.slug !== cs.slug);
-const title = `${cs.title} | Case study by ${person.name}`;
+const title = `${cs.title} | ${person.name}`;
 const description = cs.summary.length > 160 ? cs.summary.slice(0, cs.summary.lastIndexOf(' ', 157)) + '…' : cs.summary;
 
 const schema = {
@@ -44,9 +44,10 @@ const schema = {
     },
   ],
 };
+const slugify = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const max = (b: NonNullable<CaseStudy['blocks'][number]['bars']>) => Math.max(...b.items.map((i) => Math.max(i.value, i.before ?? 0)));
 ---
-<Base title={title} description={description} schema={schema} image="/img/og-image-v2.jpg">
+<Base title={title} description={description} schema={schema} image="/img/og-image-v3.jpg" pageType="case_study" pageId={cs.slug}>
   <header class="slimbar">
     <div class="wrap">
       <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" />Ole Garside</a>
@@ -73,7 +74,7 @@ const max = (b: NonNullable<CaseStudy['blocks'][number]['bars']>) => Math.max(..
     </ul>
 
     {cs.blocks.map((b) => (
-      <section>
+      <section id={slugify(b.heading)}>
         <h2>{b.heading}</h2>
         {b.paragraphs?.map((p) => <p set:html={p} />)}
         {b.steps && (
@@ -132,11 +133,11 @@ const max = (b: NonNullable<CaseStudy['blocks'][number]['bars']>) => Math.max(..
       <p>{cs.method}</p>
     </aside>
 
-    <section class="more-cs" aria-labelledby="h-more">
+    <section class="more-cs" id="more-case-studies" aria-labelledby="h-more">
       <h2 id="h-more">More case studies</h2>
       <div class="cs-grid">
         {others.map((o) => (
-          <a class="cs-card" href={`/case-studies/${o.slug}`}>
+          <a class="cs-card" href={`/case-studies/${o.slug}`} data-track="case_study_click" data-track-label={o.title}>
             <span class="kicker">{o.kicker}</span>
             <h3>{o.title}</h3>
             <span class="go">Read case study <span aria-hidden="true">→</span></span>
@@ -145,12 +146,12 @@ const max = (b: NonNullable<CaseStudy['blocks'][number]['bars']>) => Math.max(..
       </div>
     </section>
 
-    <section class="contact cs-contact" aria-labelledby="h-contact">
+    <section class="contact cs-contact" id="contact" aria-labelledby="h-contact">
       <h2 id="h-contact">Want to know more?</h2>
       <p>I’m happy to walk you through the details on a call.</p>
       <div class="cta">
         <a class="btn" href={`mailto:${person.email}`} data-track="contact_click">{person.email}</a>
-        <a class="btn ghost" href="/" >Back to my CV</a>
+        <a class="btn ghost" href="/">Back to my CV</a>
       </div>
     </section>
   </main>
