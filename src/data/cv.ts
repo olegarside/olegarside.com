@@ -157,6 +157,7 @@ export const experience = [
     url: 'https://www.ig.com',
     logo: '/logos/ig.webp',
     place: 'London, UK',
+    note: 'Short break from Second Elements (Sep 2016 – Dec 2020)',
     start: '2017-01',
     dates: 'Jan 2017 – Mar 2017',
     bullets: ['Owned on-page optimization and content strategy for the German site of a global online trading provider.'],
