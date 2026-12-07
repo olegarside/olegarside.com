@@ -32,7 +32,7 @@ export type CaseStudy = {
   published: string;
 };
 
-export const caseStudies: CaseStudy[] = [
+const all: CaseStudy[] = [
   {
     slug: 'b2b-publisher-tracking-reporting',
     title: 'One GA4 measurement standard and scalable reporting for ~10 trade magazine sites',
@@ -308,3 +308,7 @@ export const caseStudies: CaseStudy[] = [
     published: '2026-12-06',
   },
 ];
+
+// Display order: SEO + analytics projects first (positioning since 2026-12-07).
+const order = ['health-awareness-portal', 'skincare-advice-hub', 'b2b-publisher-tracking-reporting', 'market-research-data-pipeline'];
+export const caseStudies: CaseStudy[] = [...all].sort((a, b) => order.indexOf(a.slug) - order.indexOf(b.slug));

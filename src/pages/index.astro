@@ -6,7 +6,7 @@ import { person, about, lookingFor, resumes, summary, highlights, focus, skills,
 
 const site = Astro.site!.href.replace(/\/$/, '');
 const title = `${person.name} – ${person.shortTitle} | Vancouver, BC`;
-const description = 'Senior web analytics specialist in Greater Vancouver: GA4, Google Tag Manager, server-side tagging and consent, plus SEO and GEO for AI search. 12+ years.';
+const description = 'Senior SEO & analytics manager in Greater Vancouver: technical SEO, content strategy and GEO for AI search, backed by GA4, Google Tag Manager and server-side tracking. 12+ years.';
 const sameAs = [person.linkedin, person.github].filter(Boolean);
 import { trackingOn as gtmOn } from '../data/tracking';
 import { caseStudies } from '../data/caseStudies';
@@ -51,21 +51,16 @@ const schema = {
       sameAs,
       knowsLanguage: languages.map((l) => ({ '@type': 'Language', name: l.name, alternateName: l.code })),
       knowsAbout: [
-        'Google Analytics 4', 'Google Tag Manager', 'Server-side tagging', 'Consent Mode', 'Data layer',
-        'Web analytics', 'Digital analytics', 'Google BigQuery', 'SQL', 'Data Studio', 'Search engine optimization', 'Technical SEO', 'Structured data', 'Core Web Vitals',
-        'Site migrations', 'SEO content strategy', 'Keyword research', 'Generative engine optimization', 'AI search visibility', 'SEO split testing', 'A/B testing',
+        'Search engine optimization', 'Technical SEO', 'Generative engine optimization', 'AI search visibility', 'SEO content strategy', 'Keyword research',
+        'Site migrations', 'Structured data', 'Core Web Vitals', 'Organic growth', 'Web analytics', 'Digital analytics', 'Google Analytics 4', 'Google Tag Manager',
+        'Server-side tagging', 'Consent Mode', 'Data layer', 'Google BigQuery', 'SQL', 'Data Studio', 'SEO split testing', 'A/B testing', 'Team leadership',
       ],
       hasOccupation: [
         {
           '@type': 'Occupation',
-          name: 'Senior Web Analytics & Measurement Specialist',
+          name: 'Senior SEO & Analytics Manager',
           occupationLocation: { '@type': 'Country', name: 'Canada' },
           skills: skills.flatMap((s) => s.items).join(', '),
-        },
-        {
-          '@type': 'Occupation',
-          name: 'SEO & GEO Specialist',
-          occupationLocation: { '@type': 'Country', name: 'Canada' },
         },
       ],
       worksFor: { '@type': 'Organization', name: 'Ole Garside (freelance)', url: experience[0].url },
@@ -81,7 +76,7 @@ const schema = {
   ],
 };
 ---
-<Base title={title} description={description} schema={schema} image="/img/og-image-v3.jpg" pageType="home">
+<Base title={title} description={description} schema={schema} image="/img/og-image-v4.jpg" pageType="home">
   <nav class="topnav" aria-label="Sections">
     <div class="wrap">
       <a class="brand" href="#top" aria-label="Ole Garside, back to top"><img src="/favicon.svg" alt="" width="28" height="28" /><span>Ole Garside</span></a>
@@ -114,7 +109,7 @@ const schema = {
           <a class="btn" href={`mailto:${person.email}`} data-track="contact_click">Email me</a>
           <a class="btn ghost" href={person.linkedin} rel="me noopener" data-track="profile_click">LinkedIn</a>
           {person.github && <a class="btn ghost" href={person.github} rel="me noopener" data-track="profile_click">GitHub</a>}
-          <a class="btn ghost" href="#resume">Resume<span class="pdf-hint"> (PDF)</span></a>
+          <a class="btn ghost" href={resumes[0].file} target="_blank" rel="noopener" data-track="resume_download" data-track-label={`Resume: ${resumes[0].label} (hero)`}>Resume<span class="pdf-hint"> (PDF)</span></a>
         </div>
       </div>
       <picture class="portrait">
@@ -153,6 +148,7 @@ const schema = {
 
     <section id="focus" aria-labelledby="h-focus">
       <h2 id="h-focus">What I work on</h2>
+      <p class="section-intro">Search and measurement as one discipline: I grow organic visibility, and I build the tracking and reporting that prove what it’s worth.</p>
       <div class="cards cards-2">
         {focus.map((f) => <article class="card"><h3>{f.title}</h3><p>{f.text}</p></article>)}
       </div>
@@ -284,15 +280,15 @@ const schema = {
     <section id="contact" aria-labelledby="h-contact">
       <div class="contact">
         <h2 id="h-contact">Let’s talk</h2>
-        <p>I’m looking for a permanent role in web or digital analytics, analytics implementation and marketing measurement, or in SEO and GEO. Remote across Canada or hybrid in Greater Vancouver.</p>
+        <p>I’m looking for a permanent senior role where SEO and analytics come together: SEO management, organic growth, or digital analytics and measurement. Remote across Canada or hybrid in Greater Vancouver.</p>
         <div class="cta">
           <a class="btn" href={`mailto:${person.email}`} data-track="contact_click">{person.email}</a>
           <button type="button" class="btn ghost copy" data-copy={person.email} hidden>Copy email</button>
           <a class="btn ghost" href={person.linkedin} rel="me noopener" data-track="profile_click">Connect on LinkedIn</a>
         </div>
-        <div class="resume-dl" id="resume">
+        <div class="resume-dl">
           <h3>Download my resume</h3>
-          <p>Two versions with a different focus, 2 pages each, as ATS-friendly PDFs.</p>
+          <p>2 pages, as an ATS-friendly PDF.</p>
           <ul>
             {resumes.map((r) => (
               <li><a href={r.file} target="_blank" rel="noopener" data-track="resume_download" data-track-label={`Resume: ${r.label}`}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg><span>{r.label}<small>PDF · opens in a new tab</small></span></a></li>
