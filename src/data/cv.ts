@@ -34,7 +34,7 @@ export const highlights = [
   { value: '12+', label: 'years in SEO and web analytics, in-house, agency-side and freelance' },
   { value: '~20', label: 'website relaunches guided through migrations, redirects and tracking' },
   { value: '~60%', label: 'of a skincare brand’s organic clicks came from an advice hub I supported through content strategy and SEO' },
-  { value: '~75%', label: 'of core keywords in Google’s top 10 for a new patient awareness portal' },
+  { value: '~75%', label: 'of core keywords in Google’s top 10 for a patient awareness portal' },
   { value: '20+', label: 'clients with GA4 & GTM setups implemented or audited, across 15+ industries' },
   { value: '5–7', label: 'SEO specialists led as team lead, plus a 6-person international content team' },
 ];
@@ -108,7 +108,7 @@ export const experience = [
     note: 'Part-time Dec 2023 – Nov 2024',
     bullets: [
       'Guided website relaunches on the technical SEO side, covering crawlability, indexability, redirects and on-page structure, and carried GA4 and Google Tag Manager tracking through each relaunch so organic performance stayed measurable.',
-      'Worked with a partner agency on content strategy, technical SEO and link building for two patient awareness portals on rare diseases; the newer portal grew organic search visits by ~75% within 18 months and ranks in Google’s top 10 for about 75% of its core keywords. Also audited and optimized its GA4 and consent tracking, benchmarked GA4 against cookieless measurement and implemented a cross-channel performance dashboard.',
+      'Worked with a partner agency on content strategy, technical SEO and link building for two patient awareness portals on rare diseases; one portal grew organic search visits by ~75% within 18 months and ranks in Google’s top 10 for about 75% of its core keywords. Also audited and optimized its GA4 and consent tracking, benchmarked GA4 against cookieless measurement and implemented a cross-channel performance dashboard.',
       'Analyzed client visibility in AI search (Google AI Overviews, AI Mode, ChatGPT, Perplexity) and translated the findings into actionable SEO and content recommendations for generative engine optimization (GEO); tracked the resulting AI referral traffic in GA4.',
       'Implemented and audited GA4 and Google Tag Manager setups for 20+ clients across 15+ industries, directly and through six partner agencies, working with marketing, development and business teams to define measurement requirements and resolve data quality issues. This includes Consent Mode v2 with CMP integration, data layer design, e-commerce tracking and server-side tagging. Led Universal Analytics-to-GA4 migrations and kept tracking intact through relaunches.',
       'Refined and maintain an existing GA4 tracking framework with a B2B publisher and a partner agency across around ten trade magazine sites and shops, including Consent Mode v2 and feature-level event tracking. Optimized, implemented and scaled the publisher’s reporting concepts into 20+ page reports per magazine and benchmark dashboards combining ~10 data sources; troubleshoot and optimize the existing Supermetrics and BigQuery integrations.',
